@@ -37,6 +37,9 @@ export function CausalTape({
   const listVariants = reduce ? reduced(bisectZero.tapeFrames) : bisectZero.tapeFrames;
   const selectedFrame = FRAMES[selected] ?? FRAMES[38];
   const instant = Boolean(reduce) || settled;
+  const brush = cuts.length > 0 ? cuts[cuts.length - 1] : null;
+  const brushLo = brush ? frameCenter(frameBySha(brush.lo).i) : 0;
+  const brushHi = brush ? frameCenter(frameBySha(brush.hi).i) : 0;
 
   return (
     <div className="tapebox">
@@ -141,6 +144,13 @@ export function CausalTape({
             const major = frame.i % 5 === 0;
             return <line key={frame.sha} x1={x} y1={252} x2={x} y2={major ? 260 : 256} stroke={major ? "var(--text-4)" : "var(--line-3)"} />;
           })}
+          {brush ? (
+            <g aria-hidden="true">
+              <line x1={brushLo} y1={263} x2={brushHi} y2={263} stroke="var(--accent)" strokeWidth={2} />
+              <line x1={brushLo} y1={259} x2={brushLo} y2={267} stroke="var(--pass)" strokeWidth={2} />
+              <line x1={brushHi} y1={259} x2={brushHi} y2={267} stroke="var(--fail)" strokeWidth={2} />
+            </g>
+          ) : null}
           <g fontFamily="var(--font-mono)" fontSize={10} fill="var(--text-3)">
             <text x={24.5} y={276}><tspan fill="var(--pass)" fontWeight={700}>GOOD</tspan> v2.3.0 · 03-02</text>
             <text x={610.5} y={276} textAnchor="middle">v2.4.0-rc1 · 03-09</text>
@@ -188,7 +198,7 @@ export function CausalTape({
       />
       <div className="sr-only">
       <table>
-        <caption>Commits on the causal tape</caption>
+        <caption>Commits on the causal tape{brush ? `. Compare pair ${brush.lo} to ${brush.hi}` : ""}</caption>
         <thead><tr><th>Index</th><th>SHA</th><th>Role</th></tr></thead>
         <tbody>
           {FRAMES.map((frame) => (

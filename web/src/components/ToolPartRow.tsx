@@ -62,7 +62,7 @@ export function ToolPartRow({ part }: { part: Part }) {
   const detail = part.type.startsWith("tool-") ? JSON.stringify({ input: "input" in part ? part.input : undefined, output: "output" in part ? part.output : undefined, errorText: "errorText" in part ? part.errorText : undefined }, null, 2) : null;
   return (
     <Collapsible>
-      <CollapsibleTrigger className="part" aria-label={`${nameOf(part)} ${visual.label}`}>
+      <CollapsibleTrigger className={state === "output-error" ? "part is-error" : "part"} aria-label={`${nameOf(part)} ${visual.label}`}>
         <span className={`ic ${iconClass}`} aria-hidden="true">
           {visual.icon === "check" ? "✓" : visual.icon === "x" ? "✕" : visual.icon === "spinner" ? <Spinner className="size-3" /> : null}
         </span>

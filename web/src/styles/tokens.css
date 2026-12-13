@@ -104,6 +104,7 @@
   --state-available: var(--text-2);   /* input-available: spinner, running */
   --state-output: var(--pass);        /* output-available */
   --state-error: var(--fail);         /* output-error */
+  --row-error-wash: color-mix(in srgb, var(--fail) 8%, transparent);
 
   /* ===== Motion tokens ===== */
   --dur-instant: 0ms;

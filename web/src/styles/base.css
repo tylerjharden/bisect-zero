@@ -150,6 +150,10 @@ body {
 }
 .part .ic.ok { color: var(--pass); border: 1px solid var(--pass-line); background: var(--pass-soft); }
 .part .ic.err { color: var(--fail); border: 1px solid var(--fail-line); background: var(--fail-soft); }
+.part.is-error {
+  background: var(--row-error-wash);
+  box-shadow: inset 2px 0 0 var(--fail);
+}
 .part .ic.run { border: 1.5px solid var(--line-3); border-top-color: var(--text-1); }
 .part .ic.str { border: 1px solid var(--accent-line); background: var(--accent-soft); }
 .part .ic.str::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
