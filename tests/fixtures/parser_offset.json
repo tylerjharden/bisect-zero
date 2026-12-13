@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "case_id": "parser-offset",
+      "repo": "example/parser",
+      "boundary_sha": "3333333333333333333333333333333333333333",
+      "culprit_sha": "2222222222222222222222222222222222222222",
+      "commits": [
+        {
+          "sha": "1111111111111111111111111111111111111111",
+          "parents": [],
+          "timestamp": 1000,
+          "message": "Initialize the parser module\n",
+          "files": [
+            {
+              "path": "parser.py",
+              "content": "def parse(raw):\n    return len(raw)\n"
+            },
+            {
+              "path": "README.txt",
+              "content": "Project notes.\n"
+            }
+          ]
+        },
+        {
+          "sha": "5555555555555555555555555555555555555555",
+          "parents": ["1111111111111111111111111111111111111111"],
+          "timestamp": 1500,
+          "message": "Record a side branch note that never merged\n",
+          "files": [
+            {
+              "path": "side.txt",
+              "content": "Side branch file that must stay out of the pack.\n"
+            }
+          ]
+        },
+        {
+          "sha": "2222222222222222222222222222222222222222",
+          "parents": ["1111111111111111111111111111111111111111"],
+          "timestamp": 2000,
+          "message": "Adjust the parse offset during token scan\n",
+          "files": [
+            {
+              "path": "parser.py",
+              "content": "def parse(raw):\n    return len(raw) + offbyone\n"
+            }
+          ]
+        },
+        {
+          "sha": "3333333333333333333333333333333333333333",
+          "parents": ["2222222222222222222222222222222222222222"],
+          "timestamp": 3000,
+          "message": "Revert the parse offset\n\nThis reverts commit 2222222222222222222222222222222222222222\n",
+          "files": [
+            {
+              "path": "parser.py",
+              "content": "def parse(raw):\n    return len(raw)\n"
+            }
+          ]
+        },
+        {
+          "sha": "4444444444444444444444444444444444444444",
+          "parents": ["3333333333333333333333333333333333333333"],
+          "timestamp": 4000,
+          "message": "Record follow-up cleanup after the fix shipped\n",
+          "files": []
+        }
+      ],
+      "issues": [
+        {
+          "number": 7,
+          "kind": "issue",
+          "title": "Wrong return value",
+          "body": "Calling parse yields offbyone on short input.\n",
+          "created_at": 1800
+        },
+        {
+          "number": 8,
+          "kind": "issue",
+          "title": "Offset fix shipped",
+          "body": "The boundary commit 3333333333333333333333333333333333333333 closed this report.\n",
+          "created_at": 3500
+        },
+        {
+          "number": 9,
+          "kind": "pr",
+          "title": "Revert the offset change",
+          "body": "This reverts commit 3333333333333333333333333333333333333333 and must stay out of context.\n",
+          "created_at": 3600
+        }
+      ]
+    }
+  ]
+}
