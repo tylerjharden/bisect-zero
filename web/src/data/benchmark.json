@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "dataset_id": null,
+  "source": "fixture",
+  "arms": {
+    "full": null,
+    "fair_rag": null
+  },
+  "paired": null
+}

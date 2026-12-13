@@ -1,0 +1,10 @@
+@import "../styles/tokens.css";
+@import "../styles/base.css";
+@import "../styles/explorer.css";
+
+body {
+  --font-display: var(--font-display-next), "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-ui: var(--font-ui-next), "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-mono-next), "JetBrains Mono", ui-monospace, monospace;
+  --font-serif: var(--font-serif-next), "IBM Plex Serif", Georgia, serif;
+}
