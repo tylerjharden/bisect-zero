@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bisect-zero"
+version = "0.1.0"
+description = "Single-shot full-history commit bisection benchmark"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Tyler James Harden" }]
+dependencies = [
+  "scipy>=1.13",
+  "tiktoken>=0.8",
+]
+
+[project.optional-dependencies]
+rag = ["fastembed>=0.6"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+bisect-zero = "bisect_zero.harness:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
