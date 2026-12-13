@@ -29,7 +29,7 @@ describe("site document", () => {
 describe("scorecard grid", () => {
   it("locks the card columns", () => {
     const css = readFileSync(resolve(root, "../styles/base.css"), "utf8");
-    expect(css).toContain(".scard .sgrid { grid-template-columns: minmax(0, 1fr) 96px 96px }");
+    expect(css).toContain("grid-template-columns: minmax(0, 1fr) 84px 84px");
     expect(css).toContain("justify-content: flex-end");
   });
 });

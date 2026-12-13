@@ -1,6 +1,29 @@
+@import "tailwindcss";
 @import "../styles/tokens.css";
 @import "../styles/base.css";
 @import "../styles/explorer.css";
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text-1);
+  --color-card: var(--surface-1);
+  --color-popover: var(--surface-1);
+  --color-popover-foreground: var(--text-1);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-ink);
+  --color-secondary: var(--surface-3);
+  --color-secondary-foreground: var(--text-1);
+  --color-muted: var(--surface-2);
+  --color-muted-foreground: var(--text-3);
+  --color-destructive: var(--fail);
+  --color-border: var(--rule);
+  --color-input: var(--line-2);
+  --color-ring: var(--accent);
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
+}
 
 body {
   --font-display: var(--font-display-next), "Space Grotesk", "Inter", system-ui, sans-serif;

@@ -10,7 +10,7 @@ Personal project by Tyler Harden. Public open source only. [tylerjharden.dev](ht
 
 `benchmark/datasets/bisectzero-dataset.json` is the locked manifest. Twelve rows are primary. BZ-06 is reserve.
 
-`web/` is the causal-chain explorer. The numbers on the page are a layout fixture until a live summary is wired.
+`web/` is the causal tape explorer. The numbers on the page are a layout fixture until a live summary is wired.
 
 `deploy/worker.mjs` serves the static export and accepts `POST /api/analyze`. It does not call a model.
 
