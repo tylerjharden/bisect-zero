@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 
 const display = localFont({
@@ -44,14 +45,16 @@ const serif = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "BisectZero · Causal Chain Explorer",
+  title: "BisectZero · Causal Tape",
   description: "Single-shot commit bisection benchmark for a bare bug report.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-app="bz" className={`${display.variable} ${ui.variable} ${mono.variable} ${serif.variable}`}>
-      <body>{children}</body>
+      <body>
+        <TooltipProvider delayDuration={200}>{children}</TooltipProvider>
+      </body>
     </html>
   );
 }
