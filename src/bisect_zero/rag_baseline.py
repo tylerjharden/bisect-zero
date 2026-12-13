@@ -135,9 +135,16 @@ class FastEmbedReranker:
         return self._encoder
 
 
-def drop_leaking_chunks(chunks: Sequence[Chunk], needles: Sequence[str]) -> tuple[Chunk, ...]:
+def drop_leaking_chunks(
+    chunks: Sequence[Chunk],
+    needles: Sequence[str],
+    blocked_shas: Sequence[str] = (),
+) -> tuple[Chunk, ...]:
+    blocked = {sha.lower() for sha in blocked_shas if sha}
     kept: list[Chunk] = []
     for chunk in chunks:
+        if chunk.source_sha.lower() in blocked:
+            continue
         lowered = chunk.text.lower()
         if any(needle.lower() in lowered for needle in needles if needle):
             continue

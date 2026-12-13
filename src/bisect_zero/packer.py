@@ -68,13 +68,27 @@ def render_pack(case: Case) -> str:
     return "\n".join(lines)
 
 
+def _dedupe(needles: Sequence[str]) -> tuple[str, ...]:
+    seen: set[str] = set()
+    ordered: list[str] = []
+    for needle in needles:
+        if needle == "" or needle in seen:
+            continue
+        seen.add(needle)
+        ordered.append(needle)
+    return tuple(ordered)
+
+
 def leakage_needles(case: Case) -> tuple[str, ...]:
     needles: list[str] = []
     for commit in excluded_commits(case):
-        needles.append(commit.sha)
+        needles.extend((commit.sha, commit.sha[:12], commit.sha[:7]))
         message = commit.message.strip()
         if message:
             needles.append(message)
+            subject = message.splitlines()[0].strip()
+            if len(subject) >= 16:
+                needles.append(subject)
     for issue in excluded_issues(case):
         title = issue.title.strip()
         if title:
@@ -82,14 +96,7 @@ def leakage_needles(case: Case) -> tuple[str, ...]:
         body = issue.body.strip()
         if body:
             needles.append(body)
-    seen: set[str] = set()
-    ordered: list[str] = []
-    for needle in needles:
-        if needle in seen:
-            continue
-        seen.add(needle)
-        ordered.append(needle)
-    return tuple(ordered)
+    return _dedupe(needles)
 
 
 def leakage_check(text: str, case: Case) -> LeakageReport:
@@ -109,8 +116,32 @@ def sha_needles(sha: str) -> tuple[str, ...]:
     return (sha, sha[:12], sha[:7])
 
 
+def _url_variants(url: str) -> tuple[str, ...]:
+    values = [url]
+    for prefix in ("https://", "http://"):
+        if not url.startswith(prefix):
+            continue
+        rest = url[len(prefix) :]
+        values.append(rest)
+        other = "http://" if prefix == "https://" else "https://"
+        values.append(other + rest)
+    return _dedupe(values)
+
+
 def window_needles(row: ManifestRow) -> tuple[str, ...]:
     return sha_needles(row.bug_introducing_sha) + sha_needles(row.fix_sha)
+
+
+def reference_needles(row: ManifestRow) -> tuple[str, ...]:
+    return _dedupe((*_url_variants(row.issue_url), *_url_variants(row.fix_pr_url), row.regression_test_cmd))
+
+
+def prompt_needles(row: ManifestRow) -> tuple[str, ...]:
+    return _dedupe((*window_needles(row), *reference_needles(row)))
+
+
+def corpus_needles(row: ManifestRow) -> tuple[str, ...]:
+    return sha_needles(row.fix_sha)
 
 
 def manifest_leakage(
@@ -120,20 +151,15 @@ def manifest_leakage(
 ) -> LeakageReport:
     hits: list[str] = []
     lowered = model_text.lower()
-    model_needles = (
-        *window_needles(row),
-        row.issue_url,
-        row.fix_pr_url,
-        row.regression_test_cmd,
-    )
-    for needle in model_needles:
+    needles = prompt_needles(row)
+    for needle in needles:
         if needle.lower() in lowered:
             hits.append(needle)
     if row.in_window_culprit_mention != 0:
         hits.append("in_window_culprit_mention")
     for message in window_messages:
         message_lower = message.lower()
-        for needle in window_needles(row):
+        for needle in needles:
             if needle.lower() in message_lower:
                 hits.append(needle)
                 break

@@ -1,9 +1,11 @@
+import json
 from pathlib import Path
 
 import pytest
 from scipy.stats import binomtest
 
 from bisect_zero.model import load_case_file
+from bisect_zero.subq import parse_prediction_text
 from bisect_zero.scorer import (
     Citation,
     Prediction,
@@ -69,6 +71,30 @@ def test_quote_court_declared_any_and_null_rates():
     assert court.declared_source_rate() == 0.25
     assert court.any_source_rate() == 0.5
     assert court.null_rate() == 0.25
+
+
+def test_quote_court_rejects_a_span_across_two_sources():
+    spanned = "Project notes.\n\nAdjust the parse offset"
+    court = score_trial(_prediction((CULPRIT,), (Citation(spanned, "parser.py"),)), _case()).quote_court
+
+    assert court.any_source_hits == 0
+    assert court.declared_source_hits == 0
+
+
+def test_invalid_first_sha_keeps_its_rank_and_a_leading_brace_does_not_hide_json():
+    case = _case()
+    shifted = score_trial(
+        parse_prediction_text(json.dumps({"ranked_shas": ["111111111111", CULPRIT], "citations": []})),
+        case,
+    )
+    recovered = score_trial(
+        parse_prediction_text('note {not json} ' + json.dumps({"ranked_shas": [CULPRIT], "citations": []})),
+        case,
+    )
+
+    assert shifted.top1 is False
+    assert shifted.mrr == 0.5
+    assert recovered.top1 is True
 
 
 def test_missing_citations_count_as_null():

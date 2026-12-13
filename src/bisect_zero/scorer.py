@@ -83,7 +83,7 @@ def legal_source_texts(case: Case) -> dict[str, str]:
 
 def quote_court_sources(prediction: Prediction, texts: dict[str, str]) -> QuoteCourt:
     citations = prediction.citations or (Citation("", None),)
-    any_text = "\n".join(texts.values())
+    blobs = list(texts.values())
     declared_hits = 0
     any_hits = 0
     nulls = 0
@@ -91,7 +91,7 @@ def quote_court_sources(prediction: Prediction, texts: dict[str, str]) -> QuoteC
         if citation.quote.strip() == "":
             nulls += 1
             continue
-        if citation.quote in any_text:
+        if any(citation.quote in blob for blob in blobs):
             any_hits += 1
         source = citation.declared_source
         if source is not None and citation.quote in texts.get(source, ""):

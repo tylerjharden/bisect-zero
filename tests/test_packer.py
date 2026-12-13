@@ -46,6 +46,22 @@ def test_poisoned_pack_text_fails_leakage_check():
     assert BOUNDARY in report.hits
 
 
+def test_excluded_short_sha_and_subject_fail_when_copied_in():
+    case = load_case_file(FIXTURE).cases[0]
+    pack = render_pack(case)
+
+    short = leakage_check(pack + "\nFixed by 3333333\n", case)
+    subject = leakage_check(pack + "\nRevert the parse offset\n", case)
+    clean = pack_case(case)
+
+    assert short.status == "FAIL"
+    assert "3333333" in short.hits
+    assert subject.status == "FAIL"
+    assert "Revert the parse offset" in subject.hits
+    assert clean.leakage_check == "PASS"
+    assert CULPRIT in clean.text
+
+
 def test_post_boundary_revert_message_fails_when_copied_in():
     case = load_case_file(FIXTURE).cases[0]
     revert = "Revert the parse offset\n\nThis reverts commit 2222222222222222222222222222222222222222"

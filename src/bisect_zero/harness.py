@@ -9,7 +9,7 @@ from typing import Any
 
 from bisect_zero.manifest import Manifest, ManifestRow, load_manifest, primary_rows, reserve_rows
 from bisect_zero.model import ArmName, Case, CaseError, load_case_file
-from bisect_zero.packer import manifest_leakage, pack_case, pack_manifest_row, window_needles
+from bisect_zero.packer import corpus_needles, manifest_leakage, pack_case, pack_manifest_row
 from bisect_zero.rag_baseline import (
     RERANKER_MODEL,
     Chunk,
@@ -116,22 +116,29 @@ def _read_json(path: Path) -> dict[str, Any] | None:
     return payload
 
 
-def _top1_flags(summary: dict[str, Any]) -> list[bool]:
-    flags: list[bool] = []
+def _top1_by_case(summary: dict[str, Any]) -> dict[str, list[bool]]:
     cases = summary.get("cases")
     if not isinstance(cases, list):
         raise ValueError("summary cases must be a list")
+    found: dict[str, list[bool]] = {}
     for case in cases:
         if not isinstance(case, dict):
             raise ValueError("summary case must be an object")
+        case_id = case.get("case_id")
+        if not isinstance(case_id, str) or case_id == "":
+            raise ValueError("summary case_id must be a string")
+        if case_id in found:
+            raise ValueError("summary case_id must be unique")
         runs = case.get("runs")
         if not isinstance(runs, list):
             raise ValueError("summary runs must be a list")
+        flags: list[bool] = []
         for run in runs:
             if not isinstance(run, dict) or not isinstance(run.get("top1"), bool):
                 raise ValueError("summary run top1 must be a boolean")
             flags.append(run["top1"])
-    return flags
+        found[case_id] = flags
+    return found
 
 
 def write_paired(output: Path) -> dict[str, Any] | None:
@@ -139,8 +146,18 @@ def write_paired(output: Path) -> dict[str, Any] | None:
     fair = _read_json(output / "summary-fair_rag.json")
     if full is None or fair is None:
         return None
-    full_flags = _top1_flags(full)
-    fair_flags = _top1_flags(fair)
+    full_cases = _top1_by_case(full)
+    fair_cases = _top1_by_case(fair)
+    if set(full_cases) != set(fair_cases):
+        raise ValueError("paired summaries name different cases")
+    full_flags: list[bool] = []
+    fair_flags: list[bool] = []
+    for case_id, left in full_cases.items():
+        right = fair_cases[case_id]
+        if len(left) != len(right):
+            raise ValueError("paired runs differ in length")
+        full_flags.extend(left)
+        fair_flags.extend(right)
     result = mcnemar_exact(full_flags, fair_flags)
     payload = {
         "schema_version": 1,
@@ -395,7 +412,8 @@ def run_manifest(
                         source = record.get("declared_source")
                         text = record.get("text")
                         if isinstance(source, str) and isinstance(text, str):
-                            sources[source] = text
+                            current = sources.get(source)
+                            sources[source] = text if current is None else f"{current}\n\x00\n{text}"
                 trial = score_sha(prediction, row.bug_introducing_sha, sources)
                 trials.append(trial)
                 _write_json(
@@ -465,7 +483,7 @@ def _run_manifest_once(
         return parse_prediction_text(completion.content), completion.content, None, {"messages": messages}
     if ranker is None:
         raise ValueError("fair_rag requires a reranker")
-    kept = drop_leaking_chunks(chunks, window_needles(row))
+    kept = drop_leaking_chunks(chunks, corpus_needles(row), blocked_shas=(row.fix_sha,))
     ranked = rank_prepared(pack_text, kept, ranker)
     return (
         prediction_from_ranking(ranked),
