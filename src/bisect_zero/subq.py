@@ -126,18 +126,23 @@ def parse_sse(lines: Iterable[str]) -> tuple[str, str, bool]:
 
 
 def parse_prediction_text(content: str) -> Prediction:
-    start = content.find("{")
-    if start < 0:
-        return Prediction((), ())
-    try:
-        payload, _end = json.JSONDecoder().raw_decode(content[start:])
-    except json.JSONDecodeError:
-        return Prediction((), ())
-    if not isinstance(payload, dict):
-        return Prediction((), ())
-    ranked = _ranked_shas(payload.get("ranked_shas"))
-    citations = _citations(payload.get("citations"))
-    return Prediction(tuple(ranked), tuple(citations))
+    decoder = json.JSONDecoder()
+    index = 0
+    while index < len(content):
+        start = content.find("{", index)
+        if start < 0:
+            return Prediction((), ())
+        try:
+            payload, end = decoder.raw_decode(content[start:])
+        except json.JSONDecodeError:
+            index = start + 1
+            continue
+        if isinstance(payload, dict) and "ranked_shas" in payload:
+            ranked = _ranked_shas(payload.get("ranked_shas"))
+            citations = _citations(payload.get("citations"))
+            return Prediction(tuple(ranked), tuple(citations))
+        index = start + end
+    return Prediction((), ())
 
 
 def _ranked_shas(value: object) -> list[str]:
@@ -146,10 +151,9 @@ def _ranked_shas(value: object) -> list[str]:
     ranked: list[str] = []
     for item in value:
         if not isinstance(item, str):
+            ranked.append("")
             continue
-        sha = item.strip().lower()
-        if len(sha) == 40 and all(ch in "0123456789abcdef" for ch in sha):
-            ranked.append(sha)
+        ranked.append(item.strip().lower())
     return ranked
 
 

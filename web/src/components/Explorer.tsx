@@ -292,7 +292,7 @@ export function Explorer() {
           </PopoverContent>
         </Popover>
         <Separator orientation="vertical" className="vr" />
-        <span className="kv"><b>n=3</b> · Savant vs Fair RAG+RR</span>
+        <span className="kv">{fixture ? <><b>sample fixture</b> · n=3</> : <><b>n=3</b> · Savant vs Fair RAG+RR</>}</span>
         <Separator orientation="vertical" className="vr" />
         <span className="kv"><b>@tylerjharden</b></span>
       </header>
@@ -302,7 +302,7 @@ export function Explorer() {
             <>
               <div className="hdr">
                 <div>
-                  <div className="idx"><i>01</i> Causal tape · 46 commits · invoice rounding regression</div>
+                  <div className="idx"><i>01</i> Causal tape · {fixture ? "sample fixture · " : ""}46 commits · invoice rounding regression</div>
                   <motion.h1 className="disp" style={{ marginTop: 12 }} variants={headline} initial={hero || reduce ? "show" : "hidden"} animate="show">
                     The regression began <em>two hops</em><br /><span className="dim">before the bug shipped.</span>
                   </motion.h1>
@@ -317,6 +317,7 @@ export function Explorer() {
                       tokens={meta.tokens}
                       elapsedMs={meta.elapsedMs}
                       showProgress={!hero}
+                      sample={fixture}
                     />
                   ) : null}
                   <ToggleGroup type="single" value={run} onValueChange={chooseRun} className="seg" spacing={0}>

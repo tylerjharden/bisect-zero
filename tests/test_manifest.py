@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pytest
 
-from bisect_zero.harness import LeakageError, main, run_manifest
+from bisect_zero.harness import LeakageError, main, run_manifest, write_paired
 from bisect_zero.manifest import load_manifest, primary_rows, reserve_rows
 from bisect_zero.model import load_case_file
-from bisect_zero.packer import manifest_leakage, pack_manifest_row, window_needles
+from bisect_zero.packer import corpus_needles, manifest_leakage, pack_manifest_row
 from bisect_zero.rag_baseline import Chunk, LexicalReranker, drop_leaking_chunks, rank_prepared
 from bisect_zero.scorer import Citation, Prediction, aggregate_trials, mcnemar_exact, score_sha
 
@@ -112,10 +112,11 @@ def test_oracle_requires_the_full_culprit_sha() -> None:
     assert paired.p_value == pytest.approx(2 * (0.5**12))
 
 
-def test_fair_ranker_uses_the_bare_report_and_drops_a_leaking_chunk() -> None:
+def test_fair_ranker_keeps_the_culprit_log_and_drops_the_fix_commit() -> None:
     row = primary_rows(load_manifest(MANIFEST_PATH))[0]
     other = "1" * 40
     leaking = Chunk("commit:fix", "commit", row.fix_sha, row.fix_sha, f"revert {row.fix_sha}")
+    quiet_fix = Chunk("commit:fix-quiet", "commit", row.fix_sha, row.fix_sha, "rename a local helper")
     culprit = Chunk(
         "commit:culprit",
         "commit",
@@ -123,11 +124,29 @@ def test_fair_ranker_uses_the_bare_report_and_drops_a_leaking_chunk() -> None:
         row.bug_introducing_sha,
         "rewrite initial conftest discovery",
     )
+    git_log = Chunk(
+        "commit:git-log",
+        "commit",
+        row.bug_introducing_sha,
+        row.bug_introducing_sha,
+        f"commit {row.bug_introducing_sha}\n\nrewrite initial conftest discovery",
+    )
     decoy = Chunk("commit:other", "commit", other, other, "changelog note")
-    kept = drop_leaking_chunks((leaking, culprit, decoy), window_needles(row))
-    assert [chunk.source_sha for chunk in kept] == [row.bug_introducing_sha, other]
+    kept = drop_leaking_chunks(
+        (leaking, quiet_fix, culprit, git_log, decoy),
+        corpus_needles(row),
+        blocked_shas=(row.fix_sha,),
+    )
+    assert [chunk.chunk_id for chunk in kept] == ["commit:culprit", "commit:git-log", "commit:other"]
     ranked = rank_prepared(row.bare_bug_report, kept, LexicalReranker())
     assert ranked[0].chunk.source_sha == row.bug_introducing_sha
+
+
+def test_scheme_less_fix_reference_fails_and_the_bare_report_still_passes() -> None:
+    row = primary_rows(load_manifest(MANIFEST_PATH))[0]
+    leaked = manifest_leakage(row, row.bare_bug_report + "\n" + row.fix_pr_url.removeprefix("https://"), ())
+    assert leaked.status == "FAIL"
+    assert pack_manifest_row(row).leakage_check == "PASS"
 
 
 def test_manifest_cli_prepares_twelve_prompts_and_does_not_score_without_a_corpus(tmp_path: Path) -> None:
@@ -163,6 +182,50 @@ def test_manifest_cli_prepares_twelve_prompts_and_does_not_score_without_a_corpu
     assert reserve["rows"][0]["id"] == "BZ-06"
     assert reserve["rows"][0]["leakage_check"] == "FAIL"
     assert reserve["rows"][0]["in_primary_score"] is False
+
+
+def test_paired_summary_matches_cases_by_id(tmp_path: Path) -> None:
+    import json
+
+    full = {
+        "runs": 1,
+        "cases": [
+            {"case_id": "BZ-02", "runs": [{"top1": True}]},
+            {"case_id": "BZ-01", "runs": [{"top1": False}]},
+        ],
+    }
+    fair = {
+        "runs": 1,
+        "cases": [
+            {"case_id": "BZ-01", "runs": [{"top1": False}]},
+            {"case_id": "BZ-02", "runs": [{"top1": True}]},
+        ],
+    }
+    (tmp_path / "summary-full.json").write_text(json.dumps(full), encoding="utf-8")
+    (tmp_path / "summary-fair_rag.json").write_text(json.dumps(fair), encoding="utf-8")
+    paired = write_paired(tmp_path)
+    assert paired is not None
+    assert paired["discordant_full_only"] == 0
+    assert paired["discordant_fair_rag_only"] == 0
+    assert paired["mcnemar_p"] == 1.0
+
+
+def test_shared_path_keeps_every_chunk_quote(tmp_path: Path) -> None:
+    row = primary_rows(load_manifest(MANIFEST_PATH))[0]
+    path = "src/app.py"
+    first = Chunk("file:1", "file", row.bug_introducing_sha, path, "alpha token uniquequote")
+    second = Chunk("file:2", "file", "1" * 40, path, "beta token otherquote")
+    summary = run_manifest(
+        load_manifest(MANIFEST_PATH),
+        "fair_rag",
+        1,
+        tmp_path,
+        reranker="lexical",
+        chunks_by_id={row.id: (first, second)},
+    )
+    court = summary["cases"][0]["runs"][0]["quote_court"]
+    assert court["declared_source_hits"] == 2
+    assert court["any_source_hits"] == 2
 
 
 def test_poisoned_window_aborts_before_a_primary_score(tmp_path: Path) -> None:

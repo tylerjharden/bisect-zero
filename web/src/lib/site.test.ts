@@ -46,6 +46,13 @@ describe("worker", () => {
     const wrong = await handleRequest(new Request("https://bisect.local/api/analyze"), {});
     expect(wrong.status).toBe(405);
 
+    const slash = await handleRequest(new Request("https://bisect.local/api/analyze/", { method: "POST", body: JSON.stringify({ case_id: " BZ-01 " }) }), {});
+    expect(slash.status).toBe(200);
+    expect(await slash.json()).toEqual({ schema_version: 1, case_id: "BZ-01", status: "accepted" });
+
+    const blank = await handleRequest(new Request("https://bisect.local/api/analyze", { method: "POST", body: JSON.stringify({ case_id: "   " }) }), {});
+    expect(blank.status).toBe(400);
+
     let forwarded = false;
     const page = await handleRequest(new Request("https://bisect.local/"), {
       ASSETS: {

@@ -1,6 +1,7 @@
 export async function handleRequest(request, env) {
   const url = new URL(request.url);
-  if (url.pathname === "/api/analyze") {
+  const path = url.pathname.replace(/\/{2,}/g, "/").replace(/\/+$/, "") || "/";
+  if (path === "/api/analyze") {
     if (request.method !== "POST") {
       return json({ error: "method_not_allowed" }, 405);
     }
@@ -10,10 +11,10 @@ export async function handleRequest(request, env) {
     } catch {
       return json({ error: "invalid_json" }, 400);
     }
-    if (body === null || typeof body !== "object" || typeof body.case_id !== "string" || body.case_id === "") {
+    if (body === null || typeof body !== "object" || Array.isArray(body) || typeof body.case_id !== "string" || body.case_id.trim() === "") {
       return json({ error: "case_id_required" }, 400);
     }
-    return json({ schema_version: 1, case_id: body.case_id, status: "accepted" }, 200);
+    return json({ schema_version: 1, case_id: body.case_id.trim(), status: "accepted" }, 200);
   }
   if (!env || !env.ASSETS || typeof env.ASSETS.fetch !== "function") {
     return json({ error: "assets_unavailable" }, 500);
