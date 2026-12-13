@@ -81,9 +81,8 @@ def legal_source_texts(case: Case) -> dict[str, str]:
     return texts
 
 
-def quote_court(prediction: Prediction, case: Case) -> QuoteCourt:
+def quote_court_sources(prediction: Prediction, texts: dict[str, str]) -> QuoteCourt:
     citations = prediction.citations or (Citation("", None),)
-    texts = legal_source_texts(case)
     any_text = "\n".join(texts.values())
     declared_hits = 0
     any_hits = 0
@@ -100,16 +99,24 @@ def quote_court(prediction: Prediction, case: Case) -> QuoteCourt:
     return QuoteCourt(len(citations), declared_hits, any_hits, nulls)
 
 
-def score_trial(prediction: Prediction, case: Case) -> TrialScore:
+def quote_court(prediction: Prediction, case: Case) -> QuoteCourt:
+    return quote_court_sources(prediction, legal_source_texts(case))
+
+
+def score_sha(prediction: Prediction, culprit_sha: str, sources: dict[str, str]) -> TrialScore:
     ranked = prediction.ranked_shas
-    top1 = bool(ranked) and ranked[0] == case.culprit_sha
-    top3 = case.culprit_sha in ranked[:3]
+    top1 = bool(ranked) and ranked[0] == culprit_sha
+    top3 = culprit_sha in ranked[:3]
     mrr = 0.0
     for index, sha in enumerate(ranked, start=1):
-        if sha == case.culprit_sha:
+        if sha == culprit_sha:
             mrr = 1.0 / index
             break
-    return TrialScore(top1, top3, mrr, ranked, quote_court(prediction, case))
+    return TrialScore(top1, top3, mrr, ranked, quote_court_sources(prediction, sources))
+
+
+def score_trial(prediction: Prediction, case: Case) -> TrialScore:
+    return score_sha(prediction, case.culprit_sha, legal_source_texts(case))
 
 
 def clopper_pearson(successes: int, trials: int, confidence: float = 0.95) -> tuple[float, float]:

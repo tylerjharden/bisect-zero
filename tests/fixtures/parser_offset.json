@@ -19,7 +19,7 @@
             },
             {
               "path": "README.txt",
-              "content": "Parse input bytes.\n"
+              "content": "Project notes.\n"
             }
           ]
         },
@@ -71,7 +71,7 @@
         {
           "number": 7,
           "kind": "issue",
-          "title": "Parser returns the wrong value",
+          "title": "Wrong return value",
           "body": "Calling parse yields offbyone on short input.\n",
           "created_at": 1800
         },

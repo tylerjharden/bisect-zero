@@ -33,7 +33,7 @@ def test_fixture_pack_passes_leakage_check():
     assert "Revert the parse offset" not in pack.text
     assert "must stay out of the pack" not in pack.text
     assert "offbyone" in pack.text
-    assert "Parser returns the wrong value" in pack.text
+    assert "Wrong return value" in pack.text
     assert CULPRIT in pack.text
 
 
