@@ -121,6 +121,11 @@ export function Explorer() {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       const target = event.target;
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setCaseOpen((open) => !open);
+        return;
+      }
       if (target instanceof HTMLElement && target.closest("input, textarea, [data-slot='command']")) {
         return;
       }
@@ -343,14 +348,27 @@ export function Explorer() {
           ) : (
             <Empty className="empty-case">
               <EmptyHeader>
-                <EmptyTitle>Case {caseId} has no taped run</EmptyTitle>
-                <EmptyDescription>The ledger fixture is case 03, fixture/ledgerd. Pick that case to open the causal tape.</EmptyDescription>
+                <EmptyTitle>Pick a case</EmptyTitle>
+                <EmptyDescription>Case {caseId} has no taped run. The ledger fixture is case 03, fixture/ledgerd.</EmptyDescription>
               </EmptyHeader>
+              <div className="case-list">
+                {CASES.map((item) => (
+                  <button key={item.id} type="button" className="case-pick" onClick={() => setCaseId(item.id)}>
+                    {item.id}/12 · {item.repo}
+                  </button>
+                ))}
+              </div>
             </Empty>
           )
         ) : (
-          <div className="hdr">
-            <Skeleton className="h-16 w-full" />
+          <div className="load-skel" aria-busy="true" aria-label="Loading the tape">
+            <Skeleton className="skel-hero" />
+            <Skeleton className="skel-tape" />
+            <div className="bot">
+              <Skeleton className="skel-col" />
+              <Skeleton className="skel-col" />
+              <Skeleton className="skel-col" />
+            </div>
           </div>
         )}
       </main>
@@ -360,6 +378,7 @@ export function Explorer() {
         <Kbd>←</Kbd>
         <Kbd>→</Kbd>
         <Kbd>space</Kbd>
+        <Kbd>⌘K</Kbd>
         <ButtonGroup>
           <Button type="button" variant="outline" className="theme-btn" onClick={() => setPaper((value) => !value)}>
             {paper ? "Dark" : "Paper"}
