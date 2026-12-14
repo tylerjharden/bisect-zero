@@ -113,3 +113,89 @@
 12-13 19:14:22 fair BZ-13 culprit_rank=1 of 1418
 12-13 19:14:22 fair BZ-14 culprit_rank=30 of 1402
 12-13 19:14:23 finalized: full calls 25/36
+12-13 19:39:29 prompt BZ-01 cl100k=918928 est=992642 sha=9606835016d2
+12-13 19:39:30 prompt BZ-02 cl100k=2010450 est=2171486 sha=6bfba6244f42
+12-13 19:39:31 prompt BZ-03 cl100k=2913793 est=3147096 sha=b9c7970238e1
+12-13 19:39:33 prompt BZ-04 cl100k=3016574 est=3258099 sha=0279a01f79ac
+12-13 19:39:34 prompt BZ-05 cl100k=1579965 est=1706562 sha=2c15508c6e77
+12-13 19:39:34 prompt BZ-07 cl100k=1888701 est=2039997 sha=0a36bca5b7f4
+12-13 19:39:35 prompt BZ-08 cl100k=2463641 est=2660932 sha=15ba3cdec1f2
+12-13 19:39:37 prompt BZ-09 cl100k=3211245 est=3468344 sha=0051a80605d0
+12-13 19:39:37 prompt BZ-10 cl100k=1562774 est=1687995 sha=46d50505089b
+12-13 19:39:39 prompt BZ-12 cl100k=2983286 est=3222148 sha=87642d75c340
+12-13 19:39:40 prompt BZ-13 cl100k=2754964 est=2975561 sha=75c4ac2a32fc
+12-13 19:39:41 prompt BZ-14 cl100k=2802748 est=3027167 sha=929a1035dfdd
+12-13 19:39:41 fair BZ-01 culprit_rank=303 of 759
+12-13 19:39:41 fair BZ-02 culprit_rank=2 of 1675
+12-13 19:39:41 fair BZ-03 culprit_rank=78 of 4041
+12-13 19:39:41 fair BZ-04 culprit_rank=7 of 4437
+12-13 19:39:41 fair BZ-05 culprit_rank=2 of 1306
+12-13 19:39:41 fair BZ-07 culprit_rank=636 of 2667
+12-13 19:39:41 fair BZ-08 culprit_rank=8 of 2320
+12-13 19:39:42 fair BZ-09 culprit_rank=42 of 3946
+12-13 19:39:42 fair BZ-10 culprit_rank=27 of 1437
+12-13 19:39:42 fair BZ-12 culprit_rank=104 of 1548
+12-13 19:39:42 fair BZ-13 culprit_rank=1 of 1418
+12-13 19:39:42 fair BZ-14 culprit_rank=30 of 1402
+12-13 19:39:42 ledger full for all 11 pending run-2 calls; polling
+12-13 19:44:43 ledger full for all 11 pending run-2 calls; polling
+12-13 19:49:43 ledger full for all 11 pending run-2 calls; polling
+12-13 19:54:44 ledger full for all 11 pending run-2 calls; polling
+12-13 19:59:44 ledger full for all 11 pending run-2 calls; polling
+12-13 20:04:45 ledger full for all 11 pending run-2 calls; polling
+12-13 20:09:45 ledger full for all 11 pending run-2 calls; polling
+12-13 20:14:46 ledger full for all 11 pending run-2 calls; polling
+12-13 20:19:46 ledger full for all 11 pending run-2 calls; polling
+12-13 20:24:47 ledger full for all 11 pending run-2 calls; polling
+12-13 20:29:18 prompt BZ-01 cl100k=918928 est=992642 sha=9606835016d2
+12-13 20:29:19 prompt BZ-02 cl100k=2010450 est=2171486 sha=6bfba6244f42
+12-13 20:29:20 prompt BZ-03 cl100k=2913793 est=3147096 sha=b9c7970238e1
+12-13 20:29:21 prompt BZ-04 cl100k=3016574 est=3258099 sha=0279a01f79ac
+12-13 20:29:22 prompt BZ-05 cl100k=1579965 est=1706562 sha=2c15508c6e77
+12-13 20:29:23 prompt BZ-07 cl100k=1888701 est=2039997 sha=0a36bca5b7f4
+12-13 20:29:24 prompt BZ-08 cl100k=2463641 est=2660932 sha=15ba3cdec1f2
+12-13 20:29:25 prompt BZ-09 cl100k=3211245 est=3468344 sha=0051a80605d0
+12-13 20:29:26 prompt BZ-10 cl100k=1562774 est=1687995 sha=46d50505089b
+12-13 20:29:27 prompt BZ-12 cl100k=2983286 est=3222148 sha=87642d75c340
+12-13 20:29:28 prompt BZ-13 cl100k=2754964 est=2975561 sha=75c4ac2a32fc
+12-13 20:29:29 prompt BZ-14 cl100k=2802748 est=3027167 sha=929a1035dfdd
+12-13 20:29:29 fair BZ-01 culprit_rank=303 of 759
+12-13 20:29:30 fair BZ-02 culprit_rank=2 of 1675
+12-13 20:29:30 fair BZ-03 culprit_rank=78 of 4041
+12-13 20:29:30 fair BZ-04 culprit_rank=7 of 4437
+12-13 20:29:30 fair BZ-05 culprit_rank=2 of 1306
+12-13 20:29:30 fair BZ-07 culprit_rank=636 of 2667
+12-13 20:29:30 fair BZ-08 culprit_rank=8 of 2320
+12-13 20:29:30 fair BZ-09 culprit_rank=42 of 3946
+12-13 20:29:30 fair BZ-10 culprit_rank=27 of 1437
+12-13 20:29:30 fair BZ-12 culprit_rank=104 of 1548
+12-13 20:29:30 fair BZ-13 culprit_rank=1 of 1418
+12-13 20:29:30 fair BZ-14 culprit_rank=30 of 1402
+12-13 20:29:30 ledger full for all 11 pending run-2 calls; polling
+12-13 20:29:47 ledger full for all 11 pending run-2 calls; polling
+12-13 20:34:48 ledger full for all 11 pending run-2 calls; polling
+12-13 20:39:48 ledger full for all 11 pending run-2 calls; polling
+12-13 20:44:49 ledger full for all 11 pending run-2 calls; polling
+12-13 20:46:01 call BZ-04|2 est=3258099 attempt=1
+12-13 20:49:55 done BZ-04|2 lat=234.44s usage={'prompt_tokens': 3225838, 'completion_tokens': 10447, 'total_tokens': 3236285, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 10221}} top1=True ranked=['3e6fe92b', 'c9737ae9', '99d34ba0']
+12-13 20:49:55 call BZ-12|2 est=3222148 attempt=1
+12-13 20:51:41 done BZ-12|2 lat=105.97s usage={'prompt_tokens': 3265857, 'completion_tokens': 1932, 'total_tokens': 3267789, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 1752}} top1=True ranked=['597ee915', 'f6ea54af', '0cc45868']
+12-13 20:51:41 call BZ-03|2 est=3147096 attempt=1
+12-13 21:06:21 done BZ-03|2 lat=879.58s usage={'prompt_tokens': 3114650, 'completion_tokens': 59706, 'total_tokens': 3174356, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 59293}} top1=True ranked=['62e249a1', 'c17d5082', 'a3460280']
+12-13 21:06:21 call BZ-14|2 est=3027167 attempt=1
+12-13 21:07:55 done BZ-14|2 lat=93.98s usage={'prompt_tokens': 3069933, 'completion_tokens': 2256, 'total_tokens': 3072189, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 2127}} top1=True ranked=['30da1f59']
+12-13 21:07:55 call BZ-13|2 est=2975561 attempt=1
+12-13 21:09:15 done BZ-13|2 lat=80.51s usage={'prompt_tokens': 3006053, 'completion_tokens': 1835, 'total_tokens': 3007888, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 1687}} top1=True ranked=['04afd160']
+12-13 21:09:15 call BZ-08|2 est=2660932 attempt=1
+12-13 21:14:10 done BZ-08|2 lat=294.9s usage={'prompt_tokens': 2613603, 'completion_tokens': 24200, 'total_tokens': 2637803, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 24030}} top1=True ranked=['60293416', '148a1913', 'be15556d']
+12-13 21:14:10 call BZ-02|2 est=2171486 attempt=1
+12-13 21:15:21 done BZ-02|2 lat=70.2s usage={'prompt_tokens': 2154169, 'completion_tokens': 1669, 'total_tokens': 2155838, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 1547}} top1=True ranked=['062d91ab']
+12-13 21:15:21 call BZ-07|2 est=2039997 attempt=1
+12-13 21:17:31 done BZ-07|2 lat=130.6s usage={'prompt_tokens': 1983358, 'completion_tokens': 6578, 'total_tokens': 1989936, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 6409}} top1=False ranked=['80efdf6c']
+12-13 21:17:31 call BZ-05|2 est=1706562 attempt=1
+12-13 21:17:46 done BZ-05|2 lat=14.8s usage={'prompt_tokens': 1678935, 'completion_tokens': 1045, 'total_tokens': 1679980, 'prompt_tokens_details': {'cached_tokens': 1678848}, 'completion_tokens_details': {'reasoning_tokens': 762}} top1=True ranked=['12b9bd58', '3a68c084']
+12-13 21:17:46 call BZ-10|2 est=1687995 attempt=1
+12-13 21:19:50 done BZ-10|2 lat=123.6s usage={'prompt_tokens': 1610924, 'completion_tokens': 6496, 'total_tokens': 1617420, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 6307}} top1=False ranked=['193c4924', '508c0086']
+12-13 21:19:50 call BZ-01|2 est=992642 attempt=1
+12-13 21:22:39 done BZ-01|2 lat=169.81s usage={'prompt_tokens': 977995, 'completion_tokens': 15110, 'total_tokens': 993105, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 14728}} top1=False ranked=['76667b24', '46478fad', 'e94518dd']
+12-13 21:22:40 finalized: full calls 36/36

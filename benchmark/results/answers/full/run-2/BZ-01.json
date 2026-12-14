@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "attempts": 1,
+  "latency_s": 169.81,
+  "usage": {
+    "prompt_tokens": 977995,
+    "completion_tokens": 15110,
+    "total_tokens": 993105,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 14728
+    }
+  },
+  "model_reported": "subq-savant-latest",
+  "est_input_tokens": 992642,
+  "raw_text": "{\"ranked_shas\":[\"76667b24b86e5fa3c976640b1120dda6855fa8a8\",\"46478fad53774fad76d829f51679824d0131a0b3\",\"e94518ddef13db739e9ab2c35d11e4f8904f6d13\",\"e178744105e1493a54377f93172aa5933ac70d3f\",\"c8b03ba58d5b2d4a5355f92c4b8518216133458d\"],\"citations\":[{\"quote\":\"Rework the logic a bit to collect the anchors and only then load them.\",\"declared_source\":\"76667b24b86e5fa3c976640b1120dda6855fa8a8\"},{\"quote\":\"Now, conftest fixture registration is deferred until Directory collection.\",\"declared_source\":\"46478fad53774fad76d829f51679824d0131a0b3\"},{\"quote\":\"config: use one `ArgumentParser` instead of creating new one for each parse\",\"declared_source\":\"e94518ddef13db739e9ab2c35d11e4f8904f6d13\"},{\"quote\":\"config: fix duplicate values in Config.known_args_namespace for append actions\",\"declared_source\":\"e178744105e1493a54377f93172aa5933ac70d3f\"},{\"quote\":\"config: replace confusing use of `parse_known_and_unknown_args` in `_preparse`\",\"declared_source\":\"c8b03ba58d5b2d4a5355f92c4b8518216133458d\"}]}",
+  "reasoning_chars": 74186,
+  "raw_ranked": [
+    "76667b24b86e5fa3c976640b1120dda6855fa8a8",
+    "46478fad53774fad76d829f51679824d0131a0b3",
+    "e94518ddef13db739e9ab2c35d11e4f8904f6d13",
+    "e178744105e1493a54377f93172aa5933ac70d3f",
+    "c8b03ba58d5b2d4a5355f92c4b8518216133458d"
+  ],
+  "ranked_shas": [
+    "76667b24b86e5fa3c976640b1120dda6855fa8a8",
+    "46478fad53774fad76d829f51679824d0131a0b3",
+    "e94518ddef13db739e9ab2c35d11e4f8904f6d13",
+    "e178744105e1493a54377f93172aa5933ac70d3f",
+    "c8b03ba58d5b2d4a5355f92c4b8518216133458d"
+  ],
+  "normalisation": [],
+  "empty": false,
+  "top1": false,
+  "top3": false,
+  "mrr": 0.0,
+  "quote_court": {
+    "citation_count": 5,
+    "declared_source_hits": 4,
+    "any_source_hits": 4,
+    "null_count": 0,
+    "declared_source_rate": 0.8,
+    "any_source_rate": 0.8,
+    "null_rate": 0.0
+  },
+  "errors_before": [],
+  "finished_at": "2026-12-14T02:22:39+00:00"
+}

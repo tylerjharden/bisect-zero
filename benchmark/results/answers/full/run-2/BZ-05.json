@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "attempts": 1,
+  "latency_s": 14.8,
+  "usage": {
+    "prompt_tokens": 1678935,
+    "completion_tokens": 1045,
+    "total_tokens": 1679980,
+    "prompt_tokens_details": {
+      "cached_tokens": 1678848
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 762
+    }
+  },
+  "model_reported": "subq-savant-latest",
+  "est_input_tokens": 1706562,
+  "raw_text": "{\"ranked_shas\": [\"12b9bd580198edf88a795b692cbd6a1a05fe408a\", \"3a68c08426326e6c8129e94f98d263131da9a032\"], \"citations\": [{\"quote\": \"    # If the session is about to fail or stop, teardown everything - this is\\n    # necessary to correctly report fixture teardown errors (see #11706)\\n    if item.session.shouldfail or item.session.shouldstop:\\n        nextitem = None\", \"declared_source\": \"12b9bd580198edf88a795b692cbd6a1a05fe408a\"}, {\"quote\": \"Fix reporting of teardown errors in higher-scoped fixtures when using `--maxfail` or `--stepwise`.\", \"declared_source\": \"12b9bd580198edf88a795b692cbd6a1a05fe408a\"}, {\"quote\": \"If multiple errors are raised in teardown, we now re-raise an ``ExceptionGroup`` of them instead of discarding all but the last.\", \"declared_source\": \"3a68c08426326e6c8129e94f98d263131da9a032\"}]}",
+  "reasoning_chars": 3062,
+  "raw_ranked": [
+    "12b9bd580198edf88a795b692cbd6a1a05fe408a",
+    "3a68c08426326e6c8129e94f98d263131da9a032"
+  ],
+  "ranked_shas": [
+    "12b9bd580198edf88a795b692cbd6a1a05fe408a",
+    "3a68c08426326e6c8129e94f98d263131da9a032"
+  ],
+  "normalisation": [],
+  "empty": false,
+  "top1": true,
+  "top3": true,
+  "mrr": 1.0,
+  "quote_court": {
+    "citation_count": 3,
+    "declared_source_hits": 2,
+    "any_source_hits": 2,
+    "null_count": 0,
+    "declared_source_rate": 0.6666666666666666,
+    "any_source_rate": 0.6666666666666666,
+    "null_rate": 0.0
+  },
+  "errors_before": [],
+  "finished_at": "2026-12-14T02:17:46+00:00"
+}

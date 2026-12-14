@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "attempts": 1,
+  "latency_s": 80.51,
+  "usage": {
+    "prompt_tokens": 3006053,
+    "completion_tokens": 1835,
+    "total_tokens": 3007888,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1687
+    }
+  },
+  "model_reported": "subq-savant-latest",
+  "est_input_tokens": 2975561,
+  "raw_text": "{\"ranked_shas\":[\"04afd160767d22c9e8b95a8113564c2a8f1d3d29\"],\"citations\":[{\"quote\":\"urlapi: URL decode hostname before IP address normalization\",\"declared_source\":\"04afd160767d22c9e8b95a8113564c2a8f1d3d29\"},{\"quote\":\"With this, IPv6 addresses that end with '%25' with no following zone id are\\nconsidered invalid.\",\"declared_source\":\"04afd160767d22c9e8b95a8113564c2a8f1d3d29\"}]}",
+  "reasoning_chars": 8058,
+  "raw_ranked": [
+    "04afd160767d22c9e8b95a8113564c2a8f1d3d29"
+  ],
+  "ranked_shas": [
+    "04afd160767d22c9e8b95a8113564c2a8f1d3d29"
+  ],
+  "normalisation": [],
+  "empty": false,
+  "top1": true,
+  "top3": true,
+  "mrr": 1.0,
+  "quote_court": {
+    "citation_count": 2,
+    "declared_source_hits": 2,
+    "any_source_hits": 2,
+    "null_count": 0,
+    "declared_source_rate": 1.0,
+    "any_source_rate": 1.0,
+    "null_rate": 0.0
+  },
+  "errors_before": [],
+  "finished_at": "2026-12-14T02:09:15+00:00"
+}

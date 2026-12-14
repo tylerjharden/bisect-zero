@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "attempts": 1,
+  "latency_s": 123.6,
+  "usage": {
+    "prompt_tokens": 1610924,
+    "completion_tokens": 6496,
+    "total_tokens": 1617420,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 6307
+    }
+  },
+  "model_reported": "subq-savant-latest",
+  "est_input_tokens": 1687995,
+  "raw_text": "{\"ranked_shas\":[\"193c49247c34a4034775250e9aff187cadba6f8b\",\"508c0086f849947819cdb093d4982be0cce9a657\"],\"citations\":[{\"quote\":\"+            title_text.stylize_before(partial_border_style)\",\"declared_source\":\"193c49247c34a4034775250e9aff187cadba6f8b\"},{\"quote\":\"+        partial_border_style = console.get_style(self.border_style)\",\"declared_source\":\"193c49247c34a4034775250e9aff187cadba6f8b\"},{\"quote\":\"+            if text.style:\",\"declared_source\":\"508c0086f849947819cdb093d4982be0cce9a657\"}]}",
+  "reasoning_chars": 30810,
+  "raw_ranked": [
+    "193c49247c34a4034775250e9aff187cadba6f8b",
+    "508c0086f849947819cdb093d4982be0cce9a657"
+  ],
+  "ranked_shas": [
+    "193c49247c34a4034775250e9aff187cadba6f8b",
+    "508c0086f849947819cdb093d4982be0cce9a657"
+  ],
+  "normalisation": [],
+  "empty": false,
+  "top1": false,
+  "top3": false,
+  "mrr": 0.0,
+  "quote_court": {
+    "citation_count": 3,
+    "declared_source_hits": 1,
+    "any_source_hits": 3,
+    "null_count": 0,
+    "declared_source_rate": 0.3333333333333333,
+    "any_source_rate": 1.0,
+    "null_rate": 0.0
+  },
+  "errors_before": [],
+  "finished_at": "2026-12-14T02:19:50+00:00"
+}

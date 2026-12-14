@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "arm": "full",
-  "runs": 2,
+  "runs": 3,
   "model": "subq-savant-latest",
   "dataset_id": "BisectZero v0.1",
   "dataset_sha256": "82b7529459a7c38018785143527989099782ffa457c2fef6b21795969a0c9345",
@@ -55,6 +55,28 @@
             "any_source_rate": 0.0,
             "null_rate": 1.0
           }
+        },
+        {
+          "run_index": 2,
+          "top1": false,
+          "top3": false,
+          "mrr": 0.0,
+          "ranked_shas": [
+            "76667b24b86e5fa3c976640b1120dda6855fa8a8",
+            "46478fad53774fad76d829f51679824d0131a0b3",
+            "e94518ddef13db739e9ab2c35d11e4f8904f6d13",
+            "e178744105e1493a54377f93172aa5933ac70d3f",
+            "c8b03ba58d5b2d4a5355f92c4b8518216133458d"
+          ],
+          "quote_court": {
+            "citation_count": 1,
+            "declared_source_hits": 0,
+            "any_source_hits": 0,
+            "null_count": 1,
+            "declared_source_rate": 0.0,
+            "any_source_rate": 0.0,
+            "null_rate": 1.0
+          }
         }
       ]
     },
@@ -86,6 +108,24 @@
         },
         {
           "run_index": 1,
+          "top1": true,
+          "top3": true,
+          "mrr": 1.0,
+          "ranked_shas": [
+            "062d91ab474881b58ae1ff49b4844402677faf45"
+          ],
+          "quote_court": {
+            "citation_count": 1,
+            "declared_source_hits": 0,
+            "any_source_hits": 0,
+            "null_count": 1,
+            "declared_source_rate": 0.0,
+            "any_source_rate": 0.0,
+            "null_rate": 1.0
+          }
+        },
+        {
+          "run_index": 2,
           "top1": true,
           "top3": true,
           "mrr": 1.0,
@@ -150,6 +190,28 @@
             "any_source_rate": 0.0,
             "null_rate": 1.0
           }
+        },
+        {
+          "run_index": 2,
+          "top1": true,
+          "top3": true,
+          "mrr": 1.0,
+          "ranked_shas": [
+            "62e249a1f934d1073c9a0167077e133c5e0f6270",
+            "c17d50829f3173c85a9810520458a112971d551c",
+            "a346028006a7ca9d07788e837456b3ab3a1209eb",
+            "70f3ad1c1f31b35d4004f92734b4afd6c8fbdecf",
+            "e0d0951945dd4d7a80b1324e4fd6ad59c3c334ad"
+          ],
+          "quote_court": {
+            "citation_count": 1,
+            "declared_source_hits": 0,
+            "any_source_hits": 0,
+            "null_count": 1,
+            "declared_source_rate": 0.0,
+            "any_source_rate": 0.0,
+            "null_rate": 1.0
+          }
         }
       ]
     },
@@ -198,6 +260,26 @@
             "any_source_rate": 0.0,
             "null_rate": 1.0
           }
+        },
+        {
+          "run_index": 2,
+          "top1": true,
+          "top3": true,
+          "mrr": 1.0,
+          "ranked_shas": [
+            "3e6fe92b7ea3c120e8024a970bf37a7c6c137714",
+            "c9737ae914891027da5f0bd39494dd51a3b3f19f",
+            "99d34ba0292e796a8be826c74c8455039f6a9b6f"
+          ],
+          "quote_court": {
+            "citation_count": 1,
+            "declared_source_hits": 0,
+            "any_source_hits": 0,
+            "null_count": 1,
+            "declared_source_rate": 0.0,
+            "any_source_rate": 0.0,
+            "null_rate": 1.0
+          }
         }
       ]
     },
@@ -235,6 +317,25 @@
           "mrr": 1.0,
           "ranked_shas": [
             "12b9bd580198edf88a795b692cbd6a1a05fe408a"
+          ],
+          "quote_court": {
+            "citation_count": 1,
+            "declared_source_hits": 0,
+            "any_source_hits": 0,
+            "null_count": 1,
+            "declared_source_rate": 0.0,
+            "any_source_rate": 0.0,
+            "null_rate": 1.0
+          }
+        },
+        {
+          "run_index": 2,
+          "top1": true,
+          "top3": true,
+          "mrr": 1.0,
+          "ranked_shas": [
+            "12b9bd580198edf88a795b692cbd6a1a05fe408a",
+            "3a68c08426326e6c8129e94f98d263131da9a032"
           ],
           "quote_court": {
             "citation_count": 1,
@@ -295,6 +396,24 @@
             "any_source_rate": 0.0,
             "null_rate": 1.0
           }
+        },
+        {
+          "run_index": 2,
+          "top1": false,
+          "top3": false,
+          "mrr": 0.0,
+          "ranked_shas": [
+            "80efdf6c10c51884416d11b3b575f61157af77fa"
+          ],
+          "quote_court": {
+            "citation_count": 1,
+            "declared_source_hits": 0,
+            "any_source_hits": 0,
+            "null_count": 1,
+            "declared_source_rate": 0.0,
+            "any_source_rate": 0.0,
+            "null_rate": 1.0
+          }
         }
       ]
     },
@@ -343,6 +462,28 @@
             "any_source_rate": 0.0,
             "null_rate": 1.0
           }
+        },
+        {
+          "run_index": 2,
+          "top1": true,
+          "top3": true,
+          "mrr": 1.0,
+          "ranked_shas": [
+            "60293416db69782fd048a7820667afa4ae7c423b",
+            "148a19138c197233cbd3a2cb1f543d468479f1bc",
+            "be15556dbaebc4ab45d3f5f5d34874279831103c",
+            "e909867721a000beaec6340d17ecc39eac6fad4e",
+            "9f34d2ac8743718bfad9fea23079192eac964e1b"
+          ],
+          "quote_court": {
+            "citation_count": 1,
+            "declared_source_hits": 0,
+            "any_source_hits": 0,
+            "null_count": 1,
+            "declared_source_rate": 0.0,
+            "any_source_rate": 0.0,
+            "null_rate": 1.0
+          }
         }
       ]
     },
@@ -375,6 +516,25 @@
         },
         {
           "run_index": 1,
+          "top1": true,
+          "top3": true,
+          "mrr": 1.0,
+          "ranked_shas": [
+            "e6178fe489b7828acc2bb8fd4b56a70b11ab6c6a",
+            "d4076cf07c70d7fccf82aba5c5acae3f3fb99447"
+          ],
+          "quote_court": {
+            "citation_count": 1,
+            "declared_source_hits": 0,
+            "any_source_hits": 0,
+            "null_count": 1,
+            "declared_source_rate": 0.0,
+            "any_source_rate": 0.0,
+            "null_rate": 1.0
+          }
+        },
+        {
+          "run_index": 2,
           "top1": true,
           "top3": true,
           "mrr": 1.0,
@@ -444,6 +604,25 @@
             "any_source_rate": 0.0,
             "null_rate": 1.0
           }
+        },
+        {
+          "run_index": 2,
+          "top1": false,
+          "top3": false,
+          "mrr": 0.0,
+          "ranked_shas": [
+            "193c49247c34a4034775250e9aff187cadba6f8b",
+            "508c0086f849947819cdb093d4982be0cce9a657"
+          ],
+          "quote_court": {
+            "citation_count": 1,
+            "declared_source_hits": 0,
+            "any_source_hits": 0,
+            "null_count": 1,
+            "declared_source_rate": 0.0,
+            "any_source_rate": 0.0,
+            "null_rate": 1.0
+          }
         }
       ]
     },
@@ -490,6 +669,26 @@
             "any_source_rate": 0.0,
             "null_rate": 1.0
           }
+        },
+        {
+          "run_index": 2,
+          "top1": true,
+          "top3": true,
+          "mrr": 1.0,
+          "ranked_shas": [
+            "597ee915c4c6da132dbd1735345b4fa511fde6f6",
+            "f6ea54af32da367463302734ea7a59daf0253c88",
+            "0cc458686c9738de865e4e8324185fdbe888e2d6"
+          ],
+          "quote_court": {
+            "citation_count": 1,
+            "declared_source_hits": 0,
+            "any_source_hits": 0,
+            "null_count": 1,
+            "declared_source_rate": 0.0,
+            "any_source_rate": 0.0,
+            "null_rate": 1.0
+          }
         }
       ]
     },
@@ -521,6 +720,24 @@
         },
         {
           "run_index": 1,
+          "top1": true,
+          "top3": true,
+          "mrr": 1.0,
+          "ranked_shas": [
+            "04afd160767d22c9e8b95a8113564c2a8f1d3d29"
+          ],
+          "quote_court": {
+            "citation_count": 1,
+            "declared_source_hits": 0,
+            "any_source_hits": 0,
+            "null_count": 1,
+            "declared_source_rate": 0.0,
+            "any_source_rate": 0.0,
+            "null_rate": 1.0
+          }
+        },
+        {
+          "run_index": 2,
           "top1": true,
           "top3": true,
           "mrr": 1.0,
@@ -582,51 +799,69 @@
             "any_source_rate": 0.0,
             "null_rate": 1.0
           }
+        },
+        {
+          "run_index": 2,
+          "top1": true,
+          "top3": true,
+          "mrr": 1.0,
+          "ranked_shas": [
+            "30da1f5974d34841b30c4fac3fa5837386f15589"
+          ],
+          "quote_court": {
+            "citation_count": 1,
+            "declared_source_hits": 0,
+            "any_source_hits": 0,
+            "null_count": 1,
+            "declared_source_rate": 0.0,
+            "any_source_rate": 0.0,
+            "null_rate": 1.0
+          }
         }
       ]
     }
   ],
   "aggregate": {
-    "trial_count": 24,
-    "top1_hits": 17,
-    "top1_rate": 0.7083333333333334,
-    "top3_rate": 0.7083333333333334,
-    "mrr": 0.7083333333333334,
+    "trial_count": 36,
+    "top1_hits": 26,
+    "top1_rate": 0.7222222222222222,
+    "top3_rate": 0.7222222222222222,
+    "mrr": 0.7222222222222222,
     "clopper_pearson_95": {
-      "low": 0.4890521861421669,
-      "high": 0.8738479114763087
+      "low": 0.548138854932161,
+      "high": 0.857997552736598
     },
     "quote_court": {
-      "citation_count": 24,
+      "citation_count": 36,
       "declared_source_hits": 0,
       "any_source_hits": 0,
-      "null_count": 24,
+      "null_count": 36,
       "declared_source_rate": 0.0,
       "any_source_rate": 0.0,
       "null_rate": 1.0
     },
     "wilson_95": {
-      "low": 0.5083230633550337,
-      "high": 0.8508535180303913
+      "low": 0.5600751000260289,
+      "high": 0.841516620598654
     },
-    "cases_with_any_hit": 9
+    "cases_with_any_hit": 10
   },
   "metrics": {
-    "calls": 25,
+    "calls": 36,
     "latency_s": {
-      "mean": 131.75,
-      "median": 89.64,
-      "p90": 216.61,
-      "max": 756.18
+      "mean": 152.56,
+      "median": 100.91,
+      "p90": 294.9,
+      "max": 879.58
     },
     "prompt_tokens": {
-      "total": 63454937,
-      "mean": 2538197,
+      "total": 90156252,
+      "mean": 2504340,
       "max": 3350769
     },
     "completion_tokens": {
-      "total": 232287,
-      "mean": 9291
+      "total": 363561,
+      "mean": 10099
     },
     "retries": 2
   }
