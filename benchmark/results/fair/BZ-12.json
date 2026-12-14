@@ -1,0 +1,200 @@
+{
+  "candidates": 1548,
+  "culprit_rank": 104,
+  "latency_s": 6.16,
+  "ranked_shas": [
+    "be39ed19a5124a900626ab377e2afe5f41839830",
+    "40c264db617d025ca5053bc0964a185d11101301",
+    "06bb1587373dcc42ffbe104b214c900936acfb3c",
+    "c2d37463b9629823bac5e3c8e1683da5d2ca94d5",
+    "39e21794a78dc111b3bee7ad916a4dc34c40d32f",
+    "4a382f4bfea7c634a4c38ba8c8325ff9d5c8d579",
+    "7eda757d99f43cb76cd4ef98acfec792d8a30e75",
+    "76f83f0db23846e254d940ec7fe141010077eb88",
+    "a8c852b9a5e4f92e13e0dc23a13ac3520d822c69",
+    "b4538ec5229d716baa5e09b0f41b77c08c849c04",
+    "24ef9de9f4a49fb7e0bde245cd80c8e44e228780",
+    "5ebc820c7d0e510c9780d8bdc064ea8f42edda54",
+    "3eb57d6ba74507df4a597f0a0c775a0eff66ba59",
+    "3631c24861a96f252f6e5e89fb98b3a3e6c13850",
+    "81d253365ce574e8bf58124679475e1fecf2c2aa",
+    "dc3252bedd7e0cc42b0b2381a2b7d107db7c62c0",
+    "06ae0eceb97627fcced7b0f366114bebe898461b",
+    "d5c738c6086abfb6dec8d272bc6743e602d84646",
+    "893e57e84cc00fcf4e48f0f370e419be304592f7",
+    "6758aa722ddf5a6db819b753d96214e15464afb0",
+    "0d4fdbf15d8eec908b3e63b606f112b18a63015e",
+    "fb13923dd67d5196c47e8df9c05b5cca59c1a750",
+    "c4ab33370a80aae61a15a395af7459bb79c0ca15",
+    "c2aa504ab9148b5c284b090c5043d9f0c3fbd903",
+    "9bfa64f850ec03a12385d9a5d5557dffcec267cc",
+    "f09adc3ad16b428e9af10ce04e833ddf0885aa12",
+    "e27abfe2f1fcde7e685bfa789398ab1360cf090e",
+    "e9b9bbac22c26cf67316fa8e6c6b9e831af31949",
+    "30da1f5974d34841b30c4fac3fa5837386f15589",
+    "886f5dea80135d6e70af5f68939f7ed194ef3671",
+    "0ead361904266a1590e361a0dbef16aef8cc7617",
+    "6238888ca7f0e473e9713a7c372fac8f025db569",
+    "09a5b2f2de91e2628cde469514d7c04133988b1b",
+    "784a8ec2c1a3cc4bd676077a28a0d5f6ee7786a5",
+    "89728451234ae39a001098157d43633d7eb3f3db",
+    "3c9a1d3fcf14442a6a71651e3bd49a580abdd8fe",
+    "54c07fd6c5bd8659d2c2744dd51bc6df2adaf3c3",
+    "4ed9db9eef9dc110c92e8c61a91141c16bc2a06b",
+    "7e32f6568772f6830b42c855b686454c20664843",
+    "5ce5c62662f66da5be1e20c1c8dc4584ed410572",
+    "04289c62dea22d28daa60d05c4d7a1f776ab4f9f",
+    "3040971d12dde9bc2509f1c1d01e99b769400805",
+    "d83b528a809afd3e87b002b69afca4e48fc0c7fc",
+    "cd8d8caae82a1767212fd1f5ca878edd3cd81483",
+    "6847733191f3a8d4c475d2a1a8439f6a7edfcd77",
+    "3b43a05e000aa8f65bda513f733a73fefe35d5ca",
+    "e5d7a154d640bee19d83588f6be973e56e8ab4e4",
+    "9640a8ef6f0db21da2ee7864423aa28cc3cecce2",
+    "9da9a0226d5180093c8b5462c1e0eb044cd9a61f",
+    "962097b8dd44ed5b9e7984bc1cdffdbdd566857f"
+  ],
+  "reranker": "BAAI/bge-reranker-base",
+  "top20": [
+    {
+      "bm25": 20.686,
+      "rank": 1,
+      "rerank": -1.2064443826675415,
+      "sha": "be39ed19a5124a900626ab377e2afe5f41839830",
+      "text": "cookie: overhaul and cleanup\n\n- split the huge Curl_cookie_add() into several smaller static functions\n\n- switch to using the common llist instead of custom linked list\n\n- use less memory for *getlist()\n\n- use bitfields for flags in the Cookie struct\n\n- avoid the copy for date parsing\n\n- more consis"
+    },
+    {
+      "bm25": 18.614,
+      "rank": 2,
+      "rerank": -1.9015734195709229,
+      "sha": "40c264db617d025ca5053bc0964a185d11101301",
+      "text": "curl: add byte range support to --variable reading from file\n\nAllowing --variable read a portion of provided files, makes curl work on\npartial files for any options that accepts strings. Like --data and others.\n\nThe byte offset is provided within brackets, with a semicolon separator\nlike: --variable"
+    },
+    {
+      "bm25": 19.58,
+      "rank": 3,
+      "rerank": -2.2894856929779053,
+      "sha": "06bb1587373dcc42ffbe104b214c900936acfb3c",
+      "text": "tool_cfgable: sort struct fields by size, use bitfields for booleans\n\nShrunk struct OperationConfig and struct GlobalConfig by several hundred\nbytes combined. No loss of functionality.\n\nCloses #16211\ndiff --git a/src/tool_cfgable.h b/src/tool_cfgable.h\nindex e1799f8833ed..abc2d3f602d1 100644\n--- a/s"
+    },
+    {
+      "bm25": 19.844,
+      "rank": 4,
+      "rerank": -2.7858519554138184,
+      "sha": "c2d37463b9629823bac5e3c8e1683da5d2ca94d5",
+      "text": "curl/var: change byte offset syntax for assignments\n\nFollow-up to 40c264db617d0 after discussions on IRC.\n\nThe new style is\n\n  name[0-99]=contents\n\nand\n\n  name[0-99]@filename\n\nA) This does not cause the same problems with old curl versions trying\nthe new syntax as this way will cause old curls just "
+    },
+    {
+      "bm25": 18.767,
+      "rank": 5,
+      "rerank": -2.898993492126465,
+      "sha": "39e21794a78dc111b3bee7ad916a4dc34c40d32f",
+      "text": "cookie: fix crash in netscape cookie parsing\n\n- Parse the input string without modifying it.\n\nPrior to this change a segfault could occur if the input string was\nconst because the tokenizer modified the input string. For example if\nthe user set CURLOPT_COOKIELIST to a const string then libcurl would"
+    },
+    {
+      "bm25": 19.445,
+      "rank": 6,
+      "rerank": -3.0544791221618652,
+      "sha": "4a382f4bfea7c634a4c38ba8c8325ff9d5c8d579",
+      "text": "CURLOPT_COOKIE.md: this cookie gets appended to the others\n\n... so it adds the risk of making the header too long. Clarify this\nbetter.\n\nAlso: remove the PSL mention from here since it is not really relevant\nfor this option as this option is for specific *outgoing* cookies only.\n\nReported-by: Hiroki"
+    },
+    {
+      "bm25": 23.013,
+      "rank": 7,
+      "rerank": -3.3660800457000732,
+      "sha": "7eda757d99f43cb76cd4ef98acfec792d8a30e75",
+      "text": "FTP: partly revert eeb7c1280742f5c8fa48a4340fc1e1a1a2c7075a\n\nSince ASCII transfers on FTP means sending CRLF line endings, we should\nstill keep converting them to LF-only on platforms where text files\ntypically do not use CRLF.\n\nThis also DOES NOT convert existing CRLF line endings on ASCII uploads\n"
+    },
+    {
+      "bm25": 18.201,
+      "rank": 8,
+      "rerank": -4.661651611328125,
+      "sha": "76f83f0db23846e254d940ec7fe141010077eb88",
+      "text": "content_encoding: drop support for zlib before 1.2.0.4\n\nzlib 1.2.0.4 was released on 10 August 2003\n\nCloses #16079\ndiff --git a/docs/INTERNALS.md b/docs/INTERNALS.md\nindex ae77f0e54b05..4e42f4fd1015 100644\n--- a/docs/INTERNALS.md\n+++ b/docs/INTERNALS.md\n@@ -26,7 +26,7 @@ versions of libs and build t"
+    },
+    {
+      "bm25": 21.174,
+      "rank": 9,
+      "rerank": -4.893969535827637,
+      "sha": "a8c852b9a5e4f92e13e0dc23a13ac3520d822c69",
+      "text": "cookie: parse only the exact expire date\n\nThe date parser function is very forgiving and skips most \"irrelevant\"\ncharacters in its hunt for a date to figure out. Therefore it is\nimportant to make sure the date string is properly null terminated so\nthat it does not accidentally parse a piece of whate"
+    },
+    {
+      "bm25": 20.629,
+      "rank": 10,
+      "rerank": -5.07424259185791,
+      "sha": "b4538ec5229d716baa5e09b0f41b77c08c849c04",
+      "text": "strparse: switch to curl_off_t as base data type\n\n- add hex and octal parsers to the Curl_str_* family\n- make curlx_strtoofft use these parsers\n- remove all use of strtol() and strtoul() in library code\n- generally use Curl_str_* more than strtoofft, for stricter parsing\n- supports 64-bit universall"
+    },
+    {
+      "bm25": 22.277,
+      "rank": 11,
+      "rerank": -5.134495735168457,
+      "sha": "24ef9de9f4a49fb7e0bde245cd80c8e44e228780",
+      "text": "content_encoding: namespace GZIP flag constants\n\nTo avoid collision with a 3rd-party `RESERVED` symbols.\n\nThis symbol is used in the public header of MSH3 0.7.0.\n\nCloses #15929\ndiff --git a/lib/content_encoding.c b/lib/content_encoding.c\nindex a4b16dda1031..4ed47e69ef26 100644\n--- a/lib/content_enco"
+    },
+    {
+      "bm25": 18.138,
+      "rank": 12,
+      "rerank": -5.443624019622803,
+      "sha": "5ebc820c7d0e510c9780d8bdc064ea8f42edda54",
+      "text": "KNOWN_BUGS: cleanup\n\n- Move all Windows unicode issues into the single \"bug\", as they are all\n  at least semi-related\n\n- Removed ancient issues that are not relevant anymore\n\nCloses #14775\ndiff --git a/docs/KNOWN_BUGS b/docs/KNOWN_BUGS\nindex 2aafa4eca124..2b04630a9ea1 100644\n--- a/docs/KNOWN_BUGS\n++"
+    },
+    {
+      "bm25": 18.719,
+      "rank": 13,
+      "rerank": -5.80052375793457,
+      "sha": "3eb57d6ba74507df4a597f0a0c775a0eff66ba59",
+      "text": "docs: use lowercase curl and libcurl\n\nAdjusted badwords to find them.\n\nPlus: make badwords run on all markdown files in the repo and update\nmarkdowns previously unchecked\n\nCloses #15898\ndiff --git a/.github/scripts/badwords.pl b/.github/scripts/badwords.pl\nindex 3b215e43fb9b..fe30120a6f98 100755\n---"
+    },
+    {
+      "bm25": 23.707,
+      "rank": 14,
+      "rerank": -6.361877918243408,
+      "sha": "3631c24861a96f252f6e5e89fb98b3a3e6c13850",
+      "text": "docs: better explain multi-part byte range behavior\n\n- Better explain that if the requested range (--range or CURLOPT_RANGE)\n  contains multiple ranges then the response contains meta information\n  in addition to the requested bytes.\n\nPrior to this change it was noted that a multiple part response w"
+    },
+    {
+      "bm25": 23.483,
+      "rank": 15,
+      "rerank": -6.7144975662231445,
+      "sha": "81d253365ce574e8bf58124679475e1fecf2c2aa",
+      "text": "verbose.md: mention how carriage-return might occur in headers\n\nFixes #16285\nReported-by: Andrei Korshikov\nCloses #16286\ndiff --git a/docs/cmdline-opts/verbose.md b/docs/cmdline-opts/verbose.md\nindex d29e23a7bb02..21065f7169f0 100644\n--- a/docs/cmdline-opts/verbose.md\n+++ b/docs/cmdline-opts/verbose"
+    },
+    {
+      "bm25": 18.367,
+      "rank": 16,
+      "rerank": -6.739226818084717,
+      "sha": "dc3252bedd7e0cc42b0b2381a2b7d107db7c62c0",
+      "text": "ws-docs: extend WebSocket documentation\n\nCloses #16118\ndiff --git a/docs/libcurl/curl_ws_meta.md b/docs/libcurl/curl_ws_meta.md\nindex 669582eaaf9a..95505b0bdae5 100644\n--- a/docs/libcurl/curl_ws_meta.md\n+++ b/docs/libcurl/curl_ws_meta.md\n@@ -49,6 +49,7 @@ struct curl_ws_frame {\n   int flags;\n   curl"
+    },
+    {
+      "bm25": 28.386,
+      "rank": 17,
+      "rerank": -6.945363998413086,
+      "sha": "06ae0eceb97627fcced7b0f366114bebe898461b",
+      "text": "STRPARSE: amend with recently added functions\n\nCloses #16647\ndiff --git a/docs/internals/STRPARSE.md b/docs/internals/STRPARSE.md\nindex 82fae94bda2a..b01a2e5f2c53 100644\n--- a/docs/internals/STRPARSE.md\n+++ b/docs/internals/STRPARSE.md\n@@ -18,6 +18,9 @@ if(Curl_str_word(&line, &word1, MAX) ||\n   fpr"
+    },
+    {
+      "bm25": 18.869,
+      "rank": 18,
+      "rerank": -7.541571617126465,
+      "sha": "d5c738c6086abfb6dec8d272bc6743e602d84646",
+      "text": "strparse: string parsing helper functions\n\nDesigned to aid converting off from sscanf parsers. sscanf is hard to\nuse right, easy to mess up and often makes for sloppy error checking.\n\nThe new parsers allow more exact and pedandic parsing.\n\nThis new set of functions should be possible to use (and ext"
+    },
+    {
+      "bm25": 23.37,
+      "rank": 19,
+      "rerank": -7.60268497467041,
+      "sha": "893e57e84cc00fcf4e48f0f370e419be304592f7",
+      "text": "INFRASTRUCTURE.md: project infra\n\nCloses #15906\ndiff --git a/.github/scripts/spellcheck.words b/.github/scripts/spellcheck.words\nindex 8d20279a3540..2e90bd0640ce 100644\n--- a/.github/scripts/spellcheck.words\n+++ b/.github/scripts/spellcheck.words\n@@ -123,6 +123,7 @@ CNAME\n CNAMEs\n CODESET\n codeset\n+"
+    },
+    {
+      "bm25": 20.147,
+      "rank": 20,
+      "rerank": -7.777440071105957,
+      "sha": "6758aa722ddf5a6db819b753d96214e15464afb0",
+      "text": "IMAP: add CURLOPT_UPLOAD_FLAGS and --upload-flags\n\nSet properties on the uploaded resource.\n\nTest 3209 and 3210 verify.\n\nCloses #15970\ndiff --git a/docs/TODO b/docs/TODO\nindex 62affea011b3..d4890f95d08a 100644\n--- a/docs/TODO\n+++ b/docs/TODO\n@@ -92,7 +92,6 @@\n \n  9. IMAP\n  9.1 Enhanced capability su"
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "candidates": 1306,
+  "culprit_rank": 2,
+  "latency_s": 2.93,
+  "ranked_shas": [
+    "ca5bbd0a9f56c8f9b3f5a43c47ff11c360f33d0b",
+    "12b9bd580198edf88a795b692cbd6a1a05fe408a",
+    "22b541e4eb46d53370938da239c686eaecbbf8e4",
+    "7378f35b035a75472330cc9ed65d90d127941309",
+    "d3c7ba310ceafe05f1115fa5b6770d1329504aae",
+    "c8792bd0800b8ffc536a6ce251f9eb3075b5f5fa",
+    "2007cf629663055931947e60f630fa1f8f0bef5a",
+    "7f4b63b143c11a93b3fb276297a4fe078e2607b8",
+    "b2ac31cc9fd7191134fca7fd44f177fa645f4465",
+    "8efb4bb9c1339b5ae6403d56e533a14a428102cf",
+    "09b78737a5bde23eb488d5d6649bf966c5809176",
+    "917ce9aa0102c7f0ec8fdac118058c41ffb603e6",
+    "0f18a7fe5e8911fe4b329931dcf8f23cb30130bd",
+    "7431750bb6e48106ded6acd70ef2e4c67aad294a",
+    "4546d5445aaefe6a03957db028c263521dfb5c4b",
+    "3bf2bc55b12e8540b4bb5311db2463845be12fbd",
+    "0311fc3384093b3f04e8b25166508e10e3f1d3df",
+    "5d28a5864001fd6405202217c246f8da925835e5",
+    "52fba25ff94f01e510ff5e7f52da5bb74a32669e",
+    "eefc9d47fc40a9d5971a6207689c50efb1555a95",
+    "612489e2bdf0c39818474e7c4e37b367646f79ae",
+    "4797deab998622d2fda34e96920f6d672d30e8b0",
+    "59e7d2bbc9f6b29734fc744664a58beec65c6ccb",
+    "1caa099e42739bf96ef007297895dffda8c07e60",
+    "b41acaea1203abd25b83699e12124fed06fa9f9f",
+    "5a040aef97baf5e11fae72ed13c11a877eff16ae",
+    "82fda31e99b8302c0a242ed33afa2557adb30d5b",
+    "dda7673f571873872ad89357265164005356aae0",
+    "e54c6a1362589b32a2e63bb780192b86216ecec8",
+    "c0e3071fdf21eb5bf46478dc7b707720c7c25f1b",
+    "3f71680ac0eb7646707b82e768f1302fcff3a357",
+    "165fbbd12a74ab639d61ce1f28dfef1511a2c2e2",
+    "f7542f629232633b8c9bfeee5c14de19e1070d7f",
+    "4deb38b2edc97e559df067c4d3e4d2b70d2e5f53",
+    "62d975a69ee06bc4e94a5719145fe65a0c6c4bef",
+    "04e0db7e4895362925df294296d43a50d194ece8",
+    "7f73722c4adedd3b9da6d7efe5b699a5bbc0ee0d",
+    "9e491f430e5f1e82eb75682342db4e933dd45073",
+    "a21fb87a90974189c1b8b26189959507189bb3a1",
+    "b28bb01c4ee2933847b53916164dedba69be2107",
+    "01f38aca440f0fd2a0526c08441e419ee8f34880",
+    "7690a0ddf15785f0af0e9a4cf8524379c53cd061",
+    "d97295730330f7686a155dd6482405ad4a823b1d",
+    "a616adf3aef6057203994852a8e0ae3cef54e0e3",
+    "d4872f5df75cc4a8a875fe783ae1e0307b2b8b47",
+    "7af1e4e4edf706c261a246b3a060cf7b906f617b",
+    "28783e5d23beb23de8f2abff04c7cfada00c9f8b",
+    "a42530a09d657f3a6b22ad8a45ac5d29068dd8b4",
+    "ab6cae21262dff2581d5ce6e69be6c79abddc7ab",
+    "a88ae8289cd21d39dd360666bb2e83dfa98b215e"
+  ],
+  "reranker": "BAAI/bge-reranker-base",
+  "top20": [
+    {
+      "bm25": 18.278,
+      "rank": 1,
+      "rerank": 4.25315523147583,
+      "sha": "ca5bbd0a9f56c8f9b3f5a43c47ff11c360f33d0b",
+      "text": "Merge pull request #11835 from pytest-dev/release-8.0.0rc2\n\nPrepare release version 8.0.0rc2\n\n(cherry picked from commit 97960bdd148972b2f26bd9b336163e590bbc4c6b)\ndiff --git a/changelog/11233.feature.rst b/changelog/11233.feature.rst\ndeleted file mode 100644\nindex c465def84ec..00000000000\n--- a/chan"
+    },
+    {
+      "bm25": 35.28,
+      "rank": 2,
+      "rerank": 2.8587069511413574,
+      "sha": "12b9bd580198edf88a795b692cbd6a1a05fe408a",
+      "text": "Fix teardown error reporting when `--maxfail=1` (#11721)\n\nCo-authored-by: Ran Benita <ran@unusedvar.com>\ndiff --git a/AUTHORS b/AUTHORS\nindex 14a35c3d5c3..67e794527fb 100644\n--- a/AUTHORS\n+++ b/AUTHORS\n@@ -54,6 +54,7 @@ Aviral Verma\n Aviv Palivoda\n Babak Keyvani\n Barney Gale\n+Ben Brown\n Ben Gartner\n"
+    },
+    {
+      "bm25": 19.5,
+      "rank": 3,
+      "rerank": 1.0246535539627075,
+      "sha": "22b541e4eb46d53370938da239c686eaecbbf8e4",
+      "text": "Merge pull request #11993 from pytest-dev/release-8.0.1\n\nPrepare release 8.0.1\n\n(cherry picked from commit 68524d48586e7f8d070fc1146e5ff90e770d0382)\ndiff --git a/changelog/11875.bugfix.rst b/changelog/11875.bugfix.rst\ndeleted file mode 100644\nindex d646be6314f..00000000000\n--- a/changelog/11875.bugf"
+    },
+    {
+      "bm25": 18.308,
+      "rank": 4,
+      "rerank": 0.4556773006916046,
+      "sha": "7378f35b035a75472330cc9ed65d90d127941309",
+      "text": "Update fixtures.rst w/ finalizer order\n\nCo-authored-by: Bruno Oliveira <nicoddemus@gmail.com>\ndiff --git a/doc/en/how-to/fixtures.rst b/doc/en/how-to/fixtures.rst\nindex b90b40619f5..8ab498bd7d4 100644\n--- a/doc/en/how-to/fixtures.rst\n+++ b/doc/en/how-to/fixtures.rst\n@@ -735,8 +735,81 @@ does offer s"
+    },
+    {
+      "bm25": 18.302,
+      "rank": 5,
+      "rerank": -0.07970090210437775,
+      "sha": "d3c7ba310ceafe05f1115fa5b6770d1329504aae",
+      "text": "Merge pull request #11744 from pytest-dev/release-8.0.0rc1\n\nPrepare release 8.0.0rc1\n\n(cherry picked from commit 665e4e58d3fba8319e922674c286e92f070e6ec3)\ndiff --git a/changelog/10441.feature.rst b/changelog/10441.feature.rst\ndeleted file mode 100644\nindex 0019926ac4d..00000000000\n--- a/changelog/10"
+    },
+    {
+      "bm25": 25.935,
+      "rank": 6,
+      "rerank": -0.4887320101261139,
+      "sha": "c8792bd0800b8ffc536a6ce251f9eb3075b5f5fa",
+      "text": "python,unittest: replace obj fixture patching with `FixtureManager._register_fixture`\n\nInstead of modifying user objects like modules and classes that we\nreally shouldn't be touching, use the new `_register_fixture` internal\nAPI to do it directly.\ndiff --git a/src/_pytest/python.py b/src/_pytest/pyt"
+    },
+    {
+      "bm25": 19.011,
+      "rank": 7,
+      "rerank": -0.5206009745597839,
+      "sha": "2007cf629663055931947e60f630fa1f8f0bef5a",
+      "text": "fixtures: remove a level of indentation\n\nA bit easier to follow.\ndiff --git a/src/_pytest/fixtures.py b/src/_pytest/fixtures.py\nindex 67eb0542574..b13d9e70399 100644\n--- a/src/_pytest/fixtures.py\n+++ b/src/_pytest/fixtures.py\n@@ -169,33 +169,31 @@ def get_parametrized_fixture_keys(\n     the specifie"
+    },
+    {
+      "bm25": 22.965,
+      "rank": 8,
+      "rerank": -1.0865167379379272,
+      "sha": "7f4b63b143c11a93b3fb276297a4fe078e2607b8",
+      "text": "Merge pull request #10259 from pytest-dev/release-7.1.3\n\nPrepare release 7.1.3\n\n(cherry picked from commit 3739e6cd4830cf707dff3fb5c5b93d7a2cec3663)\ndiff --git a/changelog/10060.bugfix.rst b/changelog/10060.bugfix.rst\ndeleted file mode 100644\nindex c8941820eca..00000000000\n--- a/changelog/10060.bugf"
+    },
+    {
+      "bm25": 24.561,
+      "rank": 9,
+      "rerank": -1.4802451133728027,
+      "sha": "b2ac31cc9fd7191134fca7fd44f177fa645f4465",
+      "text": "Merge pull request #10659 from pytest-dev/release-7.2.1\n\nPrepare release 7.2.1\n\n(cherry picked from commit 94c05bc2a489a3d6eb5cb47991741f8a61bb4099)\ndiff --git a/changelog/10452.bugfix.rst b/changelog/10452.bugfix.rst\ndeleted file mode 100644\nindex d8f7dded455..00000000000\n--- a/changelog/10452.bugf"
+    },
+    {
+      "bm25": 26.45,
+      "rank": 10,
+      "rerank": -1.5193935632705688,
+      "sha": "8efb4bb9c1339b5ae6403d56e533a14a428102cf",
+      "text": "Do not update cache from xdist worker (#10641)\ndiff --git a/AUTHORS b/AUTHORS\nindex a4ca9926760..7cf1748e606 100644\n--- a/AUTHORS\n+++ b/AUTHORS\n@@ -315,6 +315,7 @@ Samuel Searles-Bryant\n Samuele Pedroni\n Sanket Duthade\n Sankt Petersbug\n+Saravanan Padmanaban\n Segev Finer\n Serhii Mozghovyi\n Seth Junot"
+    },
+    {
+      "bm25": 19.2,
+      "rank": 11,
+      "rerank": -2.0927577018737793,
+      "sha": "09b78737a5bde23eb488d5d6649bf966c5809176",
+      "text": "Move `fixtures.py::add_funcarg_pseudo_fixture_def` to `Metafunc.parametrize` (#11220)\n\nTo remove fixtures.py::add_funcargs_pseudo_fixture_def and add its logic\r\ni.e. registering funcargs as params and making corresponding fixturedefs,\r\nright to Metafunc.parametrize in which parametrization takes pla"
+    },
+    {
+      "bm25": 24.528,
+      "rank": 12,
+      "rerank": -2.373248815536499,
+      "sha": "917ce9aa0102c7f0ec8fdac118058c41ffb603e6",
+      "text": "Fix user_properties not saved to XML if fixture errors during teardown\n\nMove handling of user_properties to `finalize()`.\r\n\r\nPreviously if a fixture failed during teardown, `pytest_runtest_logreport` would not be called with \"teardown\", resulting in the user properties not being saved on the JUnit X"
+    },
+    {
+      "bm25": 17.937,
+      "rank": 13,
+      "rerank": -2.7561111450195312,
+      "sha": "0f18a7fe5e8911fe4b329931dcf8f23cb30130bd",
+      "text": "Remove deprecated nose support\ndiff --git a/README.rst b/README.rst\nindex bbf41a18399..6e4772b04ac 100644\n--- a/README.rst\n+++ b/README.rst\n@@ -97,8 +97,8 @@ Features\n - `Modular fixtures <https://docs.pytest.org/en/stable/explanation/fixtures.html>`_ for\n   managing small or parametrized long-lived"
+    },
+    {
+      "bm25": 18.243,
+      "rank": 14,
+      "rerank": -2.9382214546203613,
+      "sha": "7431750bb6e48106ded6acd70ef2e4c67aad294a",
+      "text": "doc: have tighter control on what autodoc shows\n\nNew versions of sphinx starting showing `__init__` parameters even when\nwe don't want them to show because they are private (have `_ispytest`\nargument).\n\nThe only working solution I found was to switch to\n`autodoc_typehints_description_target = \"docum"
+    },
+    {
+      "bm25": 19.292,
+      "rank": 15,
+      "rerank": -3.1515793800354004,
+      "sha": "4546d5445aaefe6a03957db028c263521dfb5c4b",
+      "text": "Upgrade blacken-doc to black's 2024 style (#11899)\ndiff --git a/.pre-commit-config.yaml b/.pre-commit-config.yaml\nindex 244fe48e052..52429647741 100644\n--- a/.pre-commit-config.yaml\n+++ b/.pre-commit-config.yaml\n@@ -8,7 +8,7 @@ repos:\n     rev: 1.16.0\n     hooks:\n     -   id: blacken-docs\n-        a"
+    },
+    {
+      "bm25": 19.268,
+      "rank": 16,
+      "rerank": -3.4164013862609863,
+      "sha": "3bf2bc55b12e8540b4bb5311db2463845be12fbd",
+      "text": "Add deprecations for tests written for `nose` (#9907)\n\nFixes #9886\ndiff --git a/.gitignore b/.gitignore\nindex 935da3b9a2e..3cac2474a59 100644\n--- a/.gitignore\n+++ b/.gitignore\n@@ -50,6 +50,7 @@ coverage.xml\n .project\n .settings\n .vscode\n+__pycache__/\n \n # generated by pip\n pip-wheel-metadata/\ndiff -"
+    },
+    {
+      "bm25": 20.643,
+      "rank": 17,
+      "rerank": -4.520603656768799,
+      "sha": "0311fc3384093b3f04e8b25166508e10e3f1d3df",
+      "text": "Apply suggestions from code review\n\nCo-authored-by: Bruno Oliveira <nicoddemus@gmail.com>\ndiff --git a/.github/workflows/test.yml b/.github/workflows/test.yml\nindex 68f05a58ac4..b3f258f1c21 100644\n--- a/.github/workflows/test.yml\n+++ b/.github/workflows/test.yml\n@@ -93,7 +93,8 @@ jobs:\n           - "
+    },
+    {
+      "bm25": 17.955,
+      "rank": 18,
+      "rerank": -5.2781901359558105,
+      "sha": "5d28a5864001fd6405202217c246f8da925835e5",
+      "text": "Remove docs on Python 2.7 and 3.4 Support (#9957)\n\nThis extensive explanation is not need anymore because they are now\r\nunsupported for a long time.\r\n\r\nInstead add as short section on Python version compatibility in the\r\nbackward compatibility docs.\ndiff --git a/doc/en/backwards-compatibility.rst b/"
+    },
+    {
+      "bm25": 19.825,
+      "rank": 19,
+      "rerank": -5.713827610015869,
+      "sha": "52fba25ff94f01e510ff5e7f52da5bb74a32669e",
+      "text": "[flake8-bugbear] Fix all the useless expressions that are justified\ndiff --git a/pyproject.toml b/pyproject.toml\nindex bda2091a383..7adb204674a 100644\n--- a/pyproject.toml\n+++ b/pyproject.toml\n@@ -148,7 +148,6 @@ ignore = [\n     \"B011\", # Do not `assert False` (`python -O` removes these calls)\n     "
+    },
+    {
+      "bm25": 17.937,
+      "rank": 20,
+      "rerank": -6.5717267990112305,
+      "sha": "eefc9d47fc40a9d5971a6207689c50efb1555a95",
+      "text": "[DOCS] Clarify tmp_path directory location and retention (#11830)\n\nFixes #11789 and #11790\ndiff --git a/AUTHORS b/AUTHORS\nindex 353489b6cd2..803bb2b183f 100644\n--- a/AUTHORS\n+++ b/AUTHORS\n@@ -141,6 +141,7 @@ Evgeny Seliverstov\n Fabian Sturm\n Fabien Zarifian\n Fabio Zadrozny\n+faph\n Felix Hofst\u00e4tter\n F"
+    }
+  ]
+}

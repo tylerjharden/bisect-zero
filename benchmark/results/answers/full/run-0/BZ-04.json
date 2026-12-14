@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "attempts": 1,
+  "latency_s": 122.66,
+  "usage": {
+    "prompt_tokens": 3225838,
+    "completion_tokens": 1913,
+    "total_tokens": 3227751,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1665
+    }
+  },
+  "model_reported": "subq-savant-latest",
+  "est_input_tokens": 3258099,
+  "raw_text": "{\"ranked_shas\": [\"3e6fe92b7ea3c120e8024a970bf37a7c6c137714\", \"a1f841d5d26364b45de70f5a61a03adecc6b5462\", \"7d8d1b4440028660c81ca242968df89e8c6b896e\"], \"citations\": [{\"quote\": \"skipping: refactor skipif/xfail mark evaluation\", \"declared_source\": \"3e6fe92b7ea3c120e8024a970bf37a7c6c137714\"}, {\"quote\": \"# Saves the xfail mark evaluation. Can be refreshed during call if None.\", \"declared_source\": \"3e6fe92b7ea3c120e8024a970bf37a7c6c137714\"}, {\"quote\": \"skipping: use pytest_runtest_call instead of pytest_pyfunc_call\", \"declared_source\": \"a1f841d5d26364b45de70f5a61a03adecc6b5462\"}]}",
+  "reasoning_chars": 7350,
+  "raw_ranked": [
+    "3e6fe92b7ea3c120e8024a970bf37a7c6c137714",
+    "a1f841d5d26364b45de70f5a61a03adecc6b5462",
+    "7d8d1b4440028660c81ca242968df89e8c6b896e"
+  ],
+  "ranked_shas": [
+    "3e6fe92b7ea3c120e8024a970bf37a7c6c137714",
+    "a1f841d5d26364b45de70f5a61a03adecc6b5462",
+    "7d8d1b4440028660c81ca242968df89e8c6b896e"
+  ],
+  "normalisation": [],
+  "empty": false,
+  "top1": true,
+  "top3": true,
+  "mrr": 1.0,
+  "quote_court": {
+    "citation_count": 3,
+    "declared_source_hits": 3,
+    "any_source_hits": 3,
+    "null_count": 0,
+    "declared_source_rate": 1.0,
+    "any_source_rate": 1.0,
+    "null_rate": 0.0
+  },
+  "errors_before": [],
+  "finished_at": "2026-12-13T22:58:01+00:00"
+}

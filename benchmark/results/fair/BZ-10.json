@@ -1,0 +1,200 @@
+{
+  "candidates": 1437,
+  "culprit_rank": 27,
+  "latency_s": 5.96,
+  "ranked_shas": [
+    "69e1618f1f3aae6589cd6210d9d318ab0cdf91da",
+    "6d443ddaf0ef5cf4e1425b5ff932650dd2692cc0",
+    "1c426f40ed48bd9adcdfa008ae9724410f54132f",
+    "8f738c7f2af3f2757c47d4c3235f10133b4eb5c3",
+    "365932b7d97ff6164850f17cf3925d93800ca880",
+    "aebc1158fcb457f5e1a691591a121613a5417322",
+    "508c0086f849947819cdb093d4982be0cce9a657",
+    "d6b9178385484ec7c9c93e601030f7c66a0d6f2f",
+    "55c80fbeb13f8870b00477a51302e5fccd00c34f",
+    "1fc109cfe3f6813f9d3241b423a9744307a38501",
+    "ca3e966de90b41df8ac215481044df1beea9d3bd",
+    "a7124ea10c647728508ef6897685db446ef96f0b",
+    "2e814dee472e61adba56a6fbf6dcc8f672d0a705",
+    "e4c9fc22d7c84eb5c15e1669bc733f16a4f91667",
+    "1b3d0ae1de9528af651ff01069e010bf176b5549",
+    "113997ac515a832da9ec05d0a90a48277d71d3e6",
+    "ec3e849737d13eef29a4afe6d7dc28fd0b8c417a",
+    "b4ec05830569fb3696270711dcc1a346bffbc28e",
+    "1a11ea3449d18549ab492312140bf350933245bb",
+    "084412d854a46b29269fbc86aab5605e15e3f763",
+    "95049662d6bcc50fcee95ea3a25860161641adf2",
+    "d87498bf3600dadc294c0b6058683dba54f5fb2c",
+    "066c024be2d6faa7eae2f3dd2ea1cb4543a3d454",
+    "d8f08fd607f3982366e3faaa9ebe1fdd1b5fe849",
+    "245649b3e2d6e16aef315d95904df26bee7b8550",
+    "79a41db38f3f2d20610d3b9cfe9b18074374ffca",
+    "7a38204cb51dee761792a6b086784602899f06df",
+    "f14920de99cd5a92f1657c3603739ebb57e1ac4e",
+    "2d441954825ce653528be677466cf7d687c90ea0",
+    "73a9ec0a5ef8ca6d812c19dc0acdeee7a7f9dbb5",
+    "32d6e99a8ff514eb8db60367626fa40b998a7a94",
+    "13f9b4f874985cc2aeafc7954251597acdaa8544",
+    "bb00fc96ee09525e5b5f2ffe7762138b5999e949",
+    "501dcbdfe8aeae8aabca8d5ad2a0e0b45045aff0",
+    "5d3e44bbc6c1907f0a63dad118c86e079055f3be",
+    "b423f742ad4c55d98c399b2c6abf8b9c135f979d",
+    "9175392a5c9363138e7af755cb6ef2a55d9b909d",
+    "cb56ec7ebbbb9da1637efded61e3678c1660bcf5",
+    "e6cdda5f73540373b5425add3ebadab495f634b5",
+    "fd7b32603cf0bcb4e5b631202134b4d77ed121fc",
+    "2a33a77eb78298cbed2ec0e4d9b007510caa882f",
+    "ae12e09065ad33d189bf28bdd4c4ace41f709d93",
+    "92e7164773ab1a0dd438ba43fee5d3b76b28ba1a",
+    "8e58adcab0750406dac30fc22f3183d415c5a559",
+    "65bdea6aff5b6fa9ceffeb29048d036626016977",
+    "4200f51d92b146556bf5e4b42468377f8d87365e",
+    "9499295751de4c7e2d3349ed7d4cccbc81169903",
+    "7f8565c10a6c4a314e7cd4e5d5fe230ac5b4c692",
+    "b97abfcaccb7ff137360e922d557acf34c26a708",
+    "1e0e33e9440a17c3d041ad907bea554188f3a37f"
+  ],
+  "reranker": "BAAI/bge-reranker-base",
+  "top20": [
+    {
+      "bm25": 79.763,
+      "rank": 1,
+      "rerank": 0.021773289889097214,
+      "sha": "69e1618f1f3aae6589cd6210d9d318ab0cdf91da",
+      "text": "test(panel): add regression test for title with border color\n\nIt looks like there's a history of issues related to the panel border\nstyle, so add a test to prevent any regressions.\ndiff --git a/tests/test_panel.py b/tests/test_panel.py\nindex 65eb9bc0ab..a21e67ceec 100644\n--- a/tests/test_panel.py\n++"
+    },
+    {
+      "bm25": 60.968,
+      "rank": 2,
+      "rerank": -0.06949236243963242,
+      "sha": "6d443ddaf0ef5cf4e1425b5ff932650dd2692cc0",
+      "text": "panel bug\ndiff --git a/rich/panel.py b/rich/panel.py\nindex 151fe5f017..fc2807c313 100644\n--- a/rich/panel.py\n+++ b/rich/panel.py\n@@ -1,14 +1,13 @@\n-from typing import Optional, TYPE_CHECKING\n-\n-from .box import Box, ROUNDED\n+from typing import TYPE_CHECKING, Optional\n \n from .align import AlignMetho"
+    },
+    {
+      "bm25": 64.973,
+      "rank": 3,
+      "rerank": -0.23829692602157593,
+      "sha": "1c426f40ed48bd9adcdfa008ae9724410f54132f",
+      "text": "docstring supplement for Panel class\ndiff --git a/rich/panel.py b/rich/panel.py\nindex d522d80b51..fce30d86d7 100644\n--- a/rich/panel.py\n+++ b/rich/panel.py\n@@ -22,11 +22,13 @@ class Panel(JupyterMixin):\n \n     Args:\n         renderable (RenderableType): A console renderable object.\n-        box (Box"
+    },
+    {
+      "bm25": 114.543,
+      "rank": 4,
+      "rerank": -1.079822301864624,
+      "sha": "8f738c7f2af3f2757c47d4c3235f10133b4eb5c3",
+      "text": "Support reverse, bold (bright), and dim\ndiff --git a/rich/_win32_console.py b/rich/_win32_console.py\nindex 05f81b1b9c..efaf73271b 100644\n--- a/rich/_win32_console.py\n+++ b/rich/_win32_console.py\n@@ -237,6 +237,8 @@ class LegacyWindowsTerm:\n         file (IO[str]): The file which the Windows Console "
+    },
+    {
+      "bm25": 59.794,
+      "rank": 5,
+      "rerank": -1.1099387407302856,
+      "sha": "365932b7d97ff6164850f17cf3925d93800ca880",
+      "text": "more scrubbing\ndiff --git a/CODE_OF_CONDUCT.md b/CODE_OF_CONDUCT.md\nindex c68a49b071..5d048990da 100644\n--- a/CODE_OF_CONDUCT.md\n+++ b/CODE_OF_CONDUCT.md\n@@ -55,7 +55,7 @@ further defined and clarified by project maintainers.\n ## Enforcement\n \n Instances of abusive, harassing, or otherwise unaccepta"
+    },
+    {
+      "bm25": 60.543,
+      "rank": 6,
+      "rerank": -1.484731912612915,
+      "sha": "aebc1158fcb457f5e1a691591a121613a5417322",
+      "text": "faqs\ndiff --git a/FAQ.md b/FAQ.md\nindex 01935f6788..e8129f429b 100644\n--- a/FAQ.md\n+++ b/FAQ.md\n@@ -1,55 +1,81 @@\n \n # Frequently Asked Questions\n-- [Why does emoji break alignment in a Table or Panel?](#why-does-emoji-break-alignment-in-a-table-or-panel)\n-- [Why does content in square brackets disa"
+    },
+    {
+      "bm25": 65.193,
+      "rank": 7,
+      "rerank": -2.123662233352661,
+      "sha": "508c0086f849947819cdb093d4982be0cce9a657",
+      "text": "respect text.style in panels\ndiff --git a/rich/panel.py b/rich/panel.py\nindex 77fdc6a47a..8cfa6f4a24 100644\n--- a/rich/panel.py\n+++ b/rich/panel.py\n@@ -175,6 +175,9 @@ def align_text(\n             text = text.copy()\n             text.truncate(width)\n             excess_space = width - cell_len(text."
+    },
+    {
+      "bm25": 60.343,
+      "rank": 8,
+      "rerank": -2.922635316848755,
+      "sha": "d6b9178385484ec7c9c93e601030f7c66a0d6f2f",
+      "text": "implement exception groups\ndiff --git a/rich/default_styles.py b/rich/default_styles.py\nindex 3975a3615f..ec2773b9cb 100644\n--- a/rich/default_styles.py\n+++ b/rich/default_styles.py\n@@ -122,6 +122,7 @@\n     \"traceback.offset\": Style(color=\"bright_red\", bold=True),\n     \"traceback.error_range\": Style"
+    },
+    {
+      "bm25": 73.145,
+      "rank": 9,
+      "rerank": -3.0117011070251465,
+      "sha": "55c80fbeb13f8870b00477a51302e5fccd00c34f",
+      "text": "[console] PR feedback on SVG elements namespacing\ndiff --git a/rich/_console.py b/rich/_console.py\nindex a99604605b..f9217b2a22 100644\n--- a/rich/_console.py\n+++ b/rich/_console.py\n@@ -39,30 +39,30 @@\n             font-style: bold;\n             font-weight: 700;\n         }}\n-        #{wrapper_id} sp"
+    },
+    {
+      "bm25": 60.059,
+      "rank": 10,
+      "rerank": -3.1928954124450684,
+      "sha": "1fc109cfe3f6813f9d3241b423a9744307a38501",
+      "text": "group exceptions\ndiff --git a/rich/traceback.py b/rich/traceback.py\nindex b1a571bd6d..a09aa6441d 100644\n--- a/rich/traceback.py\n+++ b/rich/traceback.py\n@@ -483,7 +483,7 @@ def get_locals(\n \n                 last_instruction: Optional[Tuple[Tuple[int, int], Tuple[int, int]]]\n                 last_ins"
+    },
+    {
+      "bm25": 70.663,
+      "rank": 11,
+      "rerank": -3.3595809936523438,
+      "sha": "ca3e966de90b41df8ac215481044df1beea9d3bd",
+      "text": "Handle legacy windows error\ndiff --git a/rich/_win32_console.py b/rich/_win32_console.py\nindex efaf73271b..265b75266c 100644\n--- a/rich/_win32_console.py\n+++ b/rich/_win32_console.py\n@@ -17,7 +17,6 @@\n \n from rich.color import ColorSystem\n from rich.style import Style\n-from rich.text import Text\n \n "
+    },
+    {
+      "bm25": 62.129,
+      "rank": 12,
+      "rerank": -3.406566619873047,
+      "sha": "a7124ea10c647728508ef6897685db446ef96f0b",
+      "text": "[win32] Use initial cursor size when hiding or showing it\n\nBy doing this the users get their original cursor style back when Rich gives control back to the terminal, rather than a \"full size\" one\ndiff --git a/CHANGELOG.md b/CHANGELOG.md\nindex 4549ab1b82..88e045948c 100644\n--- a/CHANGELOG.md\n+++ b/CH"
+    },
+    {
+      "bm25": 58.286,
+      "rank": 13,
+      "rerank": -3.800635576248169,
+      "sha": "2e814dee472e61adba56a6fbf6dcc8f672d0a705",
+      "text": "Map inline code to correct style\ndiff --git a/rich/default_styles.py b/rich/default_styles.py\nindex 989879c531..ca7e7033a4 100644\n--- a/rich/default_styles.py\n+++ b/rich/default_styles.py\n@@ -140,7 +140,7 @@\n     \"markdown.text\": Style(),\n     \"markdown.emph\": Style(italic=True),\n     \"markdown.stro"
+    },
+    {
+      "bm25": 62.281,
+      "rank": 14,
+      "rerank": -3.9012439250946045,
+      "sha": "e4c9fc22d7c84eb5c15e1669bc733f16a4f91667",
+      "text": "test reset height\ndiff --git a/CHANGELOG.md b/CHANGELOG.md\nindex c847905c5c..4693d4a1ee 100644\n--- a/CHANGELOG.md\n+++ b/CHANGELOG.md\n@@ -27,11 +27,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0\n - Fix print_json indent type in **init**.py\n - Fix error when ins"
+    },
+    {
+      "bm25": 70.558,
+      "rank": 15,
+      "rerank": -4.139156341552734,
+      "sha": "1b3d0ae1de9528af651ff01069e010bf176b5549",
+      "text": "Using write to write to stdout file on legacy windows\ndiff --git a/rich/_win32_console.py b/rich/_win32_console.py\nindex c88287564a..296ab744c0 100644\n--- a/rich/_win32_console.py\n+++ b/rich/_win32_console.py\n@@ -367,7 +367,7 @@ class LegacyWindowsTerm:\n         15,  # bright white\n     ]\n \n-    def"
+    },
+    {
+      "bm25": 82.636,
+      "rank": 16,
+      "rerank": -4.703103065490723,
+      "sha": "113997ac515a832da9ec05d0a90a48277d71d3e6",
+      "text": "SVG output\ndiff --git a/rich/_export_format.py b/rich/_export_format.py\nindex d67fc81a37..8c952a0e65 100644\n--- a/rich/_export_format.py\n+++ b/rich/_export_format.py\n@@ -20,123 +20,47 @@\n \"\"\"\n \n CONSOLE_SVG_FORMAT = \"\"\"\\\n-<svg width=\"{total_width}\" height=\"{total_height}\" viewBox=\"0 0 {total_width} "
+    },
+    {
+      "bm25": 80.329,
+      "rank": 17,
+      "rerank": -4.929051399230957,
+      "sha": "ec3e849737d13eef29a4afe6d7dc28fd0b8c417a",
+      "text": "[console] namespace SVG elements to avoid conflicts with surrounding HTML page\ndiff --git a/rich/__init__.py b/rich/__init__.py\nindex 8fe9911a3a..9a88b97a02 100644\n--- a/rich/__init__.py\n+++ b/rich/__init__.py\n@@ -1,7 +1,7 @@\n \"\"\"Rich text and beautiful formatting in the terminal.\"\"\"\n \n import os\n-f"
+    },
+    {
+      "bm25": 70.475,
+      "rank": 18,
+      "rerank": -4.961065292358398,
+      "sha": "b4ec05830569fb3696270711dcc1a346bffbc28e",
+      "text": "[console] SVG elements namespacing is now done with a hash of the content\ndiff --git a/rich/_console.py b/rich/_console.py\nindex f9217b2a22..5b597c2546 100644\n--- a/rich/_console.py\n+++ b/rich/_console.py\n@@ -1,3 +1,5 @@\n+import zlib\n+\n CONSOLE_HTML_FORMAT = \"\"\"\\\n <!DOCTYPE html>\n <head>\n@@ -140,5 +"
+    },
+    {
+      "bm25": 83.554,
+      "rank": 19,
+      "rerank": -5.890256404876709,
+      "sha": "1a11ea3449d18549ab492312140bf350933245bb",
+      "text": "Conversion of Segments to legacy Windows API calls\ndiff --git a/.gitignore b/.gitignore\nindex bc0dfdb715..a133d7b14f 100644\n--- a/.gitignore\n+++ b/.gitignore\n@@ -2,6 +2,7 @@\n .pytype\n .DS_Store\n .vscode\n+.idea/\n mypy_report\n docs/build\n docs/source/_build\ndiff --git a/mypy.ini b/mypy.ini\nindex c61bc"
+    },
+    {
+      "bm25": 62.137,
+      "rank": 20,
+      "rerank": -8.56261157989502,
+      "sha": "084412d854a46b29269fbc86aab5605e15e3f763",
+      "text": "questions\ndiff --git a/.faq/FAQ.md b/.faq/FAQ.md\nnew file mode 100644\nindex 0000000000..4bccdc8480\n--- /dev/null\n+++ b/.faq/FAQ.md\n@@ -0,0 +1,20 @@\n+\n+# Frequently Asked Questions \n+\n+{%- for question in questions %}\n+- [{{ question.title }}](#{{ question.slug }})\n+{%- endfor %}\n+\n+\n+{%- for questio"
+    }
+  ]
+}

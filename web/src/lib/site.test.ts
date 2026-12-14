@@ -4,19 +4,23 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import benchmark from "../data/benchmark.json";
 import { FIXTURE_TAG, SCORE_ROWS, showsFixtureBadge } from "../data/fixture";
-import { readSite } from "./site";
+import { liveLedgerRows, readSite } from "./site";
 import { handleRequest } from "../../../deploy/worker.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 
 describe("site document", () => {
-  it("reads the schema v1 fixture", () => {
+  it("reads the live summary and builds the ledger from it", () => {
     const site = readSite(benchmark);
     expect(site.schema_version).toBe(1);
-    expect(site.source).toBe("fixture");
-    expect(site.arms.full).toBeNull();
-    expect(site.arms.fair_rag).toBeNull();
-    expect(showsFixtureBadge(site.source)).toBe(true);
+    expect(site.source).toBe("live");
+    expect(site.arms.full).not.toBeNull();
+    expect(site.arms.fair_rag).not.toBeNull();
+    expect(showsFixtureBadge(site.source)).toBe(false);
+    const rows = liveLedgerRows(site);
+    expect(rows?.[0].metric).toBe("Culprit top-1");
+    expect(rows?.[0].savant).toMatch(/^\d+\/\d+$/);
+    expect(liveLedgerRows({ ...site, source: "fixture" })).toBeNull();
     expect(FIXTURE_TAG).toBe("[SAMPLE FIXTURE]");
     expect(SCORE_ROWS).toHaveLength(5);
   });

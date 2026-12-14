@@ -509,6 +509,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         if _is_manifest(args.cases):
+            if args.arm == "full" and args.allow_api:
+                raise SubQError("the full arm needs the history window; use scripts/run_live.py --live")
             run_manifest(
                 load_manifest(args.cases),
                 args.arm,

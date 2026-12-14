@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "attempts": 1,
+  "latency_s": 95.86,
+  "usage": {
+    "prompt_tokens": 1983358,
+    "completion_tokens": 8805,
+    "total_tokens": 1992163,
+    "prompt_tokens_details": {
+      "cached_tokens": 1983232
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 8356
+    }
+  },
+  "model_reported": "subq-savant-latest",
+  "est_input_tokens": 2039997,
+  "raw_text": "{\"ranked_shas\":[\"80efdf6c10c51884416d11b3b575f61157af77fa\",\"7d7809fcd0940c9a272b5aaeba3ec96bc8b682c1\",\"0e0c00324a5af35f8995c7ff88df67b0f5594a58\",\"f3a4363d1e8383df496adb31f2a6ed037f85380c\",\"4aff02676c0d9628e095731c124b647ed256ee5a\"],\"citations\":[{\"quote\":\"Raise an exception on end of input in CliRunner\",\"declared_source\":\"80efdf6c10c51884416d11b3b575f61157af77fa\"},{\"quote\":\"raise EOFError() from e\",\"declared_source\":\"80efdf6c10c51884416d11b3b575f61157af77fa\"},{\"quote\":\"last two lines are '' and 'Aborted!'\",\"declared_source\":\"80efdf6c10c51884416d11b3b575f61157af77fa\"},{\"quote\":\"CliRunner isolation streams have name and mode\",\"declared_source\":\"7d7809fcd0940c9a272b5aaeba3ec96bc8b682c1\"},{\"quote\":\"Keep track of `<stderr>` and `<stdout>` mix in `CliRunner` results (#2523)\",\"declared_source\":\"0e0c00324a5af35f8995c7ff88df67b0f5594a58\"},{\"quote\":\"Flush ``sys.stderr`` at the end of ``CliRunner.invoke``.\",\"declared_source\":\"f3a4363d1e8383df496adb31f2a6ed037f85380c\"},{\"quote\":\"fix backspace in prompt with readline enabled\",\"declared_source\":\"4aff02676c0d9628e095731c124b647ed256ee5a\"}]}",
+  "reasoning_chars": 37190,
+  "raw_ranked": [
+    "80efdf6c10c51884416d11b3b575f61157af77fa",
+    "7d7809fcd0940c9a272b5aaeba3ec96bc8b682c1",
+    "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+    "f3a4363d1e8383df496adb31f2a6ed037f85380c",
+    "4aff02676c0d9628e095731c124b647ed256ee5a"
+  ],
+  "ranked_shas": [
+    "80efdf6c10c51884416d11b3b575f61157af77fa",
+    "7d7809fcd0940c9a272b5aaeba3ec96bc8b682c1",
+    "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+    "f3a4363d1e8383df496adb31f2a6ed037f85380c",
+    "4aff02676c0d9628e095731c124b647ed256ee5a"
+  ],
+  "normalisation": [],
+  "empty": false,
+  "top1": false,
+  "top3": false,
+  "mrr": 0.0,
+  "quote_court": {
+    "citation_count": 7,
+    "declared_source_hits": 7,
+    "any_source_hits": 7,
+    "null_count": 0,
+    "declared_source_rate": 1.0,
+    "any_source_rate": 1.0,
+    "null_rate": 0.0
+  },
+  "errors_before": [],
+  "finished_at": "2026-12-13T23:49:51+00:00"
+}

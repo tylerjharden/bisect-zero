@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "attempts": 1,
+  "latency_s": 89.64,
+  "usage": {
+    "prompt_tokens": 1610924,
+    "completion_tokens": 5010,
+    "total_tokens": 1615934,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4655
+    }
+  },
+  "model_reported": "subq-savant-latest",
+  "est_input_tokens": 1687995,
+  "raw_text": "{\"ranked_shas\":[\"7a38204cb51dee761792a6b086784602899f06df\",\"066c024be2d6faa7eae2f3dd2ea1cb4543a3d454\",\"508c0086f849947819cdb093d4982be0cce9a657\",\"7022e202245b6bdeb39e8025d2b5dab793841ec8\",\"6d443ddaf0ef5cf4e1425b5ff932650dd2692cc0\"],\"citations\":[{\"quote\":\"+            title_text.stylize_before(partial_border_style)\",\"declared_source\":\"7a38204cb51dee761792a6b086784602899f06df\"},{\"quote\":\"+        border_style = style + partial_border_style\",\"declared_source\":\"7a38204cb51dee761792a6b086784602899f06df\"},{\"quote\":\"+            title_text.stylize_before(border_style)\",\"declared_source\":\"066c024be2d6faa7eae2f3dd2ea1cb4543a3d454\"},{\"quote\":\"+                text.stylize(console.get_style(text.style))\",\"declared_source\":\"508c0086f849947819cdb093d4982be0cce9a657\"},{\"quote\":\"+            if title_text.style is not None:\",\"declared_source\":\"7022e202245b6bdeb39e8025d2b5dab793841ec8\"}]}",
+  "reasoning_chars": 23806,
+  "raw_ranked": [
+    "7a38204cb51dee761792a6b086784602899f06df",
+    "066c024be2d6faa7eae2f3dd2ea1cb4543a3d454",
+    "508c0086f849947819cdb093d4982be0cce9a657",
+    "7022e202245b6bdeb39e8025d2b5dab793841ec8",
+    "6d443ddaf0ef5cf4e1425b5ff932650dd2692cc0"
+  ],
+  "ranked_shas": [
+    "7a38204cb51dee761792a6b086784602899f06df",
+    "066c024be2d6faa7eae2f3dd2ea1cb4543a3d454",
+    "508c0086f849947819cdb093d4982be0cce9a657",
+    "7022e202245b6bdeb39e8025d2b5dab793841ec8",
+    "6d443ddaf0ef5cf4e1425b5ff932650dd2692cc0"
+  ],
+  "normalisation": [],
+  "empty": false,
+  "top1": true,
+  "top3": true,
+  "mrr": 1.0,
+  "quote_court": {
+    "citation_count": 5,
+    "declared_source_hits": 5,
+    "any_source_hits": 5,
+    "null_count": 0,
+    "declared_source_rate": 1.0,
+    "any_source_rate": 1.0,
+    "null_rate": 0.0
+  },
+  "errors_before": [],
+  "finished_at": "2026-12-13T23:09:24+00:00"
+}

@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "attempts": 1,
+  "latency_s": 212.75,
+  "usage": {
+    "prompt_tokens": 2613603,
+    "completion_tokens": 19285,
+    "total_tokens": 2632888,
+    "prompt_tokens_details": {
+      "cached_tokens": 2613504
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 19129
+    }
+  },
+  "model_reported": "subq-savant-latest",
+  "est_input_tokens": 2660932,
+  "raw_text": "{\"ranked_shas\": [\"1cc232c9de127a0e8b7c786528eb0a192067d14d\", \"82b3f3d512eb3f8fe75f49f8dcd0ef2c07740860\"], \"citations\": [{\"quote\": \"[svn] merged newparser into trunk\", \"declared_source\": \"1cc232c9de127a0e8b7c786528eb0a192067d14d\"}, {\"quote\": \"first version of new parser\", \"declared_source\": \"82b3f3d512eb3f8fe75f49f8dcd0ef2c07740860\"}]}",
+  "reasoning_chars": 87690,
+  "raw_ranked": [
+    "1cc232c9de127a0e8b7c786528eb0a192067d14d",
+    "82b3f3d512eb3f8fe75f49f8dcd0ef2c07740860"
+  ],
+  "ranked_shas": [
+    "1cc232c9de127a0e8b7c786528eb0a192067d14d",
+    "82b3f3d512eb3f8fe75f49f8dcd0ef2c07740860"
+  ],
+  "normalisation": [],
+  "empty": false,
+  "top1": false,
+  "top3": false,
+  "mrr": 0.0,
+  "quote_court": {
+    "citation_count": 2,
+    "declared_source_hits": 2,
+    "any_source_hits": 2,
+    "null_count": 0,
+    "declared_source_rate": 1.0,
+    "any_source_rate": 1.0,
+    "null_rate": 0.0
+  },
+  "errors_before": [],
+  "finished_at": "2026-12-13T23:42:33+00:00"
+}

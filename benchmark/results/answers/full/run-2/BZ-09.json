@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "attempts": 1,
+  "latency_s": 30.86,
+  "usage": {
+    "prompt_tokens": 3350769,
+    "completion_tokens": 2224,
+    "total_tokens": 3352993,
+    "prompt_tokens_details": {
+      "cached_tokens": 3350656
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2068
+    }
+  },
+  "model_reported": "subq-savant-latest",
+  "est_input_tokens": 3468344,
+  "raw_text": "{\"ranked_shas\": [\"e6178fe489b7828acc2bb8fd4b56a70b11ab6c6a\", \"d4076cf07c70d7fccf82aba5c5acae3f3fb99447\"], \"citations\": [{\"quote\": \"Handle different sep across os\", \"declared_source\": \"e6178fe489b7828acc2bb8fd4b56a70b11ab6c6a\"}, {\"quote\": \"strip the ending slash for static_url_path\", \"declared_source\": \"d4076cf07c70d7fccf82aba5c5acae3f3fb99447\"}]}",
+  "reasoning_chars": 9366,
+  "raw_ranked": [
+    "e6178fe489b7828acc2bb8fd4b56a70b11ab6c6a",
+    "d4076cf07c70d7fccf82aba5c5acae3f3fb99447"
+  ],
+  "ranked_shas": [
+    "e6178fe489b7828acc2bb8fd4b56a70b11ab6c6a",
+    "d4076cf07c70d7fccf82aba5c5acae3f3fb99447"
+  ],
+  "normalisation": [],
+  "empty": false,
+  "top1": true,
+  "top3": true,
+  "mrr": 1.0,
+  "quote_court": {
+    "citation_count": 2,
+    "declared_source_hits": 2,
+    "any_source_hits": 2,
+    "null_count": 0,
+    "declared_source_rate": 1.0,
+    "any_source_rate": 1.0,
+    "null_rate": 0.0
+  },
+  "errors_before": [],
+  "finished_at": "2026-12-14T00:12:31+00:00"
+}

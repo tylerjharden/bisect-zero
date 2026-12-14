@@ -1,0 +1,200 @@
+{
+  "candidates": 4041,
+  "culprit_rank": 78,
+  "latency_s": 6.58,
+  "ranked_shas": [
+    "19c78ab57440a77b532f3dfa54ea6ed2d1eb0376",
+    "7d033a89505484d03b1fc4a885ecea1777ca7457",
+    "70764bef4f0915c192213fc8c080a50221679982",
+    "51fb11c1d1436fb438cfe4d014b34c46fc342b70",
+    "0deb7b1696bdc97f4d6dcc132bf665f794204448",
+    "1e4b8d447cfaaf4ee7c4636d2a03cf484d06f1cd",
+    "a252e81ced6f077e3ee880bed7b7147962c79c34",
+    "bfda2a0050943f0ead1fec3b18a52d32c07f34fa",
+    "c17d50829f3173c85a9810520458a112971d551c",
+    "d18cb961cfc57b9b433e67ece546c22f468a07fa",
+    "fa979a4290cdd6ba089091bf898ea65ff1bc2a65",
+    "0242de4f5651818379bc0ff6326c97565a20a0f1",
+    "fd2f32048554da04d60bae662a82ecd0fc8417e2",
+    "799bcccd1b73af5dde411a8fd564f699b64ddd70",
+    "c2e906ec97becc49047f6207582815cd4337c7a3",
+    "4b46db8ae5bb73d5464d1b6056deca82c73cf173",
+    "e3824d23bcf1ee255d0720e393f2bd9a289b0853",
+    "b99661b9d77fbbc9ecb70d48a61a2a88eb0cd055",
+    "d2ea9e2db58dfb6c5a3c2981bfd062369e51fbf3",
+    "5d7686951ceb635ffba3e416f3cc3e57a96bfd55",
+    "ba4b8c869c70f6c46b780a1e1478ec75da61417a",
+    "e49f1d6f60fc44e8d2ed76552c10d3bba3bf7a0f",
+    "16b15af6245e38624679fcdc86a4f40d0ffec294",
+    "96784c2052ba5d36a8c3deaf039c9ab406b12cca",
+    "f43b54aaeb533371e53d45683c919db588f21747",
+    "5cf58a9ae9309bfa4b8be701873cbf981ed113d9",
+    "70158013772e600284e5274c72fb26b02c82a2b9",
+    "006dc30476b7ed5924f8f7e8bb97de06a9b573e6",
+    "a3bc6df95061f20630af33c3b12f6a48a6d10acb",
+    "63fe547d9f97a78c63a91e139d3a17c15afe7e84",
+    "eb5b2e0db5fa0f1c7fe04aa54b0d1e38f506efc3",
+    "388aff16c899a3752cebdb80c80e2a2cc455d31b",
+    "9d297c06e8679346a3046239554f5d67452b8dea",
+    "4b16b93cf57bb58d6dd55fb4b4ffa2a0a2a344db",
+    "d3ab56f531f7419fb1bfe037244a96fa3ddf765c",
+    "73bbff2b7459e2523973ac90dcbf15c3b4e1684a",
+    "1a9f4a51cb2a3c3b1d8e3bd5189552a24a85f5f4",
+    "52b0cc4f193debc8e16fd386b1644c80d9d329ec",
+    "31c869b4c49a999dee8c93eee3c8e2115cef0feb",
+    "bcc08ffe4df58dd8104db2570b0ed040d4420eb7",
+    "6c5a1150d46f0392e84d6c9f28ace48d5199ca22",
+    "9a89783fbb8e17984cf7c9ab8cb83afcb8a9f715",
+    "c2d6b3524cc0039e152da52fe21eb375e63704cf",
+    "d478e2bbcaefa0f5b193a201dca29bae8c552a91",
+    "8881b201aaba7af6d7db8fba84fa127f11edd7b4",
+    "53b8aa065c5c05438918eca524fcbabb19b1a269",
+    "d40cd3ec6b9afe563ad0ec14173ace2d665861d1",
+    "6e1ee0802fd500500ec984240dc7fe694cbd8338",
+    "eddd993cf469df33268097f4bdaf60ccb8f50d3b",
+    "b98aa195e0cc3f468316358bcd49e7dbc4d13483"
+  ],
+  "reranker": "BAAI/bge-reranker-base",
+  "top20": [
+    {
+      "bm25": 32.104,
+      "rank": 1,
+      "rerank": 2.710063934326172,
+      "sha": "19c78ab57440a77b532f3dfa54ea6ed2d1eb0376",
+      "text": "Merge pull request #7797 from pytest-dev/release-6.1.0\n\nPrepare release 6.1.0\n\n(cherry picked from commit 08a1ab3a8acdfdeffd8f07058b44743df1d90150)\ndiff --git a/changelog/1477.doc.rst b/changelog/1477.doc.rst\ndeleted file mode 100644\nindex fbe12597f07..00000000000\n--- a/changelog/1477.doc.rst\n+++ /d"
+    },
+    {
+      "bm25": 32.451,
+      "rank": 2,
+      "rerank": 1.5453016757965088,
+      "sha": "7d033a89505484d03b1fc4a885ecea1777ca7457",
+      "text": "Prepare release version 6.0.0rc1\ndiff --git a/changelog/1120.bugfix.rst b/changelog/1120.bugfix.rst\ndeleted file mode 100644\nindex 95e74fa75b0..00000000000\n--- a/changelog/1120.bugfix.rst\n+++ /dev/null\n@@ -1 +0,0 @@\n-Fix issue where directories from tmpdir are not removed properly when multiple inst"
+    },
+    {
+      "bm25": 31.555,
+      "rank": 3,
+      "rerank": -0.7005598545074463,
+      "sha": "70764bef4f0915c192213fc8c080a50221679982",
+      "text": "Merge pull request #7550 from pytest-dev/release-6.0.0\ndiff --git a/doc/en/announce/index.rst b/doc/en/announce/index.rst\nindex 31deaad71c8..7d176aa062c 100644\n--- a/doc/en/announce/index.rst\n+++ b/doc/en/announce/index.rst\n@@ -6,6 +6,7 @@ Release announcements\n    :maxdepth: 2\n \n \n+   release-6.0.0"
+    },
+    {
+      "bm25": 29.765,
+      "rank": 4,
+      "rerank": -1.192195177078247,
+      "sha": "51fb11c1d1436fb438cfe4d014b34c46fc342b70",
+      "text": "Added tests\ndiff --git a/changelog/6471.feature.rst b/changelog/6471.feature.rst\nindex bc2d7564ed7..ebc9a208d1b 100644\n--- a/changelog/6471.feature.rst\n+++ b/changelog/6471.feature.rst\n@@ -1 +1 @@\n-New flags --no-header and --no-summary added. The first one disables header, the second one disables s"
+    },
+    {
+      "bm25": 32.208,
+      "rank": 5,
+      "rerank": -1.3768086433410645,
+      "sha": "0deb7b1696bdc97f4d6dcc132bf665f794204448",
+      "text": "Do not show \"inifile:\" string if there's no configuration file\ndiff --git a/changelog/4875.feature.rst b/changelog/4875.feature.rst\nindex 6d91fb465c0..d9fb65ca5bd 100644\n--- a/changelog/4875.feature.rst\n+++ b/changelog/4875.feature.rst\n@@ -1,3 +1,5 @@\n The `testpaths <https://docs.pytest.org/en/late"
+    },
+    {
+      "bm25": 32.228,
+      "rank": 6,
+      "rerank": -1.4520299434661865,
+      "sha": "1e4b8d447cfaaf4ee7c4636d2a03cf484d06f1cd",
+      "text": "Prepare release version 6.0.0\ndiff --git a/changelog/5584.breaking.rst b/changelog/5584.breaking.rst\ndeleted file mode 100644\nindex 990d04cb15b..00000000000\n--- a/changelog/5584.breaking.rst\n+++ /dev/null\n@@ -1,23 +0,0 @@\n-**PytestDeprecationWarning are now errors by default.**\n-\n-Following our plan"
+    },
+    {
+      "bm25": 30.208,
+      "rank": 7,
+      "rerank": -1.5022825002670288,
+      "sha": "a252e81ced6f077e3ee880bed7b7147962c79c34",
+      "text": "Fix collection of testpaths with `--pyargs`\n\nFixes https://github.com/pytest-dev/pytest/issues/4405.\ndiff --git a/changelog/4405.bugfix.rst b/changelog/4405.bugfix.rst\nnew file mode 100644\nindex 00000000000..ac05091c11f\n--- /dev/null\n+++ b/changelog/4405.bugfix.rst\n@@ -0,0 +1 @@\n+Fix collection of t"
+    },
+    {
+      "bm25": 30.163,
+      "rank": 8,
+      "rerank": -1.5676629543304443,
+      "sha": "bfda2a0050943f0ead1fec3b18a52d32c07f34fa",
+      "text": "setup.cfg: use existing [tool:pytest] (ignoring [pytest])\ndiff --git a/changelog/5008.feature.rst b/changelog/5008.feature.rst\nnew file mode 100644\nindex 00000000000..17d2770feee\n--- /dev/null\n+++ b/changelog/5008.feature.rst\n@@ -0,0 +1,3 @@\n+If a ``setup.cfg`` file contains ``[tool:pytest]`` and al"
+    },
+    {
+      "bm25": 35.162,
+      "rank": 9,
+      "rerank": -2.066615104675293,
+      "sha": "c17d50829f3173c85a9810520458a112971d551c",
+      "text": "Add pyproject.toml support (#7247)\ndiff --git a/.gitignore b/.gitignore\nindex 83b6dbe7351..faea9eac03f 100644\n--- a/.gitignore\n+++ b/.gitignore\n@@ -29,6 +29,7 @@ doc/*/_changelog_towncrier_draft.rst\n build/\n dist/\n *.egg-info\n+htmlcov/\n issue/\n env/\n .env/\ndiff --git a/changelog/1556.feature.rst b/c"
+    },
+    {
+      "bm25": 32.046,
+      "rank": 10,
+      "rerank": -3.415861129760742,
+      "sha": "d18cb961cfc57b9b433e67ece546c22f468a07fa",
+      "text": "assertion/rewrite: fix internal error on collection error due to decorated function\n\nFor decorated functions, the lineno of the FunctionDef AST node points\nto the `def` line, not to the first decorator line. On the other hand,\nin code objects, the `co_firstlineno` points to the first decorator\nline."
+    },
+    {
+      "bm25": 30.347,
+      "rank": 11,
+      "rerank": -3.527886152267456,
+      "sha": "fa979a4290cdd6ba089091bf898ea65ff1bc2a65",
+      "text": "Preparing release version 4.2.0\ndiff --git a/CHANGELOG.rst b/CHANGELOG.rst\nindex 02ea6e84f62..76c94747398 100644\n--- a/CHANGELOG.rst\n+++ b/CHANGELOG.rst\n@@ -18,6 +18,84 @@ with advance notice in the **Deprecations** section of releases.\n \n .. towncrier release notes start\n \n+pytest 4.2.0 (2019-01-30"
+    },
+    {
+      "bm25": 29.32,
+      "rank": 12,
+      "rerank": -4.075782775878906,
+      "sha": "0242de4f5651818379bc0ff6326c97565a20a0f1",
+      "text": "Format docstrings in a consistent style\ndiff --git a/doc/en/reference.rst b/doc/en/reference.rst\nindex 775dd556a8a..f4a68f16046 100644\n--- a/doc/en/reference.rst\n+++ b/doc/en/reference.rst\n@@ -182,7 +182,7 @@ Mark a test function as using the given fixture names.\n \n .. py:function:: pytest.mark.usef"
+    },
+    {
+      "bm25": 29.3,
+      "rank": 13,
+      "rerank": -4.477402687072754,
+      "sha": "fd2f32048554da04d60bae662a82ecd0fc8417e2",
+      "text": "Preparing release version 5.0.0\ndiff --git a/CHANGELOG.rst b/CHANGELOG.rst\nindex 45e31bef94b..27d15a8754a 100644\n--- a/CHANGELOG.rst\n+++ b/CHANGELOG.rst\n@@ -18,6 +18,184 @@ with advance notice in the **Deprecations** section of releases.\n \n .. towncrier release notes start\n \n+pytest 5.0.0 (2019-06-2"
+    },
+    {
+      "bm25": 31.036,
+      "rank": 14,
+      "rerank": -5.09072208404541,
+      "sha": "799bcccd1b73af5dde411a8fd564f699b64ddd70",
+      "text": "Fix sphinx code-block types (syntax highlighting) in two docs\ndiff --git a/doc/en/doctest.rst b/doc/en/doctest.rst\nindex 5aadc111244..e1e6b1b507c 100644\n--- a/doc/en/doctest.rst\n+++ b/doc/en/doctest.rst\n@@ -4,9 +4,11 @@ Doctest integration for modules and test files\n \n By default all files matching "
+    },
+    {
+      "bm25": 33.729,
+      "rank": 15,
+      "rerank": -5.122243404388428,
+      "sha": "c2e906ec97becc49047f6207582815cd4337c7a3",
+      "text": "Preparing release version 3.10.0\ndiff --git a/CHANGELOG.rst b/CHANGELOG.rst\nindex 6b06cbfb526..d98151b4263 100644\n--- a/CHANGELOG.rst\n+++ b/CHANGELOG.rst\n@@ -18,6 +18,72 @@ with advance notice in the **Deprecations** section of releases.\n \n .. towncrier release notes start\n \n+pytest 3.10.0 (2018-11-"
+    },
+    {
+      "bm25": 30.533,
+      "rank": 16,
+      "rerank": -5.561953544616699,
+      "sha": "4b46db8ae5bb73d5464d1b6056deca82c73cf173",
+      "text": "Add full command-line flags to the reference docs\n\nFix #7728\ndiff --git a/doc/en/reference.rst b/doc/en/reference.rst\nindex bda5fe6dc22..d1540a8ff2a 100644\n--- a/doc/en/reference.rst\n+++ b/doc/en/reference.rst\n@@ -1652,3 +1652,296 @@ passed multiple times. The expected format is ``name=value``. For "
+    },
+    {
+      "bm25": 29.641,
+      "rank": 17,
+      "rerank": -5.786777496337891,
+      "sha": "e3824d23bcf1ee255d0720e393f2bd9a289b0853",
+      "text": "LoggingPlugin: Expose setting log_file_handler\n\n - This patch allows to set log_file (path) from hook\n\nSigned-off-by: Thomas Hisch\nSigned-off-by: Andras Mitzki <andras.mitzki@balabit.com>\ndiff --git a/AUTHORS b/AUTHORS\nindex 6bc084d8849..7faa1cd337a 100644\n--- a/AUTHORS\n+++ b/AUTHORS\n@@ -16,6 +16,7 "
+    },
+    {
+      "bm25": 32.033,
+      "rank": 18,
+      "rerank": -5.830899238586426,
+      "sha": "b99661b9d77fbbc9ecb70d48a61a2a88eb0cd055",
+      "text": "Introduce --report-log option\n\nFix #4488\ndiff --git a/changelog/4488.feature.rst b/changelog/4488.feature.rst\nnew file mode 100644\nindex 00000000000..ddbca65d6a8\n--- /dev/null\n+++ b/changelog/4488.feature.rst\n@@ -0,0 +1,9 @@\n+New ``--report-log=FILE`` option that writes *report logs* into a file as "
+    },
+    {
+      "bm25": 31.788,
+      "rank": 19,
+      "rerank": -7.468644142150879,
+      "sha": "d2ea9e2db58dfb6c5a3c2981bfd062369e51fbf3",
+      "text": "Remove report_log in favor of pytest-reportlog\n\nFix #6180\ndiff --git a/changelog/4488.feature.rst b/changelog/4488.feature.rst\nindex ddbca65d6a8..1e0387f4412 100644\n--- a/changelog/4488.feature.rst\n+++ b/changelog/4488.feature.rst\n@@ -1,9 +1,10 @@\n-New ``--report-log=FILE`` option that writes *repor"
+    },
+    {
+      "bm25": 29.501,
+      "rank": 20,
+      "rerank": -10.17702579498291,
+      "sha": "5d7686951ceb635ffba3e416f3cc3e57a96bfd55",
+      "text": "Run regendoc\ndiff --git a/doc/en/builtin.rst b/doc/en/builtin.rst\nindex fb16140c055..c7d6b271f56 100644\n--- a/doc/en/builtin.rst\n+++ b/doc/en/builtin.rst\n@@ -27,33 +27,39 @@ For information about fixtures, see :ref:`fixtures`. To see a complete list of a\n         name of your plugin or application t"
+    }
+  ]
+}

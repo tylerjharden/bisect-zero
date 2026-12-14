@@ -1,0 +1,200 @@
+{
+  "candidates": 2320,
+  "culprit_rank": 8,
+  "latency_s": 5.33,
+  "ranked_shas": [
+    "b3a1fcfa3dd261de54b3b669a1d1fb1a5c859a9b",
+    "531578d5aae0fbb42afaa868e63e42ea460bfacb",
+    "82b3f3d512eb3f8fe75f49f8dcd0ef2c07740860",
+    "31bbd9e34d2c612686bb9cebe4efe4e54d81c751",
+    "023b5e9212155169d5ee5f979e3168b4196268f9",
+    "e5c042bb7fe6fdc4a392ccc9d9c9356fbe085f27",
+    "07a21ba69d1b49ca5e7f6674faef611fe66aafcc",
+    "60293416db69782fd048a7820667afa4ae7c423b",
+    "b9e7875e43b79898a8e24fdba8015864ba8b5166",
+    "148a19138c197233cbd3a2cb1f543d468479f1bc",
+    "a816bf488997daaefc1d573cfb2aa679b932cbde",
+    "f3c35c42451ccdf8cd12fe542df483fda7cd1b70",
+    "40bc44c9943920190079e6339ef10e6702c1c898",
+    "563fd2e74af39a75bbc4eee451d4570d20e0beec",
+    "086174cd846680d6c4fabdf032450813fa160271",
+    "69e12dbb951fad8bfb7e92b8b3060aff288b5b98",
+    "69d8d9886044c509afed3fed5994a987f99fad42",
+    "be15556dbaebc4ab45d3f5f5d34874279831103c",
+    "6c733602ac1b2d68d9b39acb7b1d96faae6a7717",
+    "50ae5b6ac7e5962d525deac5bb3ae6fd9c2c2ae0",
+    "fd31049f62b962181e0413b59bed9529b9df7b2b",
+    "8edbe4959f1c4b0d0daa5cf94dd534723578a1a6",
+    "ee2c18ef16ceb0f100c5c8211002cc9c309f2944",
+    "a7804ef05ca5c106e65eb3f1fdfc09b4427bedaf",
+    "eaa1d64ad29e6f46b5095b14aac79ae79532ccd9",
+    "ba3757ba35d903543cb498aedf2c7fdaf6cba3b5",
+    "b5124e6ad7397fd71a6d8d96b8110b27ceea4d48",
+    "6dc6f291eb46352de4df7dfaf10fb14369dc7fb1",
+    "09c002e6faaae853563bc1641cb829d91d17a700",
+    "1167525b73863119f8bbec03ddb9d35eacff4bef",
+    "4a59ac9514d2ec3cfd8a38780ce81a250e31b692",
+    "4f41711f483eb745ed3d81b6d0dca31725db79ad",
+    "26c0f51140066998e5054b0e867e950d6dcfc369",
+    "dc3b431829afa616f11f3d781bfabe573e54f40c",
+    "fdf953008b363dbaee1808161f4d991229353ca8",
+    "e791c2a281ddf0cd0411ea82a1cd9c6888d8f741",
+    "bb6216ea305a06d0157f0c0d0fb8be7bb625c523",
+    "07bc684ccdbf4bfabbf81de1ecdfa531e65f923a",
+    "7324eb85c3c4c58a9f864a51c4b3f30586bdb751",
+    "fb5bebc338ef37d38aa19195394663fdc90782dd",
+    "64b08a0a84a0decd3778c93f3f5a82b75585e257",
+    "0d242be185f34fcc3b4466545393e9ccbc86d199",
+    "c2ee56db0e5e3a5a321285a85550958955b88d02",
+    "5dcb724c92f50574f224da21a622aa81300e6777",
+    "215809146c04657188b3617359e330b4fbd2bb12",
+    "f59bac20dff640f8b4156b1a4e4331ea32cbd9af",
+    "4f7d2d56ab996050c9094f9426969028db0c8aa6",
+    "7d29562ff9b62b0dd0363624b763361b4c04cc23",
+    "c7ddd1d55b6562c3874c9691b58ad540cdb5237a",
+    "e909867721a000beaec6340d17ecc39eac6fad4e"
+  ],
+  "reranker": "BAAI/bge-reranker-base",
+  "top20": [
+    {
+      "bm25": 53.297,
+      "rank": 1,
+      "rerank": 1.1137410402297974,
+      "sha": "b3a1fcfa3dd261de54b3b669a1d1fb1a5c859a9b",
+      "text": "added support for local aliasing of some attributes.  the technique used is not very good but covers at least some of the more common use cases\n\n--HG--\nbranch : trunk\ndiff --git a/docs/api.rst b/docs/api.rst\nindex 5b9e5aded..10e497fd3 100644\n--- a/docs/api.rst\n+++ b/docs/api.rst\n@@ -369,3 +369,32 @@"
+    },
+    {
+      "bm25": 40.193,
+      "rank": 2,
+      "rerank": 0.6724677085876465,
+      "sha": "531578d5aae0fbb42afaa868e63e42ea460bfacb",
+      "text": "added support for translator comments if extracted via babel.\n\n--HG--\nbranch : trunk\ndiff --git a/CHANGES b/CHANGES\nindex 787292146..d915c2f91 100644\n--- a/CHANGES\n+++ b/CHANGES\n@@ -18,6 +18,7 @@ Version 2.3\n - implicit tuple expressions can no longer be totally empty.\n   This change makes ``{% if %"
+    },
+    {
+      "bm25": 37.931,
+      "rank": 3,
+      "rerank": 0.4775584638118744,
+      "sha": "82b3f3d512eb3f8fe75f49f8dcd0ef2c07740860",
+      "text": "first version of new parser\n\n--HG--\nbranch : trunk\ndiff --git a/jinja2/__init__.py b/jinja2/__init__.py\nindex 94949c1bf..b54c50455 100644\n--- a/jinja2/__init__.py\n+++ b/jinja2/__init__.py\n@@ -56,3 +56,4 @@\n     :copyright: 2008 by Armin Ronacher.\n     :license: BSD, see LICENSE for more details.\n \"\""
+    },
+    {
+      "bm25": 39.742,
+      "rank": 4,
+      "rerank": -0.13645465672016144,
+      "sha": "31bbd9e34d2c612686bb9cebe4efe4e54d81c751",
+      "text": "include tags are now able to select between multiple templates\nand take the first that exists, if a list of templates is\ngiven.\n\n--HG--\nbranch : trunk\ndiff --git a/CHANGES b/CHANGES\nindex 17d3d6972..18bbc3d96 100644\n--- a/CHANGES\n+++ b/CHANGES\n@@ -1,12 +1,16 @@\n Jinja2 Changelog\n ================\n \n"
+    },
+    {
+      "bm25": 44.776,
+      "rank": 5,
+      "rerank": -0.38067805767059326,
+      "sha": "023b5e9212155169d5ee5f979e3168b4196268f9",
+      "text": "First extension interface documentation and updates in that interface\n\n--HG--\nbranch : trunk\ndiff --git a/docs/cache_extension.py b/docs/cache_extension.py\nnew file mode 100644\nindex 000000000..19839fe93\n--- /dev/null\n+++ b/docs/cache_extension.py\n@@ -0,0 +1,61 @@\n+from jinja2 import nodes\n+from jin"
+    },
+    {
+      "bm25": 38.1,
+      "rank": 6,
+      "rerank": -0.4042627215385437,
+      "sha": "e5c042bb7fe6fdc4a392ccc9d9c9356fbe085f27",
+      "text": "preserve quotes between nodes in native env\ndiff --git a/CHANGES.rst b/CHANGES.rst\nindex bc3114def..738e9fede 100644\n--- a/CHANGES.rst\n+++ b/CHANGES.rst\n@@ -52,6 +52,9 @@ Unreleased\n -   Support :class:`os.PathLike` objects in\n     :class:`~loader.FileSystemLoader` and :class:`~loader.ModuleLoader`."
+    },
+    {
+      "bm25": 39.848,
+      "rank": 7,
+      "rerank": -0.7614256143569946,
+      "sha": "07a21ba69d1b49ca5e7f6674faef611fe66aafcc",
+      "text": "removed loop unrolling.  for such optimizations we would need a separate syntax tree as far as i can see\n\n--HG--\nbranch : trunk\ndiff --git a/jinja2/optimizer.py b/jinja2/optimizer.py\nindex 3aa46f3dd..4d7b9f538 100644\n--- a/jinja2/optimizer.py\n+++ b/jinja2/optimizer.py\n@@ -3,18 +3,15 @@\n     jinja2.o"
+    },
+    {
+      "bm25": 46.484,
+      "rank": 8,
+      "rerank": -1.3115261793136597,
+      "sha": "60293416db69782fd048a7820667afa4ae7c423b",
+      "text": "remove more compat code\ndiff --git a/src/jinja2/asyncfilters.py b/src/jinja2/asyncfilters.py\nindex 3d98dbcc0..3caee8580 100644\n--- a/src/jinja2/asyncfilters.py\n+++ b/src/jinja2/asyncfilters.py\n@@ -146,8 +146,7 @@ async def do_slice(value, slices, fill_with=None):\n     \"groupby\": do_groupby,\n     \"jo"
+    },
+    {
+      "bm25": 38.015,
+      "rank": 9,
+      "rerank": -1.844756841659546,
+      "sha": "b9e7875e43b79898a8e24fdba8015864ba8b5166",
+      "text": "added support for dotted names in tests and filters\n\n--HG--\nbranch : trunk\ndiff --git a/docs/api.rst b/docs/api.rst\nindex 4ce79ff68..5a131ed3b 100644\n--- a/docs/api.rst\n+++ b/docs/api.rst\n@@ -68,13 +68,15 @@ High Level API\n \n         A dict of filters for this environment.  As long as no template wa"
+    },
+    {
+      "bm25": 39.119,
+      "rank": 10,
+      "rerank": -2.1079816818237305,
+      "sha": "148a19138c197233cbd3a2cb1f543d468479f1bc",
+      "text": "remove _compat module\ndiff --git a/src/jinja2/_compat.py b/src/jinja2/_compat.py\ndeleted file mode 100644\nindex 1f044954a..000000000\n--- a/src/jinja2/_compat.py\n+++ /dev/null\n@@ -1,132 +0,0 @@\n-# -*- coding: utf-8 -*-\n-# flake8: noqa\n-import marshal\n-import sys\n-\n-PY2 = sys.version_info[0] == 2\n-PYP"
+    },
+    {
+      "bm25": 37.506,
+      "rank": 11,
+      "rerank": -2.1154959201812744,
+      "sha": "a816bf488997daaefc1d573cfb2aa679b932cbde",
+      "text": "Improved bbcache and documented it.\n\n--HG--\nbranch : trunk\ndiff --git a/CHANGES b/CHANGES\nindex af3ef4caf..775b7097b 100644\n--- a/CHANGES\n+++ b/CHANGES\n@@ -30,6 +30,8 @@ Version 2.1\n \n - fixed a bug with empty statements in macros.\n \n+- implemented a bytecode cache system.  (:ref:`bytecode-cache`)\n+"
+    },
+    {
+      "bm25": 42.011,
+      "rank": 12,
+      "rerank": -2.303251266479492,
+      "sha": "f3c35c42451ccdf8cd12fe542df483fda7cd1b70",
+      "text": "end of line sequence is no configurable\n\n--HG--\nbranch : trunk\ndiff --git a/docs/api.rst b/docs/api.rst\nindex d520b4002..95064b562 100644\n--- a/docs/api.rst\n+++ b/docs/api.rst\n@@ -44,6 +44,15 @@ To render it with some variables, just call the :meth:`render` method::\n     print template.render(the='v"
+    },
+    {
+      "bm25": 41.037,
+      "rank": 13,
+      "rerank": -2.308939218521118,
+      "sha": "40bc44c9943920190079e6339ef10e6702c1c898",
+      "text": "Add support for the Environment to optionally return native types.\n\nThis works by having an alternate CodeGenerator that avoids doing to_string\nafter the yield statement and a new version of concat that handles the returned\ngenerator with a bit more \"intelligence\".\ndiff --git a/CHANGES b/CHANGES\nind"
+    },
+    {
+      "bm25": 38.997,
+      "rank": 14,
+      "rerank": -2.505167007446289,
+      "sha": "563fd2e74af39a75bbc4eee451d4570d20e0beec",
+      "text": "Fixed warnings if Python is run with -3.\n\nThis also adds proper hashing and comparision support to\nundefined objects.\n\nThis fixes #224\ndiff --git a/CHANGES b/CHANGES\nindex 1c7caf4b2..01afc4ea2 100644\n--- a/CHANGES\n+++ b/CHANGES\n@@ -10,6 +10,9 @@ Version 2.7.1\n - Fixed lack of Python 3 support for by"
+    },
+    {
+      "bm25": 42.604,
+      "rank": 15,
+      "rerank": -3.482246160507202,
+      "sha": "086174cd846680d6c4fabdf032450813fa160271",
+      "text": "Various tweaks to support bccache on Python 3.  This fixes #34\ndiff --git a/jinja2/bccache.py b/jinja2/bccache.py\nindex 0f7f566c9..866568cff 100644\n--- a/jinja2/bccache.py\n+++ b/jinja2/bccache.py\n@@ -20,7 +20,6 @@\n import tempfile\n import cPickle as pickle\n import fnmatch\n-from cStringIO import Stri"
+    },
+    {
+      "bm25": 48.439,
+      "rank": 16,
+      "rerank": -4.511537075042725,
+      "sha": "69e12dbb951fad8bfb7e92b8b3060aff288b5b98",
+      "text": "improved variable exporting, added TODO file\n\n--HG--\nbranch : trunk\ndiff --git a/TODO b/TODO\nnew file mode 100644\nindex 000000000..6881b76d7\n--- /dev/null\n+++ b/TODO\n@@ -0,0 +1,57 @@\n+Todo Before Release\n+===================\n+\n+This has to be implemented before the release:\n+\n+Drop special casing te"
+    },
+    {
+      "bm25": 38.868,
+      "rank": 17,
+      "rerank": -4.645002365112305,
+      "sha": "69d8d9886044c509afed3fed5994a987f99fad42",
+      "text": "Add tests for Undefined classes\ndiff --git a/tests/test_api.py b/tests/test_api.py\nindex c8e2139ca..343d1de6e 100644\n--- a/tests/test_api.py\n+++ b/tests/test_api.py\n@@ -270,6 +270,13 @@ def test_default_undefined(self):\n         assert env.from_string('{{ not missing }}').render() == 'True'\n        "
+    },
+    {
+      "bm25": 39.949,
+      "rank": 18,
+      "rerank": -5.530729293823242,
+      "sha": "be15556dbaebc4ab45d3f5f5d34874279831103c",
+      "text": "add type annotations\ndiff --git a/CHANGES.rst b/CHANGES.rst\nindex 950b4e580..bebdb9837 100644\n--- a/CHANGES.rst\n+++ b/CHANGES.rst\n@@ -9,6 +9,7 @@ Unreleased\n -   Bump MarkupSafe dependency to >=1.1.\n -   Bump Babel optional dependency to >=2.1.\n -   Remove code that was marked deprecated.\n+-   Add t"
+    },
+    {
+      "bm25": 37.524,
+      "rank": 19,
+      "rerank": -6.421764850616455,
+      "sha": "6c733602ac1b2d68d9b39acb7b1d96faae6a7717",
+      "text": "add 'is filter' and 'is test' tests\n\nThis required allowing tests to be decorated with '@environmentfilter'.\nTests are essentially the same as filters now, the node, compiler, and\nenvironment have been refactored to extract common behavior.\ndiff --git a/CHANGES.rst b/CHANGES.rst\nindex 4516d4229..aa8"
+    },
+    {
+      "bm25": 37.515,
+      "rank": 20,
+      "rerank": -7.049076080322266,
+      "sha": "50ae5b6ac7e5962d525deac5bb3ae6fd9c2c2ae0",
+      "text": "Setup mypy\n* Add missing type hints (these are intended as an initial set of type hints, to be added upon and improved later)\n* Setup MyPy to run as a Github Action\ndiff --git a/.github/workflows/tests.yaml b/.github/workflows/tests.yaml\nindex a826fda6c..6fbd29664 100644\n--- a/.github/workflows/test"
+    }
+  ]
+}

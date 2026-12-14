@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "attempts": 1,
+  "latency_s": 205.79,
+  "usage": {
+    "prompt_tokens": 3069933,
+    "completion_tokens": 15755,
+    "total_tokens": 3085688,
+    "prompt_tokens_details": {
+      "cached_tokens": 3069824
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 15668
+    }
+  },
+  "model_reported": "subq-savant-latest",
+  "est_input_tokens": 3027167,
+  "raw_text": "{\"ranked_shas\": [\"30da1f5974d34841b30c4fac3fa5837386f15589\"], \"citations\": [{\"quote\": \"setopt: split Curl_vsetopt() into several sub functions\", \"declared_source\": \"30da1f5974d34841b30c4fac3fa5837386f15589\"}]}",
+  "reasoning_chars": 72626,
+  "raw_ranked": [
+    "30da1f5974d34841b30c4fac3fa5837386f15589"
+  ],
+  "ranked_shas": [
+    "30da1f5974d34841b30c4fac3fa5837386f15589"
+  ],
+  "normalisation": [],
+  "empty": false,
+  "top1": true,
+  "top3": true,
+  "mrr": 1.0,
+  "quote_court": {
+    "citation_count": 1,
+    "declared_source_hits": 1,
+    "any_source_hits": 1,
+    "null_count": 0,
+    "declared_source_rate": 1.0,
+    "any_source_rate": 1.0,
+    "null_rate": 0.0
+  },
+  "errors_before": [],
+  "finished_at": "2026-12-13T22:53:59+00:00"
+}
