@@ -1,0 +1,200 @@
+{
+  "candidates": 1418,
+  "culprit_rank": 1,
+  "latency_s": 6.98,
+  "ranked_shas": [
+    "04afd160767d22c9e8b95a8113564c2a8f1d3d29",
+    "350c4307ed6d667ce022a6f6aa80369e18b01ee3",
+    "b56cb3b71eaadb5da9b19e333ac0769739dacbc8",
+    "fdbc5beed39609067d46958fd4d44a7a977caf0b",
+    "6ae66b31d93ee7c28d6a798f81f041a98b85636b",
+    "d343e13bea76683876eb3643d28c7bd4e0407d72",
+    "3b4f5bbba0357b84cd6fc37f5875a801260c5715",
+    "6d013631195b1c349e5f783ac8b58ad376c0bdde",
+    "2bdaf35e72e1c0ddd4bf572c7b80123c57074cdd",
+    "be1d976a2ab998aaaa824e4396e43c647a17cdb2",
+    "fb9a520873133e369fa86ef63b4e4f0fd2fc1f68",
+    "573a6ec16b5822ee209d46c490f7e4200036c7dd",
+    "0b04700029149d740f50b7925dd162aa270e3908",
+    "d786a85f19927c34a10b91b144389db8b16888c7",
+    "f4caaa2354d45d40dd07c6d09712dbc502adf79a",
+    "26c6a4d89875e6652b47e32a36d0fb00d85fae4e",
+    "b093d884475b75d266ee2e1693c596db0416536e",
+    "18475e662cb3655dc2c5ac962ac81a233ca86faf",
+    "952b04474cb1fc18bf66ddf3b41587535b71ca1d",
+    "228f3a5faccc8cd6e8dfb571b3cf7fa2691a204e",
+    "f1956d23051657ebdc98e712f19e49eebdf506de",
+    "d45980c31c7286c75c27433de51dc2d6626f2a82",
+    "0ffab25b6c9f59223079e3d85edfb5553d397651",
+    "3a0c600a1e327dfcfe3b5a4730196b531f2669c4",
+    "ffca9f63755c7023388e766247013e8aa810f272",
+    "4be7143ba18df3231e37ad4fe855645f24228930",
+    "653f7d7fa983938c4c9331d14c71bc9fa5a5aba8",
+    "1845ae1b8c0e5ae9a11703b8fed3e2fa3a4ab247",
+    "7806fb36c530027d7367e22e9299d0dde6ae5bb0",
+    "5888b8bc282b19113f837f6f54cc3511c7c4f851",
+    "545cdd4b504310df7d8823a3acf6764b77b4f05b",
+    "3d6140a61434f2bf9914f9f0bdfe3f503a1958bc",
+    "c3ae9ef8226ac60c5e5915e44a927d4b05daebd9",
+    "73daec6620bf9983df89e8df3660bfa3b8fd501d",
+    "a334227e8ac74047c372c94bbb8950173f9a409c",
+    "7f6a75664f9fb45390193e492ee3361fb795d098",
+    "e7f76c782b06ab6af9eb1f256a8d681d7fa13b7c",
+    "39dec13ec08f8511f22ddc78bb36b40241dee915",
+    "bb406386d9e088873f5f640c55e14a69390abd01",
+    "745c55f17ac3ec6a96365c2097dcb3e6c7292052",
+    "098d3a0d4044d8a3f0a8617a5a5a30cde90fba26",
+    "4eb691e89c3e324d10d112510bb76f352d655b64",
+    "0eb8ebcc6ee44a4f4bf50bda5b3b4e3f6cfc12ed",
+    "7bbaf2fffd947a1b7d1b96993caf00b9452200bd",
+    "397b8f0ec6758dcc743f8b224fa9202f4bac931a",
+    "2d30fd26a060e7c3de3393503fb5ba7e8f3840f8",
+    "bb8ec5eb650678ca75e23b23729f25fc10825923",
+    "c3191f80d6ddd98e35ca02ce27c55a941e50890c",
+    "c965bbb53b50864d2d99a105300658b7c82833c7",
+    "3bfd12ac51b1a4c0f72ea5c9e92578e311d37990"
+  ],
+  "reranker": "BAAI/bge-reranker-base",
+  "top20": [
+    {
+      "bm25": 40.817,
+      "rank": 1,
+      "rerank": 3.199082851409912,
+      "sha": "04afd160767d22c9e8b95a8113564c2a8f1d3d29",
+      "text": "urlapi: URL decode hostname before IP address normalization\n\nWith this, IPv6 addresses that end with '%25' with no following zone id are\nconsidered invalid.\n\nExtend test 1560 to verify\n\nReported-by: Hem Parekh\nCloses #21918\ndiff --git a/lib/urlapi.c b/lib/urlapi.c\nindex 1799625ffdf4..22b9304ed0dc 10"
+    },
+    {
+      "bm25": 64.939,
+      "rank": 2,
+      "rerank": 2.9284515380859375,
+      "sha": "350c4307ed6d667ce022a6f6aa80369e18b01ee3",
+      "text": "urlapi: do not add the zone id twice to a set IPv6 host\n\nSetting CURLUPART_HOST to \"[fe80::1%25eth0]\" without CURLU_URLENCODE\nchecked a decoded copy of the host, which moved the zone id into\nu->zoneid, but then stored the original string with the zone still in\nit. Getting CURLUPART_URL then appended"
+    },
+    {
+      "bm25": 34.06,
+      "rank": 3,
+      "rerank": 1.3801748752593994,
+      "sha": "b56cb3b71eaadb5da9b19e333ac0769739dacbc8",
+      "text": "_URL.md: remove the zone-id mention\n\nWhile correct, it felt random and misplaced there.\n\nCloses #22048\ndiff --git a/docs/cmdline-opts/_URL.md b/docs/cmdline-opts/_URL.md\nindex 2e69eb0bffa1..700e711359d9 100644\n--- a/docs/cmdline-opts/_URL.md\n+++ b/docs/cmdline-opts/_URL.md\n@@ -20,9 +20,5 @@ handshak"
+    },
+    {
+      "bm25": 68.015,
+      "rank": 4,
+      "rerank": 1.0477319955825806,
+      "sha": "fdbc5beed39609067d46958fd4d44a7a977caf0b",
+      "text": "urlapi: make two #defines instead of magic values/strings in code\n\nCloses #22181\ndiff --git a/lib/urlapi.c b/lib/urlapi.c\nindex 77414bd2f800..07817c780cd1 100644\n--- a/lib/urlapi.c\n+++ b/lib/urlapi.c\n@@ -53,6 +53,10 @@\n \n /* scheme is not URL encoded, the longest libcurl supported ones are... */\n #d"
+    },
+    {
+      "bm25": 66.523,
+      "rank": 5,
+      "rerank": 0.074277862906456,
+      "sha": "6ae66b31d93ee7c28d6a798f81f041a98b85636b",
+      "text": "urlapi: reject spaces and control characters in zone id\n\nFollow-up to 0b04700029149d740f\n\nExtend test lib1560 to verify\n\nCloses #22936\ndiff --git a/lib/urlapi.c b/lib/urlapi.c\nindex 1b1e6fcafbac..339803321e76 100644\n--- a/lib/urlapi.c\n+++ b/lib/urlapi.c\n@@ -470,7 +470,8 @@ UNITTEST CURLUcode ipv6_pa"
+    },
+    {
+      "bm25": 45.188,
+      "rank": 6,
+      "rerank": -0.20741711556911469,
+      "sha": "d343e13bea76683876eb3643d28c7bd4e0407d72",
+      "text": "peer: preserve ipv6 props from \"connect-to\"\n\nWhen a \"connect-to\" only changes the port, preserve the ipv6 relevant\nproperties like zone and scope.\n\nReported-by: Joshua Rogers\nCloses #23055\ndiff --git a/lib/peer.c b/lib/peer.c\nindex 577cedbb334b..26f9b9e41411 100644\n--- a/lib/peer.c\n+++ b/lib/peer.c\n"
+    },
+    {
+      "bm25": 53.672,
+      "rank": 7,
+      "rerank": -0.6748045682907104,
+      "sha": "3b4f5bbba0357b84cd6fc37f5875a801260c5715",
+      "text": "peer: parsing a zoneid as number fix\n\nWhen interpreting a zoneid as a numeric scopeid, check that the complete\nzoneid is numeric and not only has a number prefix.\n\nCloses #23060\ndiff --git a/lib/peer.c b/lib/peer.c\nindex 26f9b9e41411..a6d9ebcd79ad 100644\n--- a/lib/peer.c\n+++ b/lib/peer.c\n@@ -151,13 "
+    },
+    {
+      "bm25": 34.086,
+      "rank": 8,
+      "rerank": -0.9246950149536133,
+      "sha": "6d013631195b1c349e5f783ac8b58ad376c0bdde",
+      "text": "RELEASE-NOTES: synced\ndiff --git a/RELEASE-NOTES b/RELEASE-NOTES\nindex b45911c95883..a127afd684ff 100644\n--- a/RELEASE-NOTES\n+++ b/RELEASE-NOTES\n@@ -4,8 +4,8 @@ curl and libcurl 8.23.0\n  Command line options:         278\n  curl_easy_setopt() options:   312\n  Public functions in libcurl:  100\n- Autho"
+    },
+    {
+      "bm25": 45.518,
+      "rank": 9,
+      "rerank": -1.2962205410003662,
+      "sha": "2bdaf35e72e1c0ddd4bf572c7b80123c57074cdd",
+      "text": "peer: compare zoneid case sensitive\n\nAs interface lookups are case-sensitive, peer compare must also treat\nthose strings as such.\n\nAdd tests.\n\nreported-by: Joshua Rogers\n\nCloses https://github.com/curl/curl/pull/23164\ndiff --git a/lib/peer.c b/lib/peer.c\nindex a6d9ebcd79ad..b5bf7b7334e0 100644\n--- a"
+    },
+    {
+      "bm25": 41.724,
+      "rank": 10,
+      "rerank": -1.7344262599945068,
+      "sha": "be1d976a2ab998aaaa824e4396e43c647a17cdb2",
+      "text": "peer: fix ipv6 detection\n\nWhen trying to detect ipv6 addresses, ipv4 addresses were also\nflagged as ipv6.\n\nAdd test2413 to check.\n\nCloses #22134\ndiff --git a/lib/peer.c b/lib/peer.c\nindex d559d1dee316..44bcb52f2314 100644\n--- a/lib/peer.c\n+++ b/lib/peer.c\n@@ -222,7 +222,14 @@ static CURLcode peer_pa"
+    },
+    {
+      "bm25": 47.464,
+      "rank": 11,
+      "rerank": -1.9446954727172852,
+      "sha": "fb9a520873133e369fa86ef63b4e4f0fd2fc1f68",
+      "text": "peer.h: fix typo in comment\n\nCloses #21920\ndiff --git a/lib/peer.h b/lib/peer.h\nindex 7946735a23e5..c18bad4501bc 100644\n--- a/lib/peer.h\n+++ b/lib/peer.h\n@@ -51,7 +51,7 @@ struct Curl_peer {\n  *    + stripping of surrounding '[]' for URL formatted ipv6 addresses\n  *    + the path alone in case of a "
+    },
+    {
+      "bm25": 50.705,
+      "rank": 12,
+      "rerank": -2.5410125255584717,
+      "sha": "573a6ec16b5822ee209d46c490f7e4200036c7dd",
+      "text": "urlapi: improved return codes\n\n- add CURLUE_BACKSLASH that can be returned when a backslash was used\n  where a forward one probably was intended.\n\n- make CURLUE_NO_HOST higher priority than port number errors for URLs\n  without hostname. Like in \"http://::1\"\n\n- shortened some URL parser error string"
+    },
+    {
+      "bm25": 39.98,
+      "rank": 13,
+      "rerank": -2.578855037689209,
+      "sha": "0b04700029149d740f50b7925dd162aa270e3908",
+      "text": "urlapi: run the urlparser perf test faster\n\n- Batch contiguous unencoded characters into single curlx_dyn_addn()\n  calls instead of invoking dynbuf append byte-by-byte\n- Inline lowercasing in absolute url parsing\n- Make junkscan pass over data only once instead of twice\n- Use lookup-table to validat"
+    },
+    {
+      "bm25": 40.384,
+      "rank": 14,
+      "rerank": -2.7505178451538086,
+      "sha": "d786a85f19927c34a10b91b144389db8b16888c7",
+      "text": "lib: hostname related cleanups\n\n* format `data->state.aptr.host` without crlf, so signatures do not need\n  to strip it again. Add the crlf when adding the header to the request\n  dynbuf\n* check `connect-to` strings on normalized hostname and user supplied\n  hostname (when those differ)\n* libssh: alw"
+    },
+    {
+      "bm25": 58.869,
+      "rank": 15,
+      "rerank": -2.7933993339538574,
+      "sha": "f4caaa2354d45d40dd07c6d09712dbc502adf79a",
+      "text": "urlapi: reject more junk from the zone id\n\nExtended test 1560 to verify\n\nCloses #22949\ndiff --git a/lib/urlapi.c b/lib/urlapi.c\nindex 339803321e76..1c4db04e4638 100644\n--- a/lib/urlapi.c\n+++ b/lib/urlapi.c\n@@ -440,6 +440,20 @@ UNITTEST CURLUcode parse_port(struct Curl_URL *u, struct dynbuf *host,\n  "
+    },
+    {
+      "bm25": 43.911,
+      "rank": 16,
+      "rerank": -3.7641706466674805,
+      "sha": "26c6a4d89875e6652b47e32a36d0fb00d85fae4e",
+      "text": "urlapi: do not keep an internal port string\n\nDo not allocated an internal port string, just keep and number and a bit\nif it is present. Format the port string in a local buffer when someone\nasks for it and copy that.\n\nThis avoid the format/alloc penalty when parsing URLs and no one ever\nasking for t"
+    },
+    {
+      "bm25": 53.856,
+      "rank": 17,
+      "rerank": -4.776749134063721,
+      "sha": "b093d884475b75d266ee2e1693c596db0416536e",
+      "text": "tidy-up: typos, comment nits\n\nCloses #22294\ndiff --git a/RELEASE-NOTES b/RELEASE-NOTES\nindex 2ef9aa52679d..e886c14cc168 100644\n--- a/RELEASE-NOTES\n+++ b/RELEASE-NOTES\n@@ -26,7 +26,7 @@ This release includes the following bugfixes:\n  o cmake: stop probing unused `float.h` for `STDC_HEADERS` [10]\n  o "
+    },
+    {
+      "bm25": 40.29,
+      "rank": 18,
+      "rerank": -5.4174017906188965,
+      "sha": "18475e662cb3655dc2c5ac962ac81a233ca86faf",
+      "text": "urlpieces: remove members that live in peers/creds\n\nRemove members of `struct urlpieces` that now live in peers/creds.\n\nChange all remaining uses of those urlpieces.\n\nWhen comparing schemes, use the protocol constants.\n\nCloses #22171\ndiff --git a/lib/http.c b/lib/http.c\nindex a0aee51c7880..072b1ed3b"
+    },
+    {
+      "bm25": 33.456,
+      "rank": 19,
+      "rerank": -5.978631019592285,
+      "sha": "952b04474cb1fc18bf66ddf3b41587535b71ca1d",
+      "text": "tidy-up: miscellaneous\n\n- badwords: replace stray synonyms with 'null-terminator'.\n- tests/FILEFORMAT.md: tidy up feature descriptions.\n- printf: replace stray `%i` masks with `%d` for consistency.\n- pytest: add comments for empty excepts to try silencing GitHub CodeQL\n  warnings.\n- tool1394, unit16"
+    },
+    {
+      "bm25": 33.091,
+      "rank": 20,
+      "rerank": -8.27145767211914,
+      "sha": "228f3a5faccc8cd6e8dfb571b3cf7fa2691a204e",
+      "text": "ldap: base64-encode a non-SAFE DN and reject a control-byte type name\n\nThe LDIF output already base64-encodes attribute values that are not RFC\n2849 SAFE-STRINGs, but the entry DN and the attribute type names were\nstill written verbatim. A hostile or MITM LDAP server that returns a DN\nor a type name"
+    }
+  ]
+}

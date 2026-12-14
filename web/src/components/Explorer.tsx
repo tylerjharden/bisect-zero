@@ -21,14 +21,15 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { CausalTape } from "@/components/CausalTape";
 import { LiveReadout } from "@/components/LiveReadout";
 import { isTracePart, ToolPartRow } from "@/components/ToolPartRow";
-import { FIXTURE_TAG, SCORE_ROWS, showsFixtureBadge } from "@/data/fixture";
+import { FIXTURE_TAG, SCORE_ROWS, showsFixtureBadge, type ScoreRow } from "@/data/fixture";
 import benchmark from "@/data/benchmark.json";
 import { CASES, FRAMES, RUNS, frameBySha, type RunId } from "@/data/tape";
 import { cutsFromMessage } from "@/lib/cuts";
-import { readSite } from "@/lib/site";
+import { liveLedgerRows, readSite } from "@/lib/site";
 import { fadeUp, reduced } from "@/motion";
 
 const site = readSite(benchmark);
+const liveRows = liveLedgerRows(site);
 
 const NOTES: Record<string, { subject: string; meta: string; lines?: { kind: string; n: string; g: string; text: string }[] }> = {
   "9f3a2c1": {
@@ -83,7 +84,10 @@ export function Explorer() {
   const frame = FRAMES[selected] ?? FRAMES[38];
   const note = NOTES[frame.sha];
   const meta = active.message.metadata;
-  const fixture = showsFixtureBadge(site.source);
+  // The causal tape and case browser are layout fixtures; only the head-to-head ledger reads the live summary.
+  const fixture = true;
+  const ledgerRows: ScoreRow[] = liveRows ?? SCORE_ROWS;
+  const ledgerFixture = showsFixtureBadge(site.source) || liveRows === null;
   const headline = reduce ? reduced(fadeUp) : fadeUp;
 
   useEffect(() => {
@@ -213,7 +217,7 @@ export function Explorer() {
       <div className="secth">
         <span className="idx"><i>04</i> Head-to-head</span>
         <div className="sp" />
-        {fixture ? <span className="sfx">{FIXTURE_TAG.toLowerCase()}</span> : null}
+        {ledgerFixture ? <span className="sfx">{FIXTURE_TAG.toLowerCase()}</span> : <span className="sfx">live · 12 cases · 3 runs</span>}
       </div>
       <Table className="ledger">
         <TableHeader>
@@ -224,7 +228,7 @@ export function Explorer() {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {SCORE_ROWS.map((row) => (
+          {ledgerRows.map((row) => (
             <TableRow key={row.metric}>
               <TableCell className="lb">{row.metric}</TableCell>
               <TableCell>
@@ -234,7 +238,7 @@ export function Explorer() {
                       {row.check ? "✓ " : ""}{row.savant}{row.unit ? <small>{row.unit}</small> : null}
                     </button>
                   </HoverCardTrigger>
-                  <HoverCardContent className="hover-note">[sample fixture] · three scripted runs, not a live score</HoverCardContent>
+                  <HoverCardContent className="hover-note">{ledgerFixture ? "[sample fixture] · three scripted runs, not a live score" : "live benchmark · 12 primary cases × 3 runs per arm"}</HoverCardContent>
                 </HoverCard>
               </TableCell>
               <TableCell><span className={row.check ? "ck no" : "vf"}>{row.check ? "✕ " : ""}{row.fair}{row.unit ? <small>{row.unit}</small> : null}</span></TableCell>
@@ -297,7 +301,7 @@ export function Explorer() {
           </PopoverContent>
         </Popover>
         <Separator orientation="vertical" className="vr" />
-        <span className="kv">{fixture ? <><b>sample fixture</b> · n=3</> : <><b>n=3</b> · Savant vs Fair RAG+RR</>}</span>
+        <span className="kv">{ledgerFixture ? <><b>sample fixture</b> · n=3</> : <><b>n=3</b> · Savant vs Fair RAG+RR</>}</span>
         <Separator orientation="vertical" className="vr" />
         <span className="kv"><b>@tylerjharden</b></span>
       </header>

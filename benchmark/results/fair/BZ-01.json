@@ -1,0 +1,200 @@
+{
+  "candidates": 759,
+  "culprit_rank": 303,
+  "latency_s": 12.56,
+  "ranked_shas": [
+    "66d98fa8f6f04709eba34b5e29d72cd3a2d0e7f3",
+    "3acb2c5c45e7296e22c6adb8b2777899bcdb0f9a",
+    "004a96740fb990c7d6dc39bd305b08852635ec5d",
+    "90465694d3501267decade1ac0be988999940957",
+    "94fc487b964fd11763b57765ce9666c9c2d376a4",
+    "ac4edb0451aa0600699619ccf1d217cdcab95e70",
+    "355ff095202921388061211d7a13332944191bad",
+    "922b60377a38238b282c062e9589fdbe7eac1804",
+    "46478fad53774fad76d829f51679824d0131a0b3",
+    "efa9eff5831658f765d4d7590a91ac2f0ff12fa2",
+    "d79af500bf13c3d50dd89793c69304cf448f3210",
+    "e94518ddef13db739e9ab2c35d11e4f8904f6d13",
+    "5a85b90a442eb4fd77cf2a3309d3280e8793d1a9",
+    "b857039035af33cc040b47a3da285d16acf9fa55",
+    "c47d63e933f96adf53a225da5fe0a79a126b9bb8",
+    "b2310f28314249e4bfa1e0b9817dbef5cb968f4d",
+    "62433412f48cdc83236f1cb97eb03bc0ccedc9f2",
+    "5d0c52b6d0a011772fdf388d8f79757ea1821a3e",
+    "147467db1cd00cdb5e1e56b954bd2cf95ddedf4b",
+    "c9d940f12ed381320f7b21ca8f0987190cfff934",
+    "197bc7148ac2fed5bad1ab78b0a288251f5a650d",
+    "96dac773f5167e3341e5e92b7ed2389ece68ae23",
+    "ce2bc5744dd712e3facc0a3fe51f51318e5b1842",
+    "7672dafb2a4dc0d9d9d0ae07a05c0b74ce57bd96",
+    "a6f3ec732798b2bd06746c55df2b147596caeed3",
+    "24359be37c626deb1e6c777347a1fe8ceb3d5b8c",
+    "eb8249abedb7761e494b660fd72773db62b6206c",
+    "84ae27e4710af45cc307f8c0c25259e917090219",
+    "5e3b7d5e1f0c9dc7f426dbecaef76efcea4a3770",
+    "e7c732299e4326c1ca72d5a13a2a3d69aec35ea6",
+    "bf92debb4fd874289f6aed29c6947b611b1de0ae",
+    "72ae3dbf9608a70df683d081cf53146a8d79f1ea",
+    "45b35ebc26d82e9bd3890430376e47884cc20062",
+    "779cecde7caedd6cc59f2ee1c4f689a45246f3c5",
+    "661682c25a9ff844a66ebd9b95d9925b8c4b65c8",
+    "d6d3e4a4760bcdc9c2078b015d5967937b1df602",
+    "547eb136142d4952515367625f6830eec5ec4c3c",
+    "9fd1eebd8af715b58832412bb8398d394ab67666",
+    "15c2e193f22d6d7e6c78fae4b0643b710af4eb89",
+    "f15e1a834efec49250d8413453e9f4ee7b948610",
+    "94534908a0f8295ea1299191c3a321bb9f92ebd4",
+    "49cad00609d829a68f527ed761ebe9b1f821a2d4",
+    "d871b508011011cd2c76a7aa354b569cef38b24b",
+    "6e5ef3f8ab531709acabd6ce2936c03167311a9d",
+    "543d9aac933cd122ef509e3056cfc3959e128b3f",
+    "d4907e8499fc4c36493b61437b56cf2eabfdcebf",
+    "79392133b63bc79efde860eb94901108b88cfcd6",
+    "76667b24b86e5fa3c976640b1120dda6855fa8a8",
+    "7186cd46553a14bfc1ee0e6e77e5daa6c3882bd4",
+    "10196492e6a6445912a84fef745064d357d98e93"
+  ],
+  "reranker": "BAAI/bge-reranker-base",
+  "top20": [
+    {
+      "bm25": 56.78,
+      "rank": 1,
+      "rerank": 1.6503653526306152,
+      "sha": "66d98fa8f6f04709eba34b5e29d72cd3a2d0e7f3",
+      "text": "Prepare release version 9.1.0 (#14589)\n\nCo-authored-by: pytest bot <pytestbot@gmail.com>\n(cherry picked from commit 2800fe9d67dee0199a035f8016dedcbbbdf824e6)\ndiff --git a/changelog/10819.deprecation.rst b/changelog/10819.deprecation.rst\ndeleted file mode 100644\nindex ebb306379b7..00000000000\n--- a/c"
+    },
+    {
+      "bm25": 49.231,
+      "rank": 2,
+      "rerank": 1.6259093284606934,
+      "sha": "3acb2c5c45e7296e22c6adb8b2777899bcdb0f9a",
+      "text": "Merge pull request #13878 from pytest-dev/release-9.0.0\n\nRelease 9.0.0\n\n(cherry picked from commit 7b896113864d0069571214a10e699aafb7865ec3)\ndiff --git a/changelog/12083.breaking.rst b/changelog/12083.breaking.rst\ndeleted file mode 100644\nindex 53a8393dfb4..00000000000\n--- a/changelog/12083.breaking"
+    },
+    {
+      "bm25": 62.258,
+      "rank": 3,
+      "rerank": -0.2414090484380722,
+      "sha": "004a96740fb990c7d6dc39bd305b08852635ec5d",
+      "text": "Show better error when blocking conftest files via `-p` (#14018)\n\nShow a clear message when `-p` is used for a  `conftest.py` file, instead of raising an internal assertion error.\n\nFixes #13634\ndiff --git a/AUTHORS b/AUTHORS\nindex bf34f79c374..7d9ffb3b759 100644\n--- a/AUTHORS\n+++ b/AUTHORS\n@@ -312,6"
+    },
+    {
+      "bm25": 44.991,
+      "rank": 4,
+      "rerank": -0.29143136739730835,
+      "sha": "90465694d3501267decade1ac0be988999940957",
+      "text": "Add `--max-warnings` option to fail test runs (#14372)\n\nAllow users to set a maximum number of allowed warnings via --max-warnings\nCLI option or max_warnings config option. When the warning count exceeds\nthe threshold and all tests pass, pytest exits with a new WARNINGS_ERROR\nexit code (6). \n\nThis s"
+    },
+    {
+      "bm25": 51.535,
+      "rank": 5,
+      "rerank": -0.3920212686061859,
+      "sha": "94fc487b964fd11763b57765ce9666c9c2d376a4",
+      "text": "Merge pull request #14367 from pytest-dev/release-9.0.3\n\nRelease 9.0.3\n\n(cherry picked from commit 4afcd4906b9cf4468dc9ca8cf7c53126e190d008)\ndiff --git a/changelog/12444.bugfix.rst b/changelog/12444.bugfix.rst\ndeleted file mode 100644\nindex d4e804ac613..00000000000\n--- a/changelog/12444.bugfix.rst\n+"
+    },
+    {
+      "bm25": 54.999,
+      "rank": 6,
+      "rerank": -0.6108257174491882,
+      "sha": "ac4edb0451aa0600699619ccf1d217cdcab95e70",
+      "text": "fixtures: register non-conftest plugin fixturedefs with Session visibility instead of None\n\nLet's get rid of the `None` global visibility. Use `Session` which is\nfunctionality equivalent instead.\n\n- Allows us to remove an annoying special case from the fixture core.\n- Allows a cleaner public `regist"
+    },
+    {
+      "bm25": 50.283,
+      "rank": 7,
+      "rerank": -0.7426369786262512,
+      "sha": "355ff095202921388061211d7a13332944191bad",
+      "text": "config: add support for ini option aliases\n\nFix #13829.\ndiff --git a/changelog/13829.feature.rst b/changelog/13829.feature.rst\nnew file mode 100644\nindex 00000000000..5f80ca5ac2f\n--- /dev/null\n+++ b/changelog/13829.feature.rst\n@@ -0,0 +1,5 @@\n+Added support for ini option aliases via the ``aliases``"
+    },
+    {
+      "bm25": 53.765,
+      "rank": 8,
+      "rerank": -0.8460519909858704,
+      "sha": "922b60377a38238b282c062e9589fdbe7eac1804",
+      "text": "Add CLI options reference documentation (#13930)\n\nCo-authored-by: Ran Benita <ran@unusedvar.com>\ndiff --git a/changelog/4492.doc.rst b/changelog/4492.doc.rst\nnew file mode 100644\nindex 00000000000..811994afb5c\n--- /dev/null\n+++ b/changelog/4492.doc.rst\n@@ -0,0 +1 @@\n+The API Reference now contains c"
+    },
+    {
+      "bm25": 63.015,
+      "rank": 9,
+      "rerank": -1.1959240436553955,
+      "sha": "46478fad53774fad76d829f51679824d0131a0b3",
+      "text": "fix: assign conftest fixtures to Directory nodes during collection\n\nPreviously, conftest.py fixtures were registered with string-based\nnodeid scoping during plugin registration (before collection). This\ncaused fixtures from nested conftest files to leak to sibling\ndirectories when testpaths pointed "
+    },
+    {
+      "bm25": 53.476,
+      "rank": 10,
+      "rerank": -1.2215297222137451,
+      "sha": "efa9eff5831658f765d4d7590a91ac2f0ff12fa2",
+      "text": "Add `strict_config`, `strict_markers` ini options, same as CLI flags\n\nWe want to have ini versions of all strictness flags, since they're\nusually more sensible as project configuration, and as preparation for\nadding the `strict` ini option.\n\nRefs #13823.\ndiff --git a/changelog/13823.improvement.rst "
+    },
+    {
+      "bm25": 46.366,
+      "rank": 11,
+      "rerank": -1.249581217765808,
+      "sha": "d79af500bf13c3d50dd89793c69304cf448f3210",
+      "text": "Add `strict` ini option to enable all other strictness options\n\nThe `--strict` option is undeprecated and enables `strict`.\n\nFix #13823.\ndiff --git a/changelog/13823.feature.rst b/changelog/13823.feature.rst\nnew file mode 100644\nindex 00000000000..15586d70663\n--- /dev/null\n+++ b/changelog/13823.feat"
+    },
+    {
+      "bm25": 48.714,
+      "rank": 12,
+      "rerank": -1.4548954963684082,
+      "sha": "e94518ddef13db739e9ab2c35d11e4f8904f6d13",
+      "text": "config: use one `ArgumentParser` instead of creating new one for each parse\n\nPreviously, `Parser` would create a new `ArgumentParser` for each\nparsing call (of which there are several during pytest initialization).\n\nBesides being a bit wasteful, it makes things hard to follow, especially\nsince one `"
+    },
+    {
+      "bm25": 44.48,
+      "rank": 13,
+      "rerank": -1.6183487176895142,
+      "sha": "5a85b90a442eb4fd77cf2a3309d3280e8793d1a9",
+      "text": "config: inline `_preparse`\n\nNo that \"preparse\" phase is no longer a thing, with the removal of the\nhistoric `pytest_cmdline_preparse` hook and `after_preparse` hack, let's\ninline so we can see the full parse flow in linear code.\ndiff --git a/src/_pytest/config/__init__.py b/src/_pytest/config/__init"
+    },
+    {
+      "bm25": 65.207,
+      "rank": 14,
+      "rerank": -2.055880069732666,
+      "sha": "b857039035af33cc040b47a3da285d16acf9fa55",
+      "text": "doc: Clarify conftest.py hooks unavailable during pytest_addoption (#13954)\n\n\nFixes #13304\ndiff --git a/AUTHORS b/AUTHORS\nindex 3ad0a74fb21..106d9b8f7f2 100644\n--- a/AUTHORS\n+++ b/AUTHORS\n@@ -169,6 +169,7 @@ Evgeny Seliverstov\n Fabian Sturm\n Fabien Zarifian\n Fabio Zadrozny\n+Fazeel Usmani\n Farbod Ahm"
+    },
+    {
+      "bm25": 44.613,
+      "rank": 15,
+      "rerank": -2.26485538482666,
+      "sha": "c47d63e933f96adf53a225da5fe0a79a126b9bb8",
+      "text": "config: make `Argument` a wrapper around `argparse.Action`\n\nSame as in `OptionGroup`, this continues making our Parser code just a\nsimple wrapper around argparse.\ndiff --git a/src/_pytest/config/__init__.py b/src/_pytest/config/__init__.py\nindex b0a37e4a197..2ec3488327e 100644\n--- a/src/_pytest/conf"
+    },
+    {
+      "bm25": 45.899,
+      "rank": 16,
+      "rerank": -3.8621907234191895,
+      "sha": "b2310f28314249e4bfa1e0b9817dbef5cb968f4d",
+      "text": "doc: fix ~75 typos and grammar issues across documentation (#14179)\n\nFix typos, grammar errors, and broken RST directives found across 37 documentation files including how-to guides, reference docs, examples, explanations, and project root files.\n\nNotable fixes:\n- Broken RST directives (``.. note:``"
+    },
+    {
+      "bm25": 44.783,
+      "rank": 17,
+      "rerank": -4.247161865234375,
+      "sha": "62433412f48cdc83236f1cb97eb03bc0ccedc9f2",
+      "text": "docs: fix mistakes in explanation/pythonpath\ndiff --git a/doc/en/explanation/pythonpath.rst b/doc/en/explanation/pythonpath.rst\nindex 9015d71c397..ddcbd304f89 100644\n--- a/doc/en/explanation/pythonpath.rst\n+++ b/doc/en/explanation/pythonpath.rst\n@@ -49,7 +49,7 @@ these values:\n   we advocate for usi"
+    },
+    {
+      "bm25": 50.322,
+      "rank": 18,
+      "rerank": -4.923299789428711,
+      "sha": "5d0c52b6d0a011772fdf388d8f79757ea1821a3e",
+      "text": "Change uses of \"folder\" to \"directory\"\n\nIt's good to use consistent terminology, especially in the docs.\n\"Directory\" is more popular and more ingrained (e.g. in pathlib,\n`Dir`/`Directory` nodes, etc.). so let's go with that.\ndiff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLA"
+    },
+    {
+      "bm25": 46.551,
+      "rank": 19,
+      "rerank": -5.485751152038574,
+      "sha": "147467db1cd00cdb5e1e56b954bd2cf95ddedf4b",
+      "text": "config: generalize from INI format\n\nThis prepares the code and documentation for adding another\nconfiguration file format, TOML.\n\nAdd a `mode` field to `ConfigValue` to track the parsing mode.\n\nAdd tabs to all configuration file snippets in the docs, so that we may\nshow both toml and ini in a nice w"
+    },
+    {
+      "bm25": 56.281,
+      "rank": 20,
+      "rerank": -5.662104606628418,
+      "sha": "c9d940f12ed381320f7b21ca8f0987190cfff934",
+      "text": "Surface filter-promoted unraisable warnings directly (#14263) (#14499)\n\n* Add failing regression test for #14263 (red)\n\nfilterwarnings = error::ResourceWarning does not fail tests that leak\nresources through a reference cycle. collect_unraisable wraps the\ncaptured ResourceWarning in PytestUnraisable"
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "candidates": 1402,
+  "culprit_rank": 30,
+  "latency_s": 3.65,
+  "ranked_shas": [
+    "e26eefd9ce19b1b954a0dc00ca9cf3db487b9d4a",
+    "c074ba64a86c36bbb697b89e1b3509fd14d12af3",
+    "b042d5297d40c3427d229b3297eb2d622de5dce6",
+    "c4ab33370a80aae61a15a395af7459bb79c0ca15",
+    "f3e07e5c55dbdd5b79680561db48cf839319c3d4",
+    "4a25812ee15f0ec5fc104171a5038e794042d0a5",
+    "70a65e1b47bcec19c8d69703aa1dbb543196afc8",
+    "b77d627d2425650d1ad7aa5c83c45ec7f542ec60",
+    "47a64f7ee91e6a80477986738cc96f9dff36affb",
+    "d83b528a809afd3e87b002b69afca4e48fc0c7fc",
+    "17af2bca58bd8af2eee85d7b4d562e63a9d22110",
+    "6f00a05e896be6f14eb11e74818ee393a245f4bc",
+    "805bbf7c55b3fd6b26a830d2680b4107a4c681af",
+    "c5cb8e7c7e8a9603df2a8dc1de2efe664e950046",
+    "8dab7465a594b1fb4bea47b45c72ee0782834adb",
+    "9a0cf56471c1a90706e9710ce46d23315e716c10",
+    "38bdef0220cfc6c67c7e184255f539e2f04d4291",
+    "ea12afd5ea4af70b5bfbfab314e186ada1171b19",
+    "88727f7ed048f828e6cf0b2a0981e51e61143c81",
+    "24b66a1de38fdf5fdf57e8a6be8f683c0dfe298f",
+    "30865e09b76b6e8756f0eb1c0277f0b118dca165",
+    "5cefda1b936ef91002678c03e74432a393cef8e4",
+    "6292a332f808185028c7b5b3cff785086eb3851d",
+    "2d00edcaf158344fecf4a5399101a14c87bd585a",
+    "85efbb92b8e6679705e122cee45ce76c56414a3e",
+    "59831f80616328e8c1812d0c95387745a7a9f17e",
+    "962097b8dd44ed5b9e7984bc1cdffdbdd566857f",
+    "5ebc820c7d0e510c9780d8bdc064ea8f42edda54",
+    "902d9a1d4e6588ce9b4f7031c512a0588f45c13a",
+    "30da1f5974d34841b30c4fac3fa5837386f15589",
+    "2cc56eb75843c92a35f9b4891b3d90af3b8e44b9",
+    "f81f351b9aa63b76066bde1ef5224efd0925664e",
+    "473ec8a05dfa2c25af3b58a3d889c16e3796a720",
+    "aab0c16990ff4cccbb68ab9fa9c81823b288fdcc",
+    "72abf7c13a479edcde80afa60faad3f35f672c0b",
+    "361f4c65fb10d51ac5240e528d84f4f18289149b",
+    "c730c8549b5b67e7668ca5d2cd82c3cc183e125d",
+    "816ac2a866dd075e07940c2d93eb99be087138df",
+    "435dd8aa6e192f11750980165f9eb01e14a71356",
+    "1e03d4bc0b1d02bcb117863d389dfff3acbe6520",
+    "732cb15b9740521d8715ac46096dfb2f5598b857",
+    "136504195ae63c79f01e8f5de058d305d7f21ffd",
+    "5040f7e94cd01decbe7ba8fdacbf489182d503dc",
+    "b0c82239c2c5459eaf5385d2f3b26f3d2b46535d",
+    "8c1d9378ac1bcefc865701fd8ed1d46804c40047",
+    "6c31c65a8c8bfcc7d1cd716d15b81bfd06cbde91",
+    "59dc9f7e69c399102e9ebe3670360ef52706ff23",
+    "9b1e4b4632447d0b20e77bbae2f22bd8258854db",
+    "d1394a00ea575d3ac1f19ea7685b20f8d4814a9c",
+    "64ab0ace274070a3bc39ef40f6e3671bf5d8ef1e"
+  ],
+  "reranker": "BAAI/bge-reranker-base",
+  "top20": [
+    {
+      "bm25": 26.32,
+      "rank": 1,
+      "rerank": 0.7568706274032593,
+      "sha": "e26eefd9ce19b1b954a0dc00ca9cf3db487b9d4a",
+      "text": "tool_operate: for -O, use \"default\" as filename when the URL has none\n\n... or pick the last directory part from the path if available.\n\nInstead of returning error.\n\nAdd test 690 and 691 to verify. Test 76 and 2036 no longer apply.\n\nCloses #13988\ndiff --git a/docs/cmdline-opts/remote-name.md b/docs/c"
+    },
+    {
+      "bm25": 31.669,
+      "rank": 2,
+      "rerank": -0.3432861864566803,
+      "sha": "c074ba64a86c36bbb697b89e1b3509fd14d12af3",
+      "text": "code: language cleanup in comments\n\nBased on the standards and guidelines we use for our documentation.\n\n - expand contractions (they're => they are etc)\n - host name = > hostname\n - file name => filename\n - user name = username\n - man page => manpage\n - run-time => runtime\n - set-up => setup\n - bac"
+    },
+    {
+      "bm25": 26.643,
+      "rank": 3,
+      "rerank": -0.9549182653427124,
+      "sha": "b042d5297d40c3427d229b3297eb2d622de5dce6",
+      "text": "tidy-up: misc spelling (bit, ASCII)\n\nCloses #14559\ndiff --git a/.github/scripts/spellcheck.words b/.github/scripts/spellcheck.words\nindex cf2aabf53703..5ff25f45b0ec 100644\n--- a/.github/scripts/spellcheck.words\n+++ b/.github/scripts/spellcheck.words\n@@ -33,7 +33,6 @@ archivers\n Archos\n Arntsen\n Aros"
+    },
+    {
+      "bm25": 34.883,
+      "rank": 4,
+      "rerank": -1.2103242874145508,
+      "sha": "c4ab33370a80aae61a15a395af7459bb79c0ca15",
+      "text": "CURLOPT_*-docs: provide additional details\n\nWent through CURLOPTTYPE_STRINGPOINT and CURLOPTTYPE_SLISTPOINT options\nand clarified:\n\n- what happens when setting the option *again*\n\n- setting to NULL disables/restores to default\n\n- libcurl does not copy the slist for options using a such\n\nCloses #1484"
+    },
+    {
+      "bm25": 24.669,
+      "rank": 5,
+      "rerank": -1.2289931774139404,
+      "sha": "f3e07e5c55dbdd5b79680561db48cf839319c3d4",
+      "text": "docs: wolfssl and mbedtls add CURLOPT_TLS13_CIPHERS support\n\nDocumentation for #14384 and #14385\n\nCloses #14386\ndiff --git a/docs/CIPHERS.md b/docs/CIPHERS.md\nindex 607810c04cb3..456d4878a0a1 100644\n--- a/docs/CIPHERS.md\n+++ b/docs/CIPHERS.md\n@@ -12,13 +12,14 @@ and\n [`--ciphers`](https://curl.se/do"
+    },
+    {
+      "bm25": 24.519,
+      "rank": 6,
+      "rerank": -1.494605541229248,
+      "sha": "4a25812ee15f0ec5fc104171a5038e794042d0a5",
+      "text": "RELEASE-NOTES: synced\ndiff --git a/RELEASE-NOTES b/RELEASE-NOTES\nindex b026a6e07d54..b7d36a672dc4 100644\n--- a/RELEASE-NOTES\n+++ b/RELEASE-NOTES\n@@ -4,11 +4,13 @@ curl and libcurl 8.8.1\n  Command line options:         259\n  curl_easy_setopt() options:   305\n  Public functions in libcurl:  94\n- Contr"
+    },
+    {
+      "bm25": 24.515,
+      "rank": 7,
+      "rerank": -1.9845622777938843,
+      "sha": "70a65e1b47bcec19c8d69703aa1dbb543196afc8",
+      "text": "RELEASE-NOTES: synced\ndiff --git a/RELEASE-NOTES b/RELEASE-NOTES\nindex 25b2bfd4abde..da1f937eede9 100644\n--- a/RELEASE-NOTES\n+++ b/RELEASE-NOTES\n@@ -4,7 +4,7 @@ curl and libcurl 8.8.1\n  Command line options:         259\n  curl_easy_setopt() options:   305\n  Public functions in libcurl:  94\n- Contrib"
+    },
+    {
+      "bm25": 25.883,
+      "rank": 8,
+      "rerank": -2.4862606525421143,
+      "sha": "b77d627d2425650d1ad7aa5c83c45ec7f542ec60",
+      "text": "tcpkeepalive: add CURLOPT_TCP_KEEPCNT and --keepalive-cnt\n\nCloses #13885\ndiff --git a/docs/cmdline-opts/Makefile.inc b/docs/cmdline-opts/Makefile.inc\nindex 087e05c7cf80..d69635e49509 100644\n--- a/docs/cmdline-opts/Makefile.inc\n+++ b/docs/cmdline-opts/Makefile.inc\n@@ -142,6 +142,7 @@ DPAGES = \\\n   ip"
+    },
+    {
+      "bm25": 25.204,
+      "rank": 9,
+      "rerank": -2.7228519916534424,
+      "sha": "47a64f7ee91e6a80477986738cc96f9dff36affb",
+      "text": "RELEASE-NOTES: synced\ndiff --git a/RELEASE-NOTES b/RELEASE-NOTES\nindex 133282b16213..a4d13e2e367c 100644\n--- a/RELEASE-NOTES\n+++ b/RELEASE-NOTES\n@@ -10,10 +10,12 @@ This release includes the following changes:\n \n  o curl: add --ip-tos (IP Type of Service / Traffic Class) [42]\n  o curl: add --mptcp ["
+    },
+    {
+      "bm25": 29.927,
+      "rank": 10,
+      "rerank": -2.991752862930298,
+      "sha": "d83b528a809afd3e87b002b69afca4e48fc0c7fc",
+      "text": "tidy-up: spelling\n\nC89, Schannel, Secure Transport, contractions.\n\nCherry-picked from #14692\nCloses #14996\ndiff --git a/.github/workflows/macos.yml b/.github/workflows/macos.yml\nindex f1a96aeaa5fd..96ac6704a4eb 100644\n--- a/.github/workflows/macos.yml\n+++ b/.github/workflows/macos.yml\n@@ -39,11 +39,"
+    },
+    {
+      "bm25": 27.561,
+      "rank": 11,
+      "rerank": -3.1167430877685547,
+      "sha": "17af2bca58bd8af2eee85d7b4d562e63a9d22110",
+      "text": "http: write last header line late\n\n- HEADERFUNCTIONS might inspect response properties like\n  CURLINFO_CONTENT_LENGTH_DOWNLOAD_T on seeing the last header line. If\n  the line is being written before this is initialized, values are not\n  available.\n\n- write the last header line late when analyzing a "
+    },
+    {
+      "bm25": 28.382,
+      "rank": 12,
+      "rerank": -3.1933212280273438,
+      "sha": "6f00a05e896be6f14eb11e74818ee393a245f4bc",
+      "text": "libcurl/docs: expand on redirect following and secrets to other hosts\n\nFor CURLOPT_FOLLOWLOCATION and CURLOPT_UNRESTRICTED_AUTH\n\nRef: #14471\nCloses #14472\ndiff --git a/docs/libcurl/opts/CURLOPT_FOLLOWLOCATION.md b/docs/libcurl/opts/CURLOPT_FOLLOWLOCATION.md\nindex bfbb3b545d51..4bd02eea0008 100644\n--"
+    },
+    {
+      "bm25": 24.823,
+      "rank": 13,
+      "rerank": -3.433539390563965,
+      "sha": "805bbf7c55b3fd6b26a830d2680b4107a4c681af",
+      "text": "NTLM_WB: delete remains in tests, docs updates\n\nAlso update more docs to reflect the removal of NTLM_WB.\n\nFollow-up to 50def7c881ba560ab6e0235990e8f07fa69f4bc8 #13249\nCloses #14832\ndiff --git a/.github/labeler.yml b/.github/labeler.yml\nindex 3284d2ad839f..57e87aa9171a 100644\n--- a/.github/labeler.ym"
+    },
+    {
+      "bm25": 27.319,
+      "rank": 14,
+      "rerank": -3.82749605178833,
+      "sha": "c5cb8e7c7e8a9603df2a8dc1de2efe664e950046",
+      "text": "tidy-up: spelling quiche and Rustls\n\nCloses #14605\ndiff --git a/.github/scripts/spellcheck.words b/.github/scripts/spellcheck.words\nindex 0c17e6fd56bb..ec12c3f7d053 100644\n--- a/.github/scripts/spellcheck.words\n+++ b/.github/scripts/spellcheck.words\n@@ -715,6 +715,7 @@ runtests\n runtime\n Ruslan\n rus"
+    },
+    {
+      "bm25": 30.054,
+      "rank": 15,
+      "rerank": -3.8474786281585693,
+      "sha": "8dab7465a594b1fb4bea47b45c72ee0782834adb",
+      "text": "libcurl-docs: make option lists alpha-sorted\n\nThe man pages for curl_easy_getinfo, curl_easy_setopt and\ncurl_multi_setopt now feature the lists of options alphabetically\nsorted. Test 1139 verify that they are.\n\nThe curl_multi_setopt page also got brief explanations of the listed\noptions.\n\nCloses #14"
+    },
+    {
+      "bm25": 26.603,
+      "rank": 16,
+      "rerank": -3.879852771759033,
+      "sha": "9a0cf56471c1a90706e9710ce46d23315e716c10",
+      "text": "curl: --help [option] displays documentation for given cmdline option\n\nSince the documentation text blob might be gzipped, it needs to search\nfor what to output in a streaming manner. It then first searches for\n\"\\nALL OPTIONS\".\n\nThen, it looks for the start to display at \"\\n    -[option]\" and stops\n"
+    },
+    {
+      "bm25": 28.122,
+      "rank": 17,
+      "rerank": -3.9658446311950684,
+      "sha": "38bdef0220cfc6c67c7e184255f539e2f04d4291",
+      "text": "FEATURES.md: refresh\n\n- added lots of missing stuff\n- rearranged a little\n- remove all footnotes\n\nCloses #14086\ndiff --git a/docs/FEATURES.md b/docs/FEATURES.md\nindex 3121fcc906e0..ef5fd0fc18d3 100644\n--- a/docs/FEATURES.md\n+++ b/docs/FEATURES.md\n@@ -12,7 +12,6 @@ SPDX-License-Identifier: curl\n  - m"
+    },
+    {
+      "bm25": 27.158,
+      "rank": 18,
+      "rerank": -4.172738552093506,
+      "sha": "ea12afd5ea4af70b5bfbfab314e186ada1171b19",
+      "text": "GHA: detect and warn for more English contractions\n\nAs we try to avoid them in curl documentation\n\nCloses #13940\ndiff --git a/.github/scripts/badwords.txt b/.github/scripts/badwords.txt\nindex 2942ce8d8a69..321bebb2a764 100644\n--- a/.github/scripts/badwords.txt\n+++ b/.github/scripts/badwords.txt\n@@ -"
+    },
+    {
+      "bm25": 27.251,
+      "rank": 19,
+      "rerank": -4.87947416305542,
+      "sha": "88727f7ed048f828e6cf0b2a0981e51e61143c81",
+      "text": "docs: improve cipher options documentation\n\nCloses #14407\ndiff --git a/docs/cmdline-opts/ciphers.md b/docs/cmdline-opts/ciphers.md\nindex 9d7e0c6fe039..6a597a2c8fb1 100644\n--- a/docs/cmdline-opts/ciphers.md\n+++ b/docs/cmdline-opts/ciphers.md\n@@ -2,23 +2,24 @@\n c: Copyright (C) Daniel Stenberg, <danie"
+    },
+    {
+      "bm25": 28.609,
+      "rank": 20,
+      "rerank": -4.968957901000977,
+      "sha": "24b66a1de38fdf5fdf57e8a6be8f683c0dfe298f",
+      "text": "cd2nroff: use an empty \"##\" to signal end of .IP sequence\n\nLike when we list a series of options and then want to add \"normal\" text\nagain afterwards.\n\nWithout this, the indentation level wrongly continues even after the\nfinal \"##\" header, making following text wrongly appear to belong to the\nheader "
+    }
+  ]
+}

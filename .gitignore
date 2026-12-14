@@ -16,3 +16,4 @@ benchmark/cached/**
 .audit/
 *.log
 .DS_Store
+benchmark/windows/

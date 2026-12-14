@@ -1,0 +1,115 @@
+12-13 17:46:59 prompt BZ-01 cl100k=918928 est=992642 sha=9606835016d2
+12-13 17:46:59 prompt BZ-02 cl100k=2010450 est=2171486 sha=6bfba6244f42
+12-13 17:47:01 prompt BZ-03 cl100k=2913793 est=3147096 sha=b9c7970238e1
+12-13 17:47:03 prompt BZ-04 cl100k=3016574 est=3258099 sha=0279a01f79ac
+12-13 17:47:04 prompt BZ-05 cl100k=1579965 est=1706562 sha=2c15508c6e77
+12-13 17:47:05 prompt BZ-07 cl100k=1888701 est=2039997 sha=0a36bca5b7f4
+12-13 17:47:06 prompt BZ-08 cl100k=2463641 est=2660932 sha=15ba3cdec1f2
+12-13 17:47:07 prompt BZ-09 cl100k=3211245 est=3468344 sha=0051a80605d0
+12-13 17:47:08 prompt BZ-10 cl100k=1562774 est=1687995 sha=46d50505089b
+12-13 17:47:09 prompt BZ-12 cl100k=2983286 est=3222148 sha=87642d75c340
+12-13 17:47:10 prompt BZ-13 cl100k=2754964 est=2975561 sha=75c4ac2a32fc
+12-13 17:47:12 prompt BZ-14 cl100k=2802748 est=3027167 sha=929a1035dfdd
+12-13 17:47:36 fair BZ-01 culprit_rank=303 of 759
+12-13 17:47:54 fair BZ-02 culprit_rank=2 of 1675
+12-13 17:48:10 fair BZ-03 culprit_rank=78 of 4041
+12-13 17:48:26 fair BZ-04 culprit_rank=7 of 4437
+12-13 17:48:38 fair BZ-05 culprit_rank=2 of 1306
+12-13 17:48:57 fair BZ-07 culprit_rank=636 of 2667
+12-13 17:49:15 fair BZ-08 culprit_rank=8 of 2320
+12-13 17:49:34 fair BZ-09 culprit_rank=42 of 3946
+12-13 17:49:51 fair BZ-10 culprit_rank=27 of 1437
+12-13 17:50:08 fair BZ-12 culprit_rank=104 of 1548
+12-13 17:50:22 fair BZ-13 culprit_rank=1 of 1418
+12-13 17:50:33 fair BZ-14 culprit_rank=30 of 1402
+12-13 17:50:34 call BZ-14|0 est=3027167 attempt=1
+12-13 17:53:59 done BZ-14|0 lat=205.79s usage={'prompt_tokens': 3069933, 'completion_tokens': 15755, 'total_tokens': 3085688, 'prompt_tokens_details': {'cached_tokens': 3069824}, 'completion_tokens_details': {'reasoning_tokens': 15668}} top1=True ranked=['30da1f59']
+12-13 17:53:59 call BZ-09|0 est=3468344 attempt=1
+12-13 17:55:59 done BZ-09|0 lat=119.34s usage={'prompt_tokens': 3350769, 'completion_tokens': 7243, 'total_tokens': 3358012, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 7074}} top1=True ranked=['e6178fe4', 'a7531502']
+12-13 17:55:59 call BZ-04|0 est=3258099 attempt=1
+12-13 17:58:01 done BZ-04|0 lat=122.66s usage={'prompt_tokens': 3225838, 'completion_tokens': 1913, 'total_tokens': 3227751, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 1665}} top1=True ranked=['3e6fe92b', 'a1f841d5', '7d8d1b44']
+12-13 17:58:01 call BZ-12|0 est=3222148 attempt=1
+12-13 17:59:30 done BZ-12|0 lat=88.29s usage={'prompt_tokens': 3265857, 'completion_tokens': 1466, 'total_tokens': 3267323, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 1326}} top1=True ranked=['597ee915']
+12-13 17:59:30 call BZ-03|0 est=3147096 attempt=1
+12-13 18:01:51 done BZ-03|0 lat=141.25s usage={'prompt_tokens': 3114650, 'completion_tokens': 8553, 'total_tokens': 3123203, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 8397}} top1=True ranked=['62e249a1']
+12-13 18:01:51 call BZ-13|0 est=2975561 attempt=1
+12-13 18:02:29 done BZ-13|0 lat=38.43s usage={'prompt_tokens': 3006053, 'completion_tokens': 3285, 'total_tokens': 3009338, 'prompt_tokens_details': {'cached_tokens': 3005952}, 'completion_tokens_details': {'reasoning_tokens': 3141}} top1=True ranked=['04afd160']
+12-13 18:02:29 call BZ-08|0 est=2660932 attempt=1
+12-13 18:03:08 done BZ-08|0 lat=38.67s usage={'prompt_tokens': 2613603, 'completion_tokens': 3519, 'total_tokens': 2617122, 'prompt_tokens_details': {'cached_tokens': 2613504}, 'completion_tokens_details': {'reasoning_tokens': 3370}} top1=False ranked=['69e12dbb', '0ecb859b']
+12-13 18:03:08 call BZ-02|0 est=2171486 attempt=1
+12-13 18:05:04 done BZ-02|0 lat=115.76s usage={'prompt_tokens': 2154169, 'completion_tokens': 2649, 'total_tokens': 2156818, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 2464}} top1=True ranked=['062d91ab']
+12-13 18:05:04 call BZ-07|0 est=2039997 attempt=1
+12-13 18:05:52 done BZ-07|0 lat=47.88s usage={'prompt_tokens': 1983358, 'completion_tokens': 2885, 'total_tokens': 1986243, 'prompt_tokens_details': {'cached_tokens': 1983232}, 'completion_tokens_details': {'reasoning_tokens': 2760}} top1=False ranked=['80efdf6c']
+12-13 18:05:52 call BZ-05|0 est=1706562 attempt=1
+12-13 18:07:54 done BZ-05|0 lat=122.15s usage={'prompt_tokens': 1678935, 'completion_tokens': 12025, 'total_tokens': 1690960, 'prompt_tokens_details': {'cached_tokens': 1678848}, 'completion_tokens_details': {'reasoning_tokens': 11804}} top1=True ranked=['12b9bd58', '3a68c084']
+12-13 18:07:54 call BZ-10|0 est=1687995 attempt=1
+12-13 18:09:24 done BZ-10|0 lat=89.64s usage={'prompt_tokens': 1610924, 'completion_tokens': 5010, 'total_tokens': 1615934, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 4655}} top1=True ranked=['7a38204c', '066c024b', '508c0086']
+12-13 18:09:24 call BZ-01|0 est=992642 attempt=1
+12-13 18:10:43 done BZ-01|0 lat=79.81s usage={'prompt_tokens': 977995, 'completion_tokens': 6021, 'total_tokens': 984016, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 5907}} top1=False ranked=['76667b24']
+12-13 18:10:43 call BZ-05|1 est=1706562 attempt=1
+12-13 18:11:20 done BZ-05|1 lat=36.15s usage={'prompt_tokens': 1678935, 'completion_tokens': 3387, 'total_tokens': 1682322, 'prompt_tokens_details': {'cached_tokens': 1678848}, 'completion_tokens_details': {'reasoning_tokens': 3259}} top1=True ranked=['12b9bd58']
+12-13 18:11:20 call BZ-10|1 est=1687995 attempt=1
+12-13 18:12:04 done BZ-10|1 lat=44.39s usage={'prompt_tokens': 1610924, 'completion_tokens': 3380, 'total_tokens': 1614304, 'prompt_tokens_details': {'cached_tokens': 1610880}, 'completion_tokens_details': {'reasoning_tokens': 3131}} top1=True ranked=['7a38204c', '508c0086', '066c024b']
+12-13 18:12:04 call BZ-14|1 est=3027167 attempt=1
+12-13 18:18:38 done BZ-14|1 lat=394.39s usage={'prompt_tokens': 3069933, 'completion_tokens': 35673, 'total_tokens': 3105606, 'prompt_tokens_details': {'cached_tokens': 3069824}, 'completion_tokens_details': {'reasoning_tokens': 35591}} top1=False ranked=['bcec0840']
+12-13 18:18:38 call BZ-03|1 est=3147096 attempt=1
+12-13 18:31:15 done BZ-03|1 lat=756.18s usage={'prompt_tokens': 3114650, 'completion_tokens': 55344, 'total_tokens': 3169994, 'prompt_tokens_details': {'cached_tokens': 3114624}, 'completion_tokens_details': {'reasoning_tokens': 55027}} top1=True ranked=['62e249a1', 'a3460280', 'e0d09519']
+12-13 18:31:15 call BZ-09|1 est=3468344 attempt=1
+12-13 18:33:07 done BZ-09|1 lat=112.72s usage={'prompt_tokens': 3350769, 'completion_tokens': 2304, 'total_tokens': 3353073, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 2137}} top1=True ranked=['e6178fe4', 'd4076cf0']
+12-13 18:33:07 call BZ-04|1 est=3258099 attempt=1
+12-13 18:33:58 done BZ-04|1 lat=50.96s usage={'prompt_tokens': 3225838, 'completion_tokens': 3602, 'total_tokens': 3229440, 'prompt_tokens_details': {'cached_tokens': 3225728}, 'completion_tokens_details': {'reasoning_tokens': 3512}} top1=True ranked=['3e6fe92b']
+12-13 18:33:58 call BZ-12|1 est=3222148 attempt=1
+12-13 18:33:59 FAIL BZ-12|1 attempt=1 RateLimitError:
+12-13 18:34:29 ledger full for all 6 pending run-1 calls; polling
+12-13 18:35:23 call BZ-01|1 est=992642 attempt=1
+12-13 18:39:00 done BZ-01|1 lat=216.61s usage={'prompt_tokens': 977995, 'completion_tokens': 23021, 'total_tokens': 1001016, 'prompt_tokens_details': {'cached_tokens': 977920}, 'completion_tokens_details': {'reasoning_tokens': 22399}} top1=False ranked=['76667b24', '46478fad', '115b8703']
+12-13 18:39:00 call BZ-08|1 est=2660932 attempt=1
+12-13 18:42:33 done BZ-08|1 lat=212.75s usage={'prompt_tokens': 2613603, 'completion_tokens': 19285, 'total_tokens': 2632888, 'prompt_tokens_details': {'cached_tokens': 2613504}, 'completion_tokens_details': {'reasoning_tokens': 19129}} top1=False ranked=['1cc232c9', '82b3f3d5']
+12-13 18:42:33 call BZ-13|1 est=2975561 attempt=1
+12-13 18:42:59 done BZ-13|1 lat=25.95s usage={'prompt_tokens': 3006053, 'completion_tokens': 1971, 'total_tokens': 3008024, 'prompt_tokens_details': {'cached_tokens': 3005952}, 'completion_tokens_details': {'reasoning_tokens': 1827}} top1=True ranked=['04afd160']
+12-13 18:42:59 call BZ-02|1 est=2171486 attempt=1
+12-13 18:42:59 FAIL BZ-02|1 attempt=1 RateLimitError:
+12-13 18:43:26 ledger full for all 3 pending run-1 calls; polling
+12-13 18:47:55 call BZ-02|1 est=2171486 attempt=2
+12-13 18:48:15 done BZ-02|1 lat=19.68s usage={'prompt_tokens': 2154169, 'completion_tokens': 717, 'total_tokens': 2154886, 'prompt_tokens_details': {'cached_tokens': 2154112}, 'completion_tokens_details': {'reasoning_tokens': 639}} top1=True ranked=['062d91ab']
+12-13 18:48:15 call BZ-07|1 est=2039997 attempt=1
+12-13 18:49:51 done BZ-07|1 lat=95.86s usage={'prompt_tokens': 1983358, 'completion_tokens': 8805, 'total_tokens': 1992163, 'prompt_tokens_details': {'cached_tokens': 1983232}, 'completion_tokens_details': {'reasoning_tokens': 8356}} top1=False ranked=['80efdf6c', '7d7809fc', '0e0c0032']
+12-13 18:49:51 ledger full for all 1 pending run-1 calls; polling
+12-13 18:54:51 ledger full for all 1 pending run-1 calls; polling
+12-13 18:59:51 ledger full for all 1 pending run-1 calls; polling
+12-13 19:04:51 ledger full for all 1 pending run-1 calls; polling
+12-13 19:09:52 ledger full for all 1 pending run-1 calls; polling
+12-13 19:10:33 call BZ-12|1 est=3222148 attempt=2
+12-13 19:12:00 done BZ-12|1 lat=87.55s usage={'prompt_tokens': 3265857, 'completion_tokens': 2250, 'total_tokens': 3268107, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 2098}} top1=True ranked=['597ee915']
+12-13 19:12:00 call BZ-09|2 est=3468344 attempt=1
+12-13 19:12:31 done BZ-09|2 lat=30.86s usage={'prompt_tokens': 3350769, 'completion_tokens': 2224, 'total_tokens': 3352993, 'prompt_tokens_details': {'cached_tokens': 3350656}, 'completion_tokens_details': {'reasoning_tokens': 2068}} top1=True ranked=['e6178fe4', 'd4076cf0']
+12-13 19:12:31 call BZ-04|2 est=3258099 attempt=1
+12-13 19:12:32 FAIL BZ-04|2 attempt=1 RateLimitError:
+12-13 19:12:57 call BZ-04|2 est=3258099 attempt=2
+12-13 19:12:58 FAIL BZ-04|2 attempt=2 RateLimitError:
+12-13 19:12:58 HALT same error twice BZ-04|2
+12-13 19:14:09 prompt BZ-01 cl100k=918928 est=992642 sha=9606835016d2
+12-13 19:14:10 prompt BZ-02 cl100k=2010450 est=2171486 sha=6bfba6244f42
+12-13 19:14:11 prompt BZ-03 cl100k=2913793 est=3147096 sha=b9c7970238e1
+12-13 19:14:13 prompt BZ-04 cl100k=3016574 est=3258099 sha=0279a01f79ac
+12-13 19:14:14 prompt BZ-05 cl100k=1579965 est=1706562 sha=2c15508c6e77
+12-13 19:14:14 prompt BZ-07 cl100k=1888701 est=2039997 sha=0a36bca5b7f4
+12-13 19:14:15 prompt BZ-08 cl100k=2463641 est=2660932 sha=15ba3cdec1f2
+12-13 19:14:17 prompt BZ-09 cl100k=3211245 est=3468344 sha=0051a80605d0
+12-13 19:14:17 prompt BZ-10 cl100k=1562774 est=1687995 sha=46d50505089b
+12-13 19:14:18 prompt BZ-12 cl100k=2983286 est=3222148 sha=87642d75c340
+12-13 19:14:20 prompt BZ-13 cl100k=2754964 est=2975561 sha=75c4ac2a32fc
+12-13 19:14:21 prompt BZ-14 cl100k=2802748 est=3027167 sha=929a1035dfdd
+12-13 19:14:21 fair BZ-01 culprit_rank=303 of 759
+12-13 19:14:21 fair BZ-02 culprit_rank=2 of 1675
+12-13 19:14:21 fair BZ-03 culprit_rank=78 of 4041
+12-13 19:14:21 fair BZ-04 culprit_rank=7 of 4437
+12-13 19:14:21 fair BZ-05 culprit_rank=2 of 1306
+12-13 19:14:21 fair BZ-07 culprit_rank=636 of 2667
+12-13 19:14:21 fair BZ-08 culprit_rank=8 of 2320
+12-13 19:14:22 fair BZ-09 culprit_rank=42 of 3946
+12-13 19:14:22 fair BZ-10 culprit_rank=27 of 1437
+12-13 19:14:22 fair BZ-12 culprit_rank=104 of 1548
+12-13 19:14:22 fair BZ-13 culprit_rank=1 of 1418
+12-13 19:14:22 fair BZ-14 culprit_rank=30 of 1402
+12-13 19:14:23 finalized: full calls 25/36

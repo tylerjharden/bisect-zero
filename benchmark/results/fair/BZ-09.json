@@ -1,0 +1,200 @@
+{
+  "candidates": 3946,
+  "culprit_rank": 42,
+  "latency_s": 7.22,
+  "ranked_shas": [
+    "d4076cf07c70d7fccf82aba5c5acae3f3fb99447",
+    "fda14678c07d036ef3a1984a4e346e793cc5a63c",
+    "15012af70017962c2a22bc3fe670b9cc50782366",
+    "ac13deff401069c3854acca10c926119c6e1cbe0",
+    "7a08331ac062ee1e2ae3c7547f77c2d342ddb3df",
+    "ed9ab2d3b6fc005b3807ddf484e85160233ffc82",
+    "25de45cbb6fc7304f67b685034151f9ac6ea0df5",
+    "b1c0951ad690a83e49bfd005853a7b09cdb44cb0",
+    "be42d5665e89c7fd57352c0e6b97355d6b3500f3",
+    "16549370fd0d47285e3bedd2ee47fca7c80b59e7",
+    "366f3f49af72702066da60476fa5e02d030c936b",
+    "abe1378caec759cc8c6fc0afeaad248677c4420f",
+    "980168d08498c00a14ab0f687ffac8cc50edb326",
+    "ac302fb6071a4a580234e3596dac082d6e8d8a1f",
+    "82f0d120deb9ea52237d95a14a4a619b01d06f80",
+    "0fcbe0a47895a1d1106b50420fe696e04520b621",
+    "c4f64c1c475badaeef009ad46846e32a8e5c9b66",
+    "b46f5942a528053034fecf210572ee04bc4a3284",
+    "192da325f8b171e7512bea13edd4ddd3330a6ca8",
+    "e0cd80c6bff0d5ca3720f2f8dcac21274827caa5",
+    "ed16ae2183ad44a7ba89aedd331a180455ed0836",
+    "025589ee766249652e2e097da05808fe64911ddc",
+    "67c165bcbb4028bd8335342f230692100fcd9776",
+    "7ed3196e8d1861acd027c409c47e51cce812ba63",
+    "9bf5c3b3a3bdc3f2f2dcca2b5747378470d0d354",
+    "48c2925664e154711e97385cc197be8bbb59572d",
+    "6dae36f94db40d242fee73d10467a25cfa90b580",
+    "00d6e339ec789e7b92007297e840a671a5e38a7b",
+    "94f436013792249a9bb7206c2868d4c6c21fd887",
+    "aa40b1731e09e839502994b3b0c22d3f2361d045",
+    "ff2f71379b719903e462ed6a83801b1736009000",
+    "e17e74d3a74b5d32a622587b2b9da9840bf3a7e0",
+    "337a9d6172292a29229680251477f3cabe0c0281",
+    "6e2be6a0b3aba4ab49cf3ed1a10ac13c6b771aba",
+    "04e70bd5c7bd80696eabaea11afd9080d874f859",
+    "17d4cb3828b9520be6c4e64e6b7548a561aa6e7a",
+    "ef0dc1800f7558abbefe070f361b97b9161b2452",
+    "e6b9f509ba3c47f748d5c6da5f6de5500248dbfd",
+    "7e3b8abf992be711e2961bd9155bf1ae96c81b74",
+    "d38c61f42a0d0a9827322ac33c6a2ca4eaf240c1",
+    "d4b3d16c142e2189c6faf8f784a195e7f827c596",
+    "e6178fe489b7828acc2bb8fd4b56a70b11ab6c6a",
+    "a5ecdfa7a57bf6bcba7391fc6d356e3f7de33e57",
+    "6d072f00adb12569380becd17f277b5456ad07c0",
+    "a06cd0a64418f2aafafb0a574c64c2ea5f3e9239",
+    "03ea11fe76a593c146c347f49d8285efb36bb886",
+    "f7c35bf0d51d1ae02709e39fe29110e12f64fb87",
+    "d526932a09557be4aff6d27261cabb7c5c5ebb8d",
+    "115d31ddbfac0773794f115eada88a75d651a0f2",
+    "532347d6adf1da64259f1af91860d5fa27bac9f1"
+  ],
+  "reranker": "BAAI/bge-reranker-base",
+  "top20": [
+    {
+      "bm25": 37.199,
+      "rank": 1,
+      "rerank": 2.417288303375244,
+      "sha": "d4076cf07c70d7fccf82aba5c5acae3f3fb99447",
+      "text": "strip the ending slash for static_url_path\ndiff --git a/CHANGES.rst b/CHANGES.rst\nindex f684126a8b..ae07651ab5 100644\n--- a/CHANGES.rst\n+++ b/CHANGES.rst\n@@ -7,6 +7,8 @@ Unreleased\n \n -   Work around an issue when running the ``flask`` command with an\n     external debugger on Windows. :issue:`3297`"
+    },
+    {
+      "bm25": 32.055,
+      "rank": 2,
+      "rerank": 0.17439639568328857,
+      "sha": "fda14678c07d036ef3a1984a4e346e793cc5a63c",
+      "text": "Deprecated send_file etag support and mimetype guessing for file-like objects.  This fixes #104\ndiff --git a/CHANGES b/CHANGES\nindex 6d0a0172a5..bb5b295d73 100644\n--- a/CHANGES\n+++ b/CHANGES\n@@ -13,6 +13,10 @@ Release date to be announced, codename to be selected\n   behaviour for `OPTIONS` responses"
+    },
+    {
+      "bm25": 36.447,
+      "rank": 3,
+      "rerank": 0.08794622868299484,
+      "sha": "15012af70017962c2a22bc3fe670b9cc50782366",
+      "text": "Refactored static folder registration\ndiff --git a/flask/app.py b/flask/app.py\nindex c902f27603..a818ae624b 100644\n--- a/flask/app.py\n+++ b/flask/app.py\n@@ -10,7 +10,6 @@\n \"\"\"\n \n import os\n-import posixpath\n from threading import Lock\n from datetime import timedelta, datetime\n from itertools import "
+    },
+    {
+      "bm25": 33.307,
+      "rank": 4,
+      "rerank": -0.2812349796295166,
+      "sha": "ac13deff401069c3854acca10c926119c6e1cbe0",
+      "text": "Re-added support for folder with static files, refactored static file sending\ndiff --git a/flask/__init__.py b/flask/__init__.py\nindex 76eed66047..f4617271b1 100644\n--- a/flask/__init__.py\n+++ b/flask/__init__.py\n@@ -18,7 +18,8 @@\n from .app import Flask, Request, Response\n from .config import Confi"
+    },
+    {
+      "bm25": 32.624,
+      "rank": 5,
+      "rerank": -0.5594995021820068,
+      "sha": "7a08331ac062ee1e2ae3c7547f77c2d342ddb3df",
+      "text": "Latest iteration of the blueprint code.  Far from being done\ndiff --git a/flask/app.py b/flask/app.py\nindex 2ed8a65f7c..2a83a020c2 100644\n--- a/flask/app.py\n+++ b/flask/app.py\n@@ -28,7 +28,7 @@\n from .ctx import RequestContext\n from .globals import _request_ctx_stack, request\n from .session import S"
+    },
+    {
+      "bm25": 33.408,
+      "rank": 6,
+      "rerank": -0.744830310344696,
+      "sha": "ed9ab2d3b6fc005b3807ddf484e85160233ffc82",
+      "text": "strip static url trailing slash at assignment\ndiff --git a/CHANGES.rst b/CHANGES.rst\nindex b006b732d3..1dbb960532 100644\n--- a/CHANGES.rst\n+++ b/CHANGES.rst\n@@ -38,6 +38,8 @@ Unreleased\n     dependency to >= 0.15. :issue:`3022`\n -   Support ``static_url_path`` that ends with a forward slash.\n     :i"
+    },
+    {
+      "bm25": 36.558,
+      "rank": 7,
+      "rerank": -1.1359707117080688,
+      "sha": "25de45cbb6fc7304f67b685034151f9ac6ea0df5",
+      "text": "Add support for PathLike objects in static file helpers\n\nSee: https://www.python.org/dev/peps/pep-0519/\n\nThis is mostly encountered with pathlib in python 3, but this API\nsuggests any PathLike object can be treated like a filepath with\n`__fspath__` function.\ndiff --git a/CHANGES.rst b/CHANGES.rst\nin"
+    },
+    {
+      "bm25": 32.124,
+      "rank": 8,
+      "rerank": -1.2889522314071655,
+      "sha": "b1c0951ad690a83e49bfd005853a7b09cdb44cb0",
+      "text": "Move fixtures\ndiff --git a/tests/conftest.py b/tests/conftest.py\nnew file mode 100644\nindex 0000000000..ed11084b53\n--- /dev/null\n+++ b/tests/conftest.py\n@@ -0,0 +1,105 @@\n+# -*- coding: utf-8 -*-\n+\"\"\"\n+    tests.conftest\n+    ~~~~~~~~~~~~~~\n+\n+    :copyright: (c) 2014 by the Flask Team, see AUTHORS "
+    },
+    {
+      "bm25": 34.33,
+      "rank": 9,
+      "rerank": -1.343995451927185,
+      "sha": "be42d5665e89c7fd57352c0e6b97355d6b3500f3",
+      "text": "Split instance tests off into own file\ndiff --git a/tests/test_config.py b/tests/test_config.py\nindex e273bb4bdc..7487cb1d78 100644\n--- a/tests/test_config.py\n+++ b/tests/test_config.py\n@@ -1,25 +1,16 @@\n # -*- coding: utf-8 -*-\n \"\"\"\n-    tests.config\n-    ~~~~~~~~~~~~~~~~~~~~~~\n+    tests.test_conf"
+    },
+    {
+      "bm25": 31.561,
+      "rank": 10,
+      "rerank": -1.4697948694229126,
+      "sha": "16549370fd0d47285e3bedd2ee47fca7c80b59e7",
+      "text": "fix changelog indentation\ndiff --git a/CHANGES.rst b/CHANGES.rst\nindex 4224a269b5..f51f0a5428 100644\n--- a/CHANGES.rst\n+++ b/CHANGES.rst\n@@ -9,155 +9,161 @@ Version 1.0\n \n unreleased\n \n-- **Python 2.6 and 3.3 are no longer supported.** (`pallets/meta#24`_)\n-- Bump minimum dependency versions to the "
+    },
+    {
+      "bm25": 36.452,
+      "rank": 11,
+      "rerank": -1.6650418043136597,
+      "sha": "366f3f49af72702066da60476fa5e02d030c936b",
+      "text": "add changelog for GH-2957\ndiff --git a/CHANGES.rst b/CHANGES.rst\nindex 7d8369f734..3d198aec9a 100644\n--- a/CHANGES.rst\n+++ b/CHANGES.rst\n@@ -10,15 +10,19 @@ Version 1.1\n Unreleased\n \n -   :meth:`flask.RequestContext.copy` includes the current session\n-    object in the request context copy. This pre"
+    },
+    {
+      "bm25": 38.009,
+      "rank": 12,
+      "rerank": -2.529083251953125,
+      "sha": "abe1378caec759cc8c6fc0afeaad248677c4420f",
+      "text": "Chnaged a bunch of behavior in blueprints for it to be more flexible. Improved backwards compat.\ndiff --git a/flask/app.py b/flask/app.py\nindex b76e69e678..41eea79de9 100644\n--- a/flask/app.py\n+++ b/flask/app.py\n@@ -206,8 +206,9 @@ class Flask(_PackageBoundObject):\n     test_client_class = None\n \n  "
+    },
+    {
+      "bm25": 40.561,
+      "rank": 13,
+      "rerank": -2.541008472442627,
+      "sha": "980168d08498c00a14ab0f687ffac8cc50edb326",
+      "text": "send_file doesn't allow StringIO\ndiff --git a/CHANGES.rst b/CHANGES.rst\nindex 859aaf35db..0683bd98e6 100644\n--- a/CHANGES.rst\n+++ b/CHANGES.rst\n@@ -13,6 +13,9 @@ Unreleased\n -   The ``flask run`` command will only defer errors on reload. Errors\n     present during the initial call will cause the ser"
+    },
+    {
+      "bm25": 33.272,
+      "rank": 14,
+      "rerank": -3.200233221054077,
+      "sha": "ac302fb6071a4a580234e3596dac082d6e8d8a1f",
+      "text": "Make the changelog UTF-8 compatible\ndiff --git a/CHANGES.rst b/CHANGES.rst\nindex cfb0071405..92e11e2aa4 100644\n--- a/CHANGES.rst\n+++ b/CHANGES.rst\n@@ -7,81 +7,81 @@ Unreleased\n \n -   Bump minimum Werkzeug version to >= 0.15.\n -   Drop support for Python 3.4.\n--   Error handlers for \ufffd\ufffdInternalServerE"
+    },
+    {
+      "bm25": 35.015,
+      "rank": 15,
+      "rerank": -3.3636932373046875,
+      "sha": "82f0d120deb9ea52237d95a14a4a619b01d06f80",
+      "text": "use subdomain arg in url_map.bind_to_environ\nrename new subdomain test, parametrize\ntest allowing subdomains as well as ips\nadd subdomain_matching param to docs\nadd some references to docs\nadd version changed to create_url_adapter\ndiff --git a/CHANGES.rst b/CHANGES.rst\nindex 8b0a945e92..6a363149ca 1"
+    },
+    {
+      "bm25": 31.419,
+      "rank": 16,
+      "rerank": -3.3678078651428223,
+      "sha": "0fcbe0a47895a1d1106b50420fe696e04520b621",
+      "text": "render_template calls no longer need changing for blueprints.  They need new paths though :(\ndiff --git a/scripts/flask-07-upgrade.py b/scripts/flask-07-upgrade.py\nindex 5df500c40b..7559f7a358 100644\n--- a/scripts/flask-07-upgrade.py\n+++ b/scripts/flask-07-upgrade.py\n@@ -21,7 +21,6 @@\n \"\"\"\n import r"
+    },
+    {
+      "bm25": 33.507,
+      "rank": 17,
+      "rerank": -3.5517897605895996,
+      "sha": "c4f64c1c475badaeef009ad46846e32a8e5c9b66",
+      "text": "working import layout for module\ndiff --git a/flask/__init__.py b/flask/__init__.py\nindex f7ae25516f..e20f1206b1 100644\n--- a/flask/__init__.py\n+++ b/flask/__init__.py\n@@ -9,50 +9,15 @@\n     :copyright: (c) 2010 by Armin Ronacher.\n     :license: BSD, see LICENSE for more details.\n \"\"\"\n-from __future"
+    },
+    {
+      "bm25": 31.391,
+      "rank": 18,
+      "rerank": -3.89247989654541,
+      "sha": "b46f5942a528053034fecf210572ee04bc4a3284",
+      "text": "address flake8 issues\ndiff --git a/docs/testing.rst b/docs/testing.rst\nindex 8f3e4f2d2b..4f29a0f7b0 100644\n--- a/docs/testing.rst\n+++ b/docs/testing.rst\n@@ -54,7 +54,7 @@ the application for testing and initializes a new database::\n     def client():\n         db_fd, flaskr.app.config['DATABASE'] = t"
+    },
+    {
+      "bm25": 33.642,
+      "rank": 19,
+      "rerank": -4.494204521179199,
+      "sha": "192da325f8b171e7512bea13edd4ddd3330a6ca8",
+      "text": "Testsuite is not a package\ndiff --git a/tests/__init__.py b/tests/__init__.py\ndeleted file mode 100644\nindex d8985e5f2d..0000000000\n--- a/tests/__init__.py\n+++ /dev/null\n@@ -1,62 +0,0 @@\n-# -*- coding: utf-8 -*-\n-\"\"\"\n-    tests\n-    ~~~~~~~~~~~~~~~\n-\n-    Tests Flask itself.  The majority of Flask i"
+    },
+    {
+      "bm25": 34.536,
+      "rank": 20,
+      "rerank": -5.012573719024658,
+      "sha": "e0cd80c6bff0d5ca3720f2f8dcac21274827caa5",
+      "text": "remove old upgrade script\ndiff --git a/scripts/flask-07-upgrade.py b/scripts/flask-07-upgrade.py\ndeleted file mode 100644\nindex 18e1a14b1b..0000000000\n--- a/scripts/flask-07-upgrade.py\n+++ /dev/null\n@@ -1,298 +0,0 @@\n-#!/usr/bin/env python\n-# -*- coding: utf-8 -*-\n-\"\"\"\n-    flask-07-upgrade\n-    ~~~"
+    }
+  ]
+}

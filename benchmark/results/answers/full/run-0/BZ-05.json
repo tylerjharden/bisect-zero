@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "attempts": 1,
+  "latency_s": 122.15,
+  "usage": {
+    "prompt_tokens": 1678935,
+    "completion_tokens": 12025,
+    "total_tokens": 1690960,
+    "prompt_tokens_details": {
+      "cached_tokens": 1678848
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 11804
+    }
+  },
+  "model_reported": "subq-savant-latest",
+  "est_input_tokens": 1706562,
+  "raw_text": "{\"ranked_shas\": [\"12b9bd580198edf88a795b692cbd6a1a05fe408a\", \"3a68c08426326e6c8129e94f98d263131da9a032\"], \"citations\": [{\"quote\": \"if item.session.shouldfail or item.session.shouldstop:\", \"declared_source\": \"12b9bd580198edf88a795b692cbd6a1a05fe408a\"}, {\"quote\": \"Fix reporting of teardown errors in higher-scoped fixtures when using `--maxfail` or `--stepwise`.\", \"declared_source\": \"12b9bd580198edf88a795b692cbd6a1a05fe408a\"}, {\"quote\": \"# The runner checks shouldfail and assumes that if it is set we are\", \"declared_source\": \"12b9bd580198edf88a795b692cbd6a1a05fe408a\"}]}",
+  "reasoning_chars": 61914,
+  "raw_ranked": [
+    "12b9bd580198edf88a795b692cbd6a1a05fe408a",
+    "3a68c08426326e6c8129e94f98d263131da9a032"
+  ],
+  "ranked_shas": [
+    "12b9bd580198edf88a795b692cbd6a1a05fe408a",
+    "3a68c08426326e6c8129e94f98d263131da9a032"
+  ],
+  "normalisation": [],
+  "empty": false,
+  "top1": true,
+  "top3": true,
+  "mrr": 1.0,
+  "quote_court": {
+    "citation_count": 3,
+    "declared_source_hits": 3,
+    "any_source_hits": 3,
+    "null_count": 0,
+    "declared_source_rate": 1.0,
+    "any_source_rate": 1.0,
+    "null_rate": 0.0
+  },
+  "errors_before": [],
+  "finished_at": "2026-12-13T23:07:54+00:00"
+}

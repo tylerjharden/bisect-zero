@@ -1,0 +1,200 @@
+{
+  "candidates": 4437,
+  "culprit_rank": 7,
+  "latency_s": 7.41,
+  "ranked_shas": [
+    "60773e0a97d4ff37f69e3ae01c9a03ee9a4b9120",
+    "7c09d88b72b3dd404167f537953582f2f24e1cc1",
+    "a13c6a84dfc5aa592176ecd728339bedb5aca0f7",
+    "a740ef20367bad2d401ab6ac0092d26bd2b62379",
+    "a37d1df0896018a7bf41cb62ff4d93821e783507",
+    "05155e4db0460cc58befbfd4af8192ef1ea14a88",
+    "3e6fe92b7ea3c120e8024a970bf37a7c6c137714",
+    "81c2780d2b50a7493da59df7588c9719e8f70894",
+    "96de23279165af589822f54365f31925390f434d",
+    "a31098a74e69d72db6d9bf5b0ba1680fcdc5c265",
+    "9f9f6ee48beba8bbf0911e458590aa67b45bd867",
+    "eaf7ce9a992cea7506553b7d77fdf9622900ae36",
+    "e56544cb587e8f288bea12aff01355b31aec92f7",
+    "c378cb4793c05cc592ac4132d42dd8c0234d5a65",
+    "70158013772e600284e5274c72fb26b02c82a2b9",
+    "c2841542af6e6c83edd1d799714eec2f7fcff316",
+    "0594dba5ce76628902dfd3ee107c6c2d10c7d73a",
+    "b135f5af8d9b3a2a3904a55ec51b55db737c97d1",
+    "8449294e5d23d6d8543548b0c65eeaf1d5cd9fa3",
+    "5d7686951ceb635ffba3e416f3cc3e57a96bfd55",
+    "f163b37f6ab8729f78941ed53c7ced6f1cffe7e9",
+    "b39b69a7309e06c3ddee4bf74bdfecfdafd2dc16",
+    "6e1ee0802fd500500ec984240dc7fe694cbd8338",
+    "519157cfcfda1c7b6852612fd9aaa0d9a1d8de3b",
+    "aea962dc21c4a1c4b3236500af69d7e78c60f8d5",
+    "64a353f2b688049941fcbad87b62ddea6c3ef71d",
+    "0e4a44db3b3f29c06949e3093b90d5029ebc195c",
+    "7b354050335caaf8316cf5cf17d45af64649dbb1",
+    "3eb4973065c17d0e6904b5e622875a590af0bd0b",
+    "9c5da9c0d15ccf7ab9f3a8fbd6540e4a56ea789f",
+    "f95c7f5803f96345e2b51f4d5289d5ebafa2c325",
+    "19ad5889353c7f5f2b65cc2acd346b7a9e95dfcd",
+    "d848a205631d1c44d8b6f6d79fd25341abe8bcd6",
+    "8f5cb461a8730501235eae611dda6b5b6edc539c",
+    "9965ed84da81130681ad8d56085c25110e5dda78",
+    "a1f841d5d26364b45de70f5a61a03adecc6b5462",
+    "d3ab56f531f7419fb1bfe037244a96fa3ddf765c",
+    "9121138a1b469b97d544c38967a8859d8112ed14",
+    "d636fcd557c543f31859eb8ead4bc4740ac5d5cd",
+    "8f8d3114dd12564b9e051ca48fab55c3496b4cd1",
+    "1f2062661826efb5ac4322c17e24db202bf0a147",
+    "cab4069f42e9bd2debfc8f71b8805a334194a9cf",
+    "e1e4b226c6aa7ea81bf18eb192a6f979275d7097",
+    "5436e4299075236023e8875c563a7c74cad9bb2a",
+    "01151ff566388a53b5cac3eeb90aae6045275c75",
+    "65bd1b8a9316ee4ab514941eb883f89d20caa8b8",
+    "ba72b480b97179c798339617f0178fa0422f951e",
+    "c3e2b11a62234c283b4ed4a7bfe5edf7eb6f3d4d",
+    "ccb90b5c46fb7de9aac269b414e829b8871123e5",
+    "fc1c015c6b79ead0d76793cf0b7ae155b365f3a6"
+  ],
+  "reranker": "BAAI/bge-reranker-base",
+  "top20": [
+    {
+      "bm25": 58.475,
+      "rank": 1,
+      "rerank": 2.8402109146118164,
+      "sha": "60773e0a97d4ff37f69e3ae01c9a03ee9a4b9120",
+      "text": "Updating markers example to newest pytest version\ndiff --git a/doc/en/example/markers.rst b/doc/en/example/markers.rst\nindex 8ab885f0fe9..019157bd97b 100644\n--- a/doc/en/example/markers.rst\n+++ b/doc/en/example/markers.rst\n@@ -308,7 +308,7 @@ apply a marker to an individual test instance::\n     @pyt"
+    },
+    {
+      "bm25": 66.062,
+      "rank": 2,
+      "rerank": 1.8788766860961914,
+      "sha": "7c09d88b72b3dd404167f537953582f2f24e1cc1",
+      "text": "#6289: Add new example to XFAIL documentation (#6685)\n\nFix #6289\r\n\r\nCo-authored-by: Ran Benita <ran234@gmail.com>\ndiff --git a/AUTHORS b/AUTHORS\nindex f214c606ea0..c5cbdb8b6ca 100644\n--- a/AUTHORS\n+++ b/AUTHORS\n@@ -194,6 +194,7 @@ Mihai Capot\u0103\n Mike Hoyle (hoylemd)\n Mike Lundy\n Miro Hron\u010dok\n+Nathani"
+    },
+    {
+      "bm25": 63.622,
+      "rank": 3,
+      "rerank": 1.3218812942504883,
+      "sha": "a13c6a84dfc5aa592176ecd728339bedb5aca0f7",
+      "text": "Mention explicitly when pytest.skip and pytest.xfail can be called\n\nFix #3219\ndiff --git a/src/_pytest/outcomes.py b/src/_pytest/outcomes.py\nindex 0a66fcab4e9..f6093ef7667 100644\n--- a/src/_pytest/outcomes.py\n+++ b/src/_pytest/outcomes.py\n@@ -67,13 +67,19 @@ def exit(msg):\n \n \n def skip(msg=\"\", **kw"
+    },
+    {
+      "bm25": 50.331,
+      "rank": 4,
+      "rerank": 1.2670297622680664,
+      "sha": "a740ef20367bad2d401ab6ac0092d26bd2b62379",
+      "text": "docs: Document doctest +NUMBER limitation with strings\n\nAlso added an \"xfail\" testcase for the same.\ndiff --git a/doc/en/doctest.rst b/doc/en/doctest.rst\nindex 9839c7ad491..b17327f62c0 100644\n--- a/doc/en/doctest.rst\n+++ b/doc/en/doctest.rst\n@@ -152,7 +152,9 @@ pytest also introduces new options:\n  "
+    },
+    {
+      "bm25": 56.728,
+      "rank": 5,
+      "rerank": 1.1400229930877686,
+      "sha": "a37d1df0896018a7bf41cb62ff4d93821e783507",
+      "text": "Show XFail reason as part of JUnitXML message field\n\nFixes #4907\ndiff --git a/AUTHORS b/AUTHORS\nindex ea6fc5caca3..41e30ffbcf8 100644\n--- a/AUTHORS\n+++ b/AUTHORS\n@@ -208,6 +208,7 @@ Ross Lawley\n Russel Winder\n Ryan Wooden\n Samuel Dion-Girardeau\n+Samuel Searles-Bryant\n Samuele Pedroni\n Sankt Petersbu"
+    },
+    {
+      "bm25": 47.166,
+      "rank": 6,
+      "rerank": 0.642012357711792,
+      "sha": "05155e4db0460cc58befbfd4af8192ef1ea14a88",
+      "text": "Fail at parametrize option for empty parameter set\n\nOptionally raise an exception when parametrize collects no arguments.\nProvide the name of the test causing the failure in the exception\nmessage.\n\nSee: #3849\ndiff --git a/src/_pytest/mark/__init__.py b/src/_pytest/mark/__init__.py\nindex e3918ca6a4f."
+    },
+    {
+      "bm25": 56.559,
+      "rank": 7,
+      "rerank": -0.2625817060470581,
+      "sha": "3e6fe92b7ea3c120e8024a970bf37a7c6c137714",
+      "text": "skipping: refactor skipif/xfail mark evaluation\n\nPreviously, skipif/xfail marks were evaluated using a `MarkEvaluator`\nclass. I found this class very difficult to understand.\n\nInstead of `MarkEvaluator`, rewrite using straight functions which are\nhopefully easier to follow.\n\nI tried to keep the sema"
+    },
+    {
+      "bm25": 49.286,
+      "rank": 8,
+      "rerank": -0.28056442737579346,
+      "sha": "81c2780d2b50a7493da59df7588c9719e8f70894",
+      "text": "Move Node.get_marker and markname deprecations next to the other 4.0 ones\ndiff --git a/doc/en/deprecations.rst b/doc/en/deprecations.rst\nindex 3e5c897b9a0..ebde1573435 100644\n--- a/doc/en/deprecations.rst\n+++ b/doc/en/deprecations.rst\n@@ -423,6 +423,24 @@ Users should just ``import pytest`` and acce"
+    },
+    {
+      "bm25": 50.868,
+      "rank": 9,
+      "rerank": -0.5751559138298035,
+      "sha": "96de23279165af589822f54365f31925390f434d",
+      "text": "Replace a few outdated references to py.test with pytest\ndiff --git a/testing/freeze/runtests_script.py b/testing/freeze/runtests_script.py\nindex d03bca8406d..591863016ac 100644\n--- a/testing/freeze/runtests_script.py\n+++ b/testing/freeze/runtests_script.py\n@@ -1,6 +1,6 @@\n \"\"\"\n This is the script t"
+    },
+    {
+      "bm25": 55.276,
+      "rank": 10,
+      "rerank": -0.6904372572898865,
+      "sha": "a31098a74e69d72db6d9bf5b0ba1680fcdc5c265",
+      "text": "Move section about mark revamp and iteration to historical notes\n\nThis has been in place for a long time now, since 3.6.\ndiff --git a/doc/en/historical-notes.rst b/doc/en/historical-notes.rst\nindex 145dc45293a..c067968011d 100644\n--- a/doc/en/historical-notes.rst\n+++ b/doc/en/historical-notes.rst\n@@"
+    },
+    {
+      "bm25": 48.538,
+      "rank": 11,
+      "rerank": -1.239103078842163,
+      "sha": "9f9f6ee48beba8bbf0911e458590aa67b45bd867",
+      "text": "remove most of markertransfer\n\nkeywords are still a big issue\ndiff --git a/src/_pytest/config/__init__.py b/src/_pytest/config/__init__.py\nindex f20bb036e3b..d9ca76d05bf 100644\n--- a/src/_pytest/config/__init__.py\n+++ b/src/_pytest/config/__init__.py\n@@ -270,8 +270,11 @@ def parse_hookimpl_opts(self"
+    },
+    {
+      "bm25": 47.234,
+      "rank": 12,
+      "rerank": -2.106008291244507,
+      "sha": "eaf7ce9a992cea7506553b7d77fdf9622900ae36",
+      "text": "Preparing release version 5.1.0\ndiff --git a/CHANGELOG.rst b/CHANGELOG.rst\nindex 390fe84cac1..6c4479897ad 100644\n--- a/CHANGELOG.rst\n+++ b/CHANGELOG.rst\n@@ -18,6 +18,164 @@ with advance notice in the **Deprecations** section of releases.\n \n .. towncrier release notes start\n \n+pytest 5.1.0 (2019-08-1"
+    },
+    {
+      "bm25": 48.357,
+      "rank": 13,
+      "rerank": -2.7364346981048584,
+      "sha": "e56544cb587e8f288bea12aff01355b31aec92f7",
+      "text": "Preparing release version 5.1.2\ndiff --git a/CHANGELOG.rst b/CHANGELOG.rst\nindex 3f9637248fd..4270d4df331 100644\n--- a/CHANGELOG.rst\n+++ b/CHANGELOG.rst\n@@ -18,6 +18,32 @@ with advance notice in the **Deprecations** section of releases.\n \n .. towncrier release notes start\n \n+pytest 5.1.2 (2019-08-30"
+    },
+    {
+      "bm25": 54.545,
+      "rank": 14,
+      "rerank": -2.967574119567871,
+      "sha": "c378cb4793c05cc592ac4132d42dd8c0234d5a65",
+      "text": "Remove support for applying marks to values in parametrize\n\nFix #3082\ndiff --git a/changelog/3082.removal.rst b/changelog/3082.removal.rst\nnew file mode 100644\nindex 00000000000..750f097bc70\n--- /dev/null\n+++ b/changelog/3082.removal.rst\n@@ -0,0 +1,3 @@\n+Removed support for applying marks directly t"
+    },
+    {
+      "bm25": 49.465,
+      "rank": 15,
+      "rerank": -3.0262246131896973,
+      "sha": "70158013772e600284e5274c72fb26b02c82a2b9",
+      "text": "Highlight docs with pygments-pytest\ndiff --git a/doc/en/assert.rst b/doc/en/assert.rst\nindex 01767225ff5..43fedebed7e 100644\n--- a/doc/en/assert.rst\n+++ b/doc/en/assert.rst\n@@ -22,7 +22,9 @@ following::\n         assert f() == 4\n \n to assert that your function returns a certain value. If this asserti"
+    },
+    {
+      "bm25": 55.573,
+      "rank": 16,
+      "rerank": -3.10479998588562,
+      "sha": "c2841542af6e6c83edd1d799714eec2f7fcff316",
+      "text": "Introduce deprecations page\n\nfix #3996\ndiff --git a/changelog/3996.doc.rst b/changelog/3996.doc.rst\nnew file mode 100644\nindex 00000000000..de7e6e93430\n--- /dev/null\n+++ b/changelog/3996.doc.rst\n@@ -0,0 +1,3 @@\n+New `Deprecations and Removals <https://docs.pytest.org/en/latest/deprecations.html>`_ p"
+    },
+    {
+      "bm25": 53.548,
+      "rank": 17,
+      "rerank": -3.1813881397247314,
+      "sha": "0594dba5ce76628902dfd3ee107c6c2d10c7d73a",
+      "text": "Remove unused markers and enable --strict-markers\ndiff --git a/changelog/5023.feature.rst b/changelog/5023.feature.rst\nindex a4c67fe6856..348e2f1c30b 100644\n--- a/changelog/5023.feature.rst\n+++ b/changelog/5023.feature.rst\n@@ -1 +1,5 @@\n-``--strict`` is now called ``--strict-markers`` as it is more "
+    },
+    {
+      "bm25": 47.243,
+      "rank": 18,
+      "rerank": -4.016403675079346,
+      "sha": "b135f5af8d9b3a2a3904a55ec51b55db737c97d1",
+      "text": "Preparing release version 5.1.1\ndiff --git a/CHANGELOG.rst b/CHANGELOG.rst\nindex 6c4479897ad..3f9637248fd 100644\n--- a/CHANGELOG.rst\n+++ b/CHANGELOG.rst\n@@ -18,6 +18,15 @@ with advance notice in the **Deprecations** section of releases.\n \n .. towncrier release notes start\n \n+pytest 5.1.1 (2019-08-20"
+    },
+    {
+      "bm25": 58.67,
+      "rank": 19,
+      "rerank": -4.799206256866455,
+      "sha": "8449294e5d23d6d8543548b0c65eeaf1d5cd9fa3",
+      "text": "blacken-docs more code samples in docs\ndiff --git a/doc/en/assert.rst b/doc/en/assert.rst\nindex 9b26308c68a..67ecb5348a7 100644\n--- a/doc/en/assert.rst\n+++ b/doc/en/assert.rst\n@@ -12,12 +12,15 @@ Asserting with the ``assert`` statement\n \n ``pytest`` allows you to use the standard python ``assert`` f"
+    },
+    {
+      "bm25": 50.569,
+      "rank": 20,
+      "rerank": -9.187810897827148,
+      "sha": "5d7686951ceb635ffba3e416f3cc3e57a96bfd55",
+      "text": "Run regendoc\ndiff --git a/doc/en/builtin.rst b/doc/en/builtin.rst\nindex fb16140c055..c7d6b271f56 100644\n--- a/doc/en/builtin.rst\n+++ b/doc/en/builtin.rst\n@@ -27,33 +27,39 @@ For information about fixtures, see :ref:`fixtures`. To see a complete list of a\n         name of your plugin or application t"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "attempts": 1,
+  "latency_s": 47.88,
+  "usage": {
+    "prompt_tokens": 1983358,
+    "completion_tokens": 2885,
+    "total_tokens": 1986243,
+    "prompt_tokens_details": {
+      "cached_tokens": 1983232
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2760
+    }
+  },
+  "model_reported": "subq-savant-latest",
+  "est_input_tokens": 2039997,
+  "raw_text": "{\"ranked_shas\": [\"80efdf6c10c51884416d11b3b575f61157af77fa\"], \"citations\": [{\"quote\": \"Raise an exception on end of input in CliRunner\", \"declared_source\": \"80efdf6c10c51884416d11b3b575f61157af77fa\"}, {\"quote\": \"raise EOFError() from e\", \"declared_source\": \"80efdf6c10c51884416d11b3b575f61157af77fa\"}]}",
+  "reasoning_chars": 13710,
+  "raw_ranked": [
+    "80efdf6c10c51884416d11b3b575f61157af77fa"
+  ],
+  "ranked_shas": [
+    "80efdf6c10c51884416d11b3b575f61157af77fa"
+  ],
+  "normalisation": [],
+  "empty": false,
+  "top1": false,
+  "top3": false,
+  "mrr": 0.0,
+  "quote_court": {
+    "citation_count": 2,
+    "declared_source_hits": 2,
+    "any_source_hits": 2,
+    "null_count": 0,
+    "declared_source_rate": 1.0,
+    "any_source_rate": 1.0,
+    "null_rate": 0.0
+  },
+  "errors_before": [],
+  "finished_at": "2026-12-13T23:05:52+00:00"
+}

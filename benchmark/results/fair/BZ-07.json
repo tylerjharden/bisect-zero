@@ -1,0 +1,200 @@
+{
+  "candidates": 2667,
+  "culprit_rank": 636,
+  "latency_s": 6.44,
+  "ranked_shas": [
+    "80efdf6c10c51884416d11b3b575f61157af77fa",
+    "2a7c39956c49d8ca5bd8297164c51fe59ab477de",
+    "0a446700e1f0a2355bc3e17ae7d117d893b92e1c",
+    "83489d965d08ad818dae7fc7a85256838e62f0b6",
+    "88328fc8743d43566081d9f17acad5f5552f5a87",
+    "c265355bcd50a0848cb973e8e83b3e21ee60a775",
+    "14c9b1a0b05e1c3855f1d48e3780596f77bee3b0",
+    "50bfe239e327d0d91c460226fb87489c8a9d6e50",
+    "30e907c5473a2d01c35f246cd33b9b5faecb7824",
+    "15f0e22383717b0373cd91fea0f2b4ef556e8358",
+    "7d7809fcd0940c9a272b5aaeba3ec96bc8b682c1",
+    "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+    "770e1e9ccb3c45b9363e2a3b3fbd5d3f6da773ea",
+    "e5abf2002d8d91a367eb7b4f4481bed8b8d4650c",
+    "c0b076e7c0284ee4912285bd010cc7c3c1f6f033",
+    "614085d93ff1ce20e36ffc6631f1f31117546bc2",
+    "3f695c6ec86d6933ade870fb00bb51be2436f215",
+    "0d01686fe6be5c335f50098a06b7e847a2753452",
+    "f6f8976900d9c9d65e82d61477a626545c58f054",
+    "0ed40c880cb3e7cdabd528ef7ca5da3800367aee",
+    "88c97ef2f9c9831f7677886e203fca33b79010d7",
+    "fcd6d327327bc240d75e64f1baa1b0a51c992f2a",
+    "fdceb39d344603fc73a4d9761766b5701f69236d",
+    "17040b9936ab2af43c8d28d2be861ad185d7d5ff",
+    "0f894faab89db531bfa92d5bb792a45df13f69c1",
+    "67523af3550c99afc29e1c6ce0b1581c45098c56",
+    "98910c12327e7826b6df2d2a47f9f74495658292",
+    "4851f7ca51291a746973be7e3a6647029b4ced72",
+    "a1d726b5a244a831533e4d27a5be3975288de698",
+    "ad2482bf696df25025ee78fb81a8cf91256af6a5",
+    "62f84aa3242d6d9f57243b941b013b2536ea3b9c",
+    "72fb8dc38e717984b78e21031f9c5ce2bd13d454",
+    "61b6ffa13f3d1b471847c57b44bf0c5ac29c0244",
+    "4e85c776ec1590b7322868666305ef691058c7c3",
+    "c2a5bb011c17ef18ecb9d8f96102fc6779c32900",
+    "f270dd2085d90f6171d858c7af3f3f8320543110",
+    "48f3e9160f4199cb428eae1b7b7c04176dd7cd99",
+    "e25a95b7811a1a250a17c931ef32367c683882d0",
+    "7e8da4b68a5ddaebdcd7b5d58ae94e23343cf84d",
+    "2014b8d44567703ecc65a873b222aff58d38321a",
+    "4fd19ce097576072020084a61b6172bfb9b07f26",
+    "51e54ceeb417329cf383e90b0d489e3f1d2829c9",
+    "94783060e98425da0a013f967f4dfc6250859ce6",
+    "e77783dcd9b9b74f0f53c3b5857407cef07fba87",
+    "7acef5fe75490773e7c832e7c27f1cea2f37cc2d",
+    "03e2fee8a99f08976aef0d38cb3fa372a94c928a",
+    "b131df85c515a2289678a45140504a8ebc2b88b9",
+    "82089af2e66f5150edd1355f390f7b5e4028aeff",
+    "469ba25d562418a5d88409db79b9a3e1c386f338",
+    "238ee070af40576d23418e41fa96d1c41e53f6b1"
+  ],
+  "reranker": "BAAI/bge-reranker-base",
+  "top20": [
+    {
+      "bm25": 45.102,
+      "rank": 1,
+      "rerank": 1.5414910316467285,
+      "sha": "80efdf6c10c51884416d11b3b575f61157af77fa",
+      "text": "Raise an exception on end of input in CliRunner\ndiff --git a/CHANGES.rst b/CHANGES.rst\nindex 97f6a211b..f37704287 100644\n--- a/CHANGES.rst\n+++ b/CHANGES.rst\n@@ -7,6 +7,7 @@ Version 8.2.1\n     :issue:`2897` :pr:`2930`\n -   Fix shell completion for nested groups. :issue:`2906` :pr:`2907`\n -   Flush ``"
+    },
+    {
+      "bm25": 44.778,
+      "rank": 2,
+      "rerank": 1.0463359355926514,
+      "sha": "2a7c39956c49d8ca5bd8297164c51fe59ab477de",
+      "text": "Add catch_exceptions parameter to CliRunner.invoke\n\nIn many cases, a full traceback reaching back into the command is very\nhelpful.\ndiff --git a/click/testing.py b/click/testing.py\nindex bf3976134..ce2f678c6 100644\n--- a/click/testing.py\n+++ b/click/testing.py\n@@ -214,7 +214,8 @@ def _getchar(echo):"
+    },
+    {
+      "bm25": 43.183,
+      "rank": 3,
+      "rerank": -1.0056285858154297,
+      "sha": "0a446700e1f0a2355bc3e17ae7d117d893b92e1c",
+      "text": "Make documentation invoke click and fix a bunch of issues\ndiff --git a/click.py b/click.py\nindex 8499262df..95f8def95 100644\n--- a/click.py\n+++ b/click.py\n@@ -107,6 +107,12 @@ def wrapper(*args, **kwargs):\n     return wrapper\n \n \n+# The prompt functions to use.  The doc tools currently override thes"
+    },
+    {
+      "bm25": 43.095,
+      "rank": 4,
+      "rerank": -1.0679668188095093,
+      "sha": "83489d965d08ad818dae7fc7a85256838e62f0b6",
+      "text": "Separates source from test code in test examples\ndiff --git a/docs/testing.rst b/docs/testing.rst\nindex 174b77567..4d9ed6791 100644\n--- a/docs/testing.rst\n+++ b/docs/testing.rst\n@@ -20,48 +20,61 @@ The basic functionality for testing Click applications is the\n and captures the output as both bytes a"
+    },
+    {
+      "bm25": 47.488,
+      "rank": 5,
+      "rerank": -1.1560204029083252,
+      "sha": "88328fc8743d43566081d9f17acad5f5552f5a87",
+      "text": "Add CliRunner default `catch_exceptions` parameter (#2818)\n\nCo-authored-by: Luke Kuzmish <42181698+cosmastech@users.noreply.github.com>\r\nCo-authored-by: Andreas Backx <andreas@backx.org>\ndiff --git a/CHANGES.rst b/CHANGES.rst\nindex a90ff58f1..1a38be8cf 100644\n--- a/CHANGES.rst\n+++ b/CHANGES.rst\n@@ -"
+    },
+    {
+      "bm25": 44.532,
+      "rank": 6,
+      "rerank": -1.5367326736450195,
+      "sha": "c265355bcd50a0848cb973e8e83b3e21ee60a775",
+      "text": "Moved the test code into the API\ndiff --git a/click/testing.py b/click/testing.py\nnew file mode 100644\nindex 000000000..58442bf7b\n--- /dev/null\n+++ b/click/testing.py\n@@ -0,0 +1,216 @@\n+import os\n+import sys\n+import click\n+import shutil\n+import tempfile\n+import contextlib\n+\n+from ._compat import ite"
+    },
+    {
+      "bm25": 41.913,
+      "rank": 7,
+      "rerank": -2.224350929260254,
+      "sha": "14c9b1a0b05e1c3855f1d48e3780596f77bee3b0",
+      "text": "Made tests pass on 3.x\ndiff --git a/LICENSE b/LICENSE\nindex abbc48ea1..020edaa19 100644\n--- a/LICENSE\n+++ b/LICENSE\n@@ -1,5 +1,12 @@\n Copyright (c) 2014 by Armin Ronacher.\n \n+Click uses parts of optparse written by Gregory P. Ward and maintained by the\n+Python software foundation.  This is limited t"
+    },
+    {
+      "bm25": 42.476,
+      "rank": 8,
+      "rerank": -2.950896739959717,
+      "sha": "50bfe239e327d0d91c460226fb87489c8a9d6e50",
+      "text": "Cleanup handling files documentation.\ndiff --git a/docs/handling-files.rst b/docs/handling-files.rst\nnew file mode 100644\nindex 000000000..df011c29f\n--- /dev/null\n+++ b/docs/handling-files.rst\n@@ -0,0 +1,89 @@\n+.. _handling-files:\n+\n+Handling Files\n+================\n+\n+.. currentmodule:: click\n+\n+Cl"
+    },
+    {
+      "bm25": 43.333,
+      "rank": 9,
+      "rerank": -3.4151721000671387,
+      "sha": "30e907c5473a2d01c35f246cd33b9b5faecb7824",
+      "text": "Rough out changes to arguments section.\ndiff --git a/.pre-commit-config.yaml b/.pre-commit-config.yaml\nindex 573a7553b..23df1fe38 100644\n--- a/.pre-commit-config.yaml\n+++ b/.pre-commit-config.yaml\n@@ -3,7 +3,7 @@ ci:\n   autoupdate_schedule: monthly\n repos:\n   - repo: https://github.com/asottile/pyup"
+    },
+    {
+      "bm25": 47.487,
+      "rank": 10,
+      "rerank": -3.840383768081665,
+      "sha": "15f0e22383717b0373cd91fea0f2b4ef556e8358",
+      "text": "Added tests for stream wrapping.\ndiff --git a/click/testing.py b/click/testing.py\nindex 5ea27ef42..0ff35b5a8 100644\n--- a/click/testing.py\n+++ b/click/testing.py\n@@ -12,6 +12,7 @@\n     from cStringIO import StringIO\n else:\n     import io\n+    from ._compat import _find_binary_reader\n \n \n class Echoi"
+    },
+    {
+      "bm25": 42.581,
+      "rank": 11,
+      "rerank": -4.675070285797119,
+      "sha": "7d7809fcd0940c9a272b5aaeba3ec96bc8b682c1",
+      "text": "CliRunner isolation streams have name and mode\ndiff --git a/CHANGES.rst b/CHANGES.rst\nindex b4a8b1cc0..1bb2d6cce 100644\n--- a/CHANGES.rst\n+++ b/CHANGES.rst\n@@ -79,6 +79,9 @@ Unreleased\n     the parent context. :issue:`1565`\n -   ``click.style()`` can output 256 and RGB color codes. Most modern\n     "
+    },
+    {
+      "bm25": 47.46,
+      "rank": 12,
+      "rerank": -4.69384241104126,
+      "sha": "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+      "text": "Keep track of `<stderr>` and `<stdout>` mix in `CliRunner` results (#2523)\n\nCo-authored-by: Andreas Backx <andreas@backx.org>\ndiff --git a/CHANGES.rst b/CHANGES.rst\nindex a43a5531f..f3997a546 100644\n--- a/CHANGES.rst\n+++ b/CHANGES.rst\n@@ -39,6 +39,10 @@ Unreleased\n -   Add ``get_help_extra`` method "
+    },
+    {
+      "bm25": 40.738,
+      "rank": 13,
+      "rerank": -5.02532434463501,
+      "sha": "770e1e9ccb3c45b9363e2a3b3fbd5d3f6da773ea",
+      "text": "Add color parameter to testrunner\n\nUseful when wanting to test a more exact behavior, e.g. in\nhttps://github.com/geier/khal/issues/113\ndiff --git a/click/testing.py b/click/testing.py\nindex 9527d8b62..df074586a 100644\n--- a/click/testing.py\n+++ b/click/testing.py\n@@ -135,7 +135,7 @@ def make_env(sel"
+    },
+    {
+      "bm25": 46.182,
+      "rank": 14,
+      "rerank": -5.153311252593994,
+      "sha": "e5abf2002d8d91a367eb7b4f4481bed8b8d4650c",
+      "text": "Move testing docs to myst.\ndiff --git a/docs/conf.py b/docs/conf.py\nindex db253ea2c..0bc66092d 100644\n--- a/docs/conf.py\n+++ b/docs/conf.py\n@@ -18,6 +18,7 @@\n     \"sphinx_tabs.tabs\",\n     \"sphinxcontrib.log_cabinet\",\n     \"pallets_sphinx_themes\",\n+    \"myst_parser\",\n ]\n autodoc_member_order = \"bysou"
+    },
+    {
+      "bm25": 43.917,
+      "rank": 15,
+      "rerank": -5.396129608154297,
+      "sha": "c0b076e7c0284ee4912285bd010cc7c3c1f6f033",
+      "text": "Added pipeline documentation example\ndiff --git a/docs/commands.rst b/docs/commands.rst\nindex 57d9cfa34..3cd933715 100644\n--- a/docs/commands.rst\n+++ b/docs/commands.rst\n@@ -273,6 +273,7 @@ And what it looks like:\n \n In case a command exists in more than one source, the first source wins.\n \n+\n Multi"
+    },
+    {
+      "bm25": 42.578,
+      "rank": 16,
+      "rerank": -5.505492687225342,
+      "sha": "614085d93ff1ce20e36ffc6631f1f31117546bc2",
+      "text": "Rough out testing docs changes.\ndiff --git a/docs/api.rst b/docs/api.rst\nindex 0d5e04229..68c5a482a 100644\n--- a/docs/api.rst\n+++ b/docs/api.rst\n@@ -6,6 +6,10 @@ API\n This part of the documentation lists the full API reference of all public\n classes and functions.\n \n+.. contents::\n+   :depth: 1\n+   "
+    },
+    {
+      "bm25": 41.486,
+      "rank": 17,
+      "rerank": -5.737638473510742,
+      "sha": "3f695c6ec86d6933ade870fb00bb51be2436f215",
+      "text": "Started a bit of test code\ndiff --git a/tests/conftest.py b/tests/conftest.py\nnew file mode 100644\nindex 000000000..26e86852e\n--- /dev/null\n+++ b/tests/conftest.py\n@@ -0,0 +1,130 @@\n+import os\n+import sys\n+import click\n+import contextlib\n+\n+from cStringIO import StringIO\n+\n+import pytest\n+\n+\n+class "
+    },
+    {
+      "bm25": 45.707,
+      "rank": 18,
+      "rerank": -6.197498321533203,
+      "sha": "0d01686fe6be5c335f50098a06b7e847a2753452",
+      "text": "fix output when using echo_stdin\n\necho calls to read1\npause echo when using hidden input prompt and getchar\ndon't buffer reads to avoid echoing early\ndiff --git a/CHANGES.rst b/CHANGES.rst\nindex bc5c9c1be..86942e555 100644\n--- a/CHANGES.rst\n+++ b/CHANGES.rst\n@@ -208,6 +208,8 @@ Unreleased\n     :issu"
+    },
+    {
+      "bm25": 41.389,
+      "rank": 19,
+      "rerank": -6.2401204109191895,
+      "sha": "f6f8976900d9c9d65e82d61477a626545c58f054",
+      "text": "use decorator to pause echo\n\npause echo_stdin unconditionally, allowing functions to echo as normal\nthis seems to work better with the readline \"echo empty string\" fix\ndiff --git a/src/click/testing.py b/src/click/testing.py\nindex 89e58da8e..637c46c67 100644\n--- a/src/click/testing.py\n+++ b/src/clic"
+    },
+    {
+      "bm25": 40.452,
+      "rank": 20,
+      "rerank": -7.679595947265625,
+      "sha": "0ed40c880cb3e7cdabd528ef7ca5da3800367aee",
+      "text": "Split up click into a package\ndiff --git a/click/__init__.py b/click/__init__.py\nnew file mode 100644\nindex 000000000..43244bd8e\n--- /dev/null\n+++ b/click/__init__.py\n@@ -0,0 +1,54 @@\n+# -*- coding: utf-8 -*-\n+\"\"\"\n+    click\n+    ~~~~~\n+\n+    click is a simple Python module that wraps the stdlib's o"
+    }
+  ]
+}

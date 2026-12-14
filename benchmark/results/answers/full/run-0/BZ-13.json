@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "attempts": 1,
+  "latency_s": 38.43,
+  "usage": {
+    "prompt_tokens": 3006053,
+    "completion_tokens": 3285,
+    "total_tokens": 3009338,
+    "prompt_tokens_details": {
+      "cached_tokens": 3005952
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3141
+    }
+  },
+  "model_reported": "subq-savant-latest",
+  "est_input_tokens": 2975561,
+  "raw_text": "{\"ranked_shas\": [\"04afd160767d22c9e8b95a8113564c2a8f1d3d29\"], \"citations\": [{\"quote\": \"urlapi: URL decode hostname before IP address normalization\", \"declared_source\": \"04afd160767d22c9e8b95a8113564c2a8f1d3d29\"}, {\"quote\": \"+    uc = urldecode_host(host);\", \"declared_source\": \"04afd160767d22c9e8b95a8113564c2a8f1d3d29\"}]}",
+  "reasoning_chars": 13678,
+  "raw_ranked": [
+    "04afd160767d22c9e8b95a8113564c2a8f1d3d29"
+  ],
+  "ranked_shas": [
+    "04afd160767d22c9e8b95a8113564c2a8f1d3d29"
+  ],
+  "normalisation": [],
+  "empty": false,
+  "top1": true,
+  "top3": true,
+  "mrr": 1.0,
+  "quote_court": {
+    "citation_count": 2,
+    "declared_source_hits": 2,
+    "any_source_hits": 2,
+    "null_count": 0,
+    "declared_source_rate": 1.0,
+    "any_source_rate": 1.0,
+    "null_rate": 0.0
+  },
+  "errors_before": [],
+  "finished_at": "2026-12-13T23:02:29+00:00"
+}

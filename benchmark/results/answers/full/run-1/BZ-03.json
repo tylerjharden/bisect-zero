@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "attempts": 1,
+  "latency_s": 756.18,
+  "usage": {
+    "prompt_tokens": 3114650,
+    "completion_tokens": 55344,
+    "total_tokens": 3169994,
+    "prompt_tokens_details": {
+      "cached_tokens": 3114624
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 55027
+    }
+  },
+  "model_reported": "subq-savant-latest",
+  "est_input_tokens": 3147096,
+  "raw_text": "{\n  \"ranked_shas\": [\n    \"62e249a1f934d1073c9a0167077e133c5e0f6270\",\n    \"a346028006a7ca9d07788e837456b3ab3a1209eb\",\n    \"e0d0951945dd4d7a80b1324e4fd6ad59c3c334ad\",\n    \"70f3ad1c1f31b35d4004f92734b4afd6c8fbdecf\"\n  ],\n  \"citations\": [\n    {\n      \"quote\": \"+            rel_paths = [bestrelpath(config.rootpath, x) for x in testpaths]\",\n      \"declared_source\": \"62e249a1f934d1073c9a0167077e133c5e0f6270\"\n    },\n    {\n      \"quote\": \"+    reldest = dest.relative_to(base)\",\n      \"declared_source\": \"e0d0951945dd4d7a80b1324e4fd6ad59c3c334ad\"\n    },\n    {\n      \"quote\": \"Replace some usages of config.{rootdir,inifile} with config.{rootpath,inipath}\",\n      \"declared_source\": \"62e249a1f934d1073c9a0167077e133c5e0f6270\"\n    }\n  ]\n}",
+  "reasoning_chars": 264014,
+  "raw_ranked": [
+    "62e249a1f934d1073c9a0167077e133c5e0f6270",
+    "a346028006a7ca9d07788e837456b3ab3a1209eb",
+    "e0d0951945dd4d7a80b1324e4fd6ad59c3c334ad",
+    "70f3ad1c1f31b35d4004f92734b4afd6c8fbdecf"
+  ],
+  "ranked_shas": [
+    "62e249a1f934d1073c9a0167077e133c5e0f6270",
+    "a346028006a7ca9d07788e837456b3ab3a1209eb",
+    "e0d0951945dd4d7a80b1324e4fd6ad59c3c334ad",
+    "70f3ad1c1f31b35d4004f92734b4afd6c8fbdecf"
+  ],
+  "normalisation": [],
+  "empty": false,
+  "top1": true,
+  "top3": true,
+  "mrr": 1.0,
+  "quote_court": {
+    "citation_count": 3,
+    "declared_source_hits": 3,
+    "any_source_hits": 3,
+    "null_count": 0,
+    "declared_source_rate": 1.0,
+    "any_source_rate": 1.0,
+    "null_rate": 0.0
+  },
+  "errors_before": [],
+  "finished_at": "2026-12-13T23:31:15+00:00"
+}

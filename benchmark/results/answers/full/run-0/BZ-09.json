@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "attempts": 1,
+  "latency_s": 119.34,
+  "usage": {
+    "prompt_tokens": 3350769,
+    "completion_tokens": 7243,
+    "total_tokens": 3358012,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 7074
+    }
+  },
+  "model_reported": "subq-savant-latest",
+  "est_input_tokens": 3468344,
+  "raw_text": "{\"ranked_shas\": [\"e6178fe489b7828acc2bb8fd4b56a70b11ab6c6a\", \"a75315028cc7b8219f2ec28c7c7c7beb92c113c2\"], \"citations\": [{\"quote\": \"Handle different sep across os\", \"declared_source\": \"e6178fe489b7828acc2bb8fd4b56a70b11ab6c6a\"}, {\"quote\": \"+        if value is not None:\\n+            value = value.rstrip(\\\"/\\\\\\\\\\\")\", \"declared_source\": \"e6178fe489b7828acc2bb8fd4b56a70b11ab6c6a\"}]}",
+  "reasoning_chars": 31086,
+  "raw_ranked": [
+    "e6178fe489b7828acc2bb8fd4b56a70b11ab6c6a",
+    "a75315028cc7b8219f2ec28c7c7c7beb92c113c2"
+  ],
+  "ranked_shas": [
+    "e6178fe489b7828acc2bb8fd4b56a70b11ab6c6a",
+    "a75315028cc7b8219f2ec28c7c7c7beb92c113c2"
+  ],
+  "normalisation": [],
+  "empty": false,
+  "top1": true,
+  "top3": true,
+  "mrr": 1.0,
+  "quote_court": {
+    "citation_count": 2,
+    "declared_source_hits": 2,
+    "any_source_hits": 2,
+    "null_count": 0,
+    "declared_source_rate": 1.0,
+    "any_source_rate": 1.0,
+    "null_rate": 0.0
+  },
+  "errors_before": [],
+  "finished_at": "2026-12-13T22:55:59+00:00"
+}

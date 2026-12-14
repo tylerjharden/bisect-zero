@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "attempts": 1,
+  "latency_s": 38.67,
+  "usage": {
+    "prompt_tokens": 2613603,
+    "completion_tokens": 3519,
+    "total_tokens": 2617122,
+    "prompt_tokens_details": {
+      "cached_tokens": 2613504
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3370
+    }
+  },
+  "model_reported": "subq-savant-latest",
+  "est_input_tokens": 2660932,
+  "raw_text": "{\"ranked_shas\":[\"69e12dbb951fad8bfb7e92b8b3060aff288b5b98\",\"0ecb859b7650f504ba694ed678d79be9d3b35c87\"],\"citations\":[{\"quote\":\"return hash(tuple(self.__dict__.items()))\",\"declared_source\":\"69e12dbb951fad8bfb7e92b8b3060aff288b5b98\"},{\"quote\":\"return hash(tuple(self.iter_fields()))\",\"declared_source\":\"0ecb859b7650f504ba694ed678d79be9d3b35c87\"}]}",
+  "reasoning_chars": 16246,
+  "raw_ranked": [
+    "69e12dbb951fad8bfb7e92b8b3060aff288b5b98",
+    "0ecb859b7650f504ba694ed678d79be9d3b35c87"
+  ],
+  "ranked_shas": [
+    "69e12dbb951fad8bfb7e92b8b3060aff288b5b98",
+    "0ecb859b7650f504ba694ed678d79be9d3b35c87"
+  ],
+  "normalisation": [],
+  "empty": false,
+  "top1": false,
+  "top3": false,
+  "mrr": 0.0,
+  "quote_court": {
+    "citation_count": 2,
+    "declared_source_hits": 1,
+    "any_source_hits": 2,
+    "null_count": 0,
+    "declared_source_rate": 0.5,
+    "any_source_rate": 1.0,
+    "null_rate": 0.0
+  },
+  "errors_before": [],
+  "finished_at": "2026-12-13T23:03:08+00:00"
+}
