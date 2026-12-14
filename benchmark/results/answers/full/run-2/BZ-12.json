@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "attempts": 1,
+  "latency_s": 105.97,
+  "usage": {
+    "prompt_tokens": 3265857,
+    "completion_tokens": 1932,
+    "total_tokens": 3267789,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1752
+    }
+  },
+  "model_reported": "subq-savant-latest",
+  "est_input_tokens": 3222148,
+  "raw_text": "{\"ranked_shas\": [\"597ee915c4c6da132dbd1735345b4fa511fde6f6\", \"f6ea54af32da367463302734ea7a59daf0253c88\", \"0cc458686c9738de865e4e8324185fdbe888e2d6\"], \"citations\": [{\"quote\": \"+  while(*p) {\\n+    if(((*p != 9) && (*p < 0x20)) || (*p == 0x7f))\\n+      return TRUE;\\n+    p++;\\n+  }\\n+  return FALSE;\", \"declared_source\": \"597ee915c4c6da132dbd1735345b4fa511fde6f6\"}]}",
+  "reasoning_chars": 7522,
+  "raw_ranked": [
+    "597ee915c4c6da132dbd1735345b4fa511fde6f6",
+    "f6ea54af32da367463302734ea7a59daf0253c88",
+    "0cc458686c9738de865e4e8324185fdbe888e2d6"
+  ],
+  "ranked_shas": [
+    "597ee915c4c6da132dbd1735345b4fa511fde6f6",
+    "f6ea54af32da367463302734ea7a59daf0253c88",
+    "0cc458686c9738de865e4e8324185fdbe888e2d6"
+  ],
+  "normalisation": [],
+  "empty": false,
+  "top1": true,
+  "top3": true,
+  "mrr": 1.0,
+  "quote_court": {
+    "citation_count": 1,
+    "declared_source_hits": 1,
+    "any_source_hits": 1,
+    "null_count": 0,
+    "declared_source_rate": 1.0,
+    "any_source_rate": 1.0,
+    "null_rate": 0.0
+  },
+  "errors_before": [],
+  "finished_at": "2026-12-14T01:51:41+00:00"
+}

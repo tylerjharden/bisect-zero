@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "attempts": 1,
+  "latency_s": 70.2,
+  "usage": {
+    "prompt_tokens": 2154169,
+    "completion_tokens": 1669,
+    "total_tokens": 2155838,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1547
+    }
+  },
+  "model_reported": "subq-savant-latest",
+  "est_input_tokens": 2171486,
+  "raw_text": "{\"ranked_shas\": [\"062d91ab474881b58ae1ff49b4844402677faf45\"], \"citations\": [{\"quote\": \"python: remove the `Instance` collector node\", \"declared_source\": \"062d91ab474881b58ae1ff49b4844402677faf45\"}, {\"quote\": \"-        return node.obj if node is not None else None\", \"declared_source\": \"062d91ab474881b58ae1ff49b4844402677faf45\"}]}",
+  "reasoning_chars": 8342,
+  "raw_ranked": [
+    "062d91ab474881b58ae1ff49b4844402677faf45"
+  ],
+  "ranked_shas": [
+    "062d91ab474881b58ae1ff49b4844402677faf45"
+  ],
+  "normalisation": [],
+  "empty": false,
+  "top1": true,
+  "top3": true,
+  "mrr": 1.0,
+  "quote_court": {
+    "citation_count": 2,
+    "declared_source_hits": 2,
+    "any_source_hits": 2,
+    "null_count": 0,
+    "declared_source_rate": 1.0,
+    "any_source_rate": 1.0,
+    "null_rate": 0.0
+  },
+  "errors_before": [],
+  "finished_at": "2026-12-14T02:15:21+00:00"
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "pairs": 24,
-  "mcnemar_p": 6.103515625e-05,
-  "discordant_full_only": 15,
+  "pairs": 36,
+  "mcnemar_p": 2.384185791015625e-07,
+  "discordant_full_only": 23,
   "discordant_fair_rag_only": 0
 }

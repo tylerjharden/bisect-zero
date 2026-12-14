@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "attempts": 1,
+  "latency_s": 130.6,
+  "usage": {
+    "prompt_tokens": 1983358,
+    "completion_tokens": 6578,
+    "total_tokens": 1989936,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 6409
+    }
+  },
+  "model_reported": "subq-savant-latest",
+  "est_input_tokens": 2039997,
+  "raw_text": "{\"ranked_shas\": [\"80efdf6c10c51884416d11b3b575f61157af77fa\"], \"citations\": [{\"quote\": \"raise EOFError() from e\", \"declared_source\": \"80efdf6c10c51884416d11b3b575f61157af77fa\"}, {\"quote\": \"Fix EOF handling for stdin input in CliRunner.\", \"declared_source\": \"80efdf6c10c51884416d11b3b575f61157af77fa\"}, {\"quote\": \"Raise an exception on end of input in CliRunner\", \"declared_source\": \"80efdf6c10c51884416d11b3b575f61157af77fa\"}]}",
+  "reasoning_chars": 31730,
+  "raw_ranked": [
+    "80efdf6c10c51884416d11b3b575f61157af77fa"
+  ],
+  "ranked_shas": [
+    "80efdf6c10c51884416d11b3b575f61157af77fa"
+  ],
+  "normalisation": [],
+  "empty": false,
+  "top1": false,
+  "top3": false,
+  "mrr": 0.0,
+  "quote_court": {
+    "citation_count": 3,
+    "declared_source_hits": 3,
+    "any_source_hits": 3,
+    "null_count": 0,
+    "declared_source_rate": 1.0,
+    "any_source_rate": 1.0,
+    "null_rate": 0.0
+  },
+  "errors_before": [],
+  "finished_at": "2026-12-14T02:17:31+00:00"
+}

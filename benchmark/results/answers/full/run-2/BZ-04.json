@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "attempts": 1,
+  "latency_s": 234.44,
+  "usage": {
+    "prompt_tokens": 3225838,
+    "completion_tokens": 10447,
+    "total_tokens": 3236285,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 10221
+    }
+  },
+  "model_reported": "subq-savant-latest",
+  "est_input_tokens": 3258099,
+  "raw_text": "{\"ranked_shas\":[\"3e6fe92b7ea3c120e8024a970bf37a7c6c137714\",\"c9737ae914891027da5f0bd39494dd51a3b3f19f\",\"99d34ba0292e796a8be826c74c8455039f6a9b6f\"],\"citations\":[{\"quote\":\"skipping: refactor skipif/xfail mark evaluation\",\"declared_source\":\"3e6fe92b7ea3c120e8024a970bf37a7c6c137714\"},{\"quote\":\"skipping: simplify xfail handling during call phase\",\"declared_source\":\"c9737ae914891027da5f0bd39494dd51a3b3f19f\"},{\"quote\":\"Merge pull request #7388 from bluetech/mark-evaluate\",\"declared_source\":\"99d34ba0292e796a8be826c74c8455039f6a9b6f\"}]}",
+  "reasoning_chars": 45814,
+  "raw_ranked": [
+    "3e6fe92b7ea3c120e8024a970bf37a7c6c137714",
+    "c9737ae914891027da5f0bd39494dd51a3b3f19f",
+    "99d34ba0292e796a8be826c74c8455039f6a9b6f"
+  ],
+  "ranked_shas": [
+    "3e6fe92b7ea3c120e8024a970bf37a7c6c137714",
+    "c9737ae914891027da5f0bd39494dd51a3b3f19f",
+    "99d34ba0292e796a8be826c74c8455039f6a9b6f"
+  ],
+  "normalisation": [],
+  "empty": false,
+  "top1": true,
+  "top3": true,
+  "mrr": 1.0,
+  "quote_court": {
+    "citation_count": 3,
+    "declared_source_hits": 3,
+    "any_source_hits": 3,
+    "null_count": 0,
+    "declared_source_rate": 1.0,
+    "any_source_rate": 1.0,
+    "null_rate": 0.0
+  },
+  "errors_before": [],
+  "finished_at": "2026-12-14T01:49:55+00:00"
+}

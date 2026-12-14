@@ -63,42 +63,44 @@ The 95% interval on the Top-1 rate is the central Clopper-Pearson interval. Pair
 
 ## Results
 
-Live run on 2026-12-13 ET. Twelve primary rows, BZ-06 held out. The full arm is `subq-savant-latest` over the whole window. The fair arm is BM25 plus `BAAI/bge-reranker-base` over the same window.
+The run was live on 2026-12-13 ET. It covers the twelve primary rows; BZ-06 is held out. The full arm is `subq-savant-latest` over the whole history window. The fair arm is BM25 plus `BAAI/bge-reranker-base`, run over the same window. All 36 full-arm calls completed, giving n=3: 36 paired trials per arm.
 
-The run stopped early. The account's concurrent-input cap is shared with other jobs, and the third full run hit HTTP 429 twice in a row on BZ-04, which is the stop rule. Runs 0 and 1 completed for all twelve rows, so the scored result is n=2: 24 paired trials per arm. One run-2 call, BZ-09, also finished. It is a hit, it is listed in `answers.json` and `run-metrics.json`, and it is not scored. Two other calls were retried once after a 429 and then succeeded: BZ-02 run 1 and BZ-12 run 1. No call returned an empty or unparseable answer.
+The run took two sessions. The first stopped after runs 0 and 1 plus BZ-09 run 2, because the account's concurrent-input cap is shared with other jobs and BZ-04 run 2 got HTTP 429 twice in a row. The remaining 11 run-2 calls were sent later the same evening. Each started only when no other call was in flight, and none was retried. Run-2 BZ-04 is that second-session call; its two earlier 429 attempts never produced an answer. Two run-1 calls succeeded on retry after a single 429: BZ-02 and BZ-12. No call returned an empty or unparseable answer.
 
 | Arm | Culprit top-1 | Rate | Wilson 95% | Clopper-Pearson 95% | Top-3 | MRR | Rows hit in any run |
 |---|---|---|---|---|---|---|---|
-| Full context (Savant) | 17/24 | 70.8% | 50.8–85.1% | 48.9–87.4% | 70.8% | 0.708 | 9/12 |
-| Fair RAG (BM25 + rerank) | 2/24 | 8.3% | 2.3–25.8% | 1.0–27.0% | 25.0% | 0.197 | 1/12 |
+| Full context (Savant) | 26/36 | 72.2% | 56.0–84.2% | 54.8–85.8% | 72.2% | 0.722 | 10/12 |
+| Fair RAG (BM25 + rerank) | 3/36 | 8.3% | 2.9–21.8% | 1.8–22.5% | 25.0% | 0.197 | 1/12 |
 
-Exact McNemar on the 24 paired top-1 outcomes: the full arm alone hit 15 times, the fair arm alone hit 0 times, p = 6.1e-5. The two runs of each row are not independent, so this p-value is optimistic. At row level, the full arm hits 9 of 12 rows and the fair arm hits 1 of 12.
+Exact McNemar on the 36 paired top-1 outcomes gives p = 2.4e-7: the full arm alone hit 23 times and the fair arm alone hit 0 times. The three runs of a row are correlated (the fair arm's three runs are identical), so this p-value is optimistic. At row level, the full arm hits 10 of 12 rows and the fair arm hits 1 of 12.
+
+The first two runs alone give 17/24 for the full arm (70.8%, Wilson 50.8–85.1%) and 2/24 for the fair arm (8.3%, Wilson 2.3–25.8%), with McNemar p = 6.1e-5.
 
 | Arm | Calls | Input tokens per call | Total input tokens | Output tokens per call | Latency median / mean / p90 / max |
 |---|---|---|---|---|---|
-| Full context | 25 | 2.54M mean, 3.35M max | 63.5M | 9,291 | 89.6 / 131.8 / 216.6 / 756.2 s |
+| Full context | 36 | 2.50M mean, 3.35M max | 90.2M | 10,099 | 100.9 / 152.6 / 294.9 / 879.6 s |
 | Fair RAG | 36 local, no model call | 0 | 0 | 0 | 5.3 / 5.5 / 7.0 / 12.6 s |
 
-Savant counted 1.06x the cl100k tokens. Many calls report cached prompt tokens, because an earlier attempt on the same day sent identical prompts before the box running it was replaced, and that attempt's results were lost. Caching does not change the input or the answer, but it does make latency less comparable from call to call.
+Savant counted about 1.06 times as many tokens as cl100k. Many calls report cached prompt tokens because identical prompts had already been sent the same day; one earlier attempt was lost when its box was replaced. Caching does not change the input or the answer, but it does make latencies less comparable from call to call.
 
-Per row (full hits / fair hits, out of 2; fair rank is where the culprit landed in the fair ranking):
+Per row, the table counts full-arm hits and fair-arm hits out of 3. "Fair rank" is the culprit's position in the fair ranking.
 
 | Row | Full | Fair | Fair rank |
 |---|---|---|---|
 | BZ-01 | 0 | 0 | 303 |
-| BZ-02 | 2 | 0 | 2 |
-| BZ-03 | 2 | 0 | 78 |
-| BZ-04 | 2 | 0 | 7 |
-| BZ-05 | 2 | 0 | 2 |
+| BZ-02 | 3 | 0 | 2 |
+| BZ-03 | 3 | 0 | 78 |
+| BZ-04 | 3 | 0 | 7 |
+| BZ-05 | 3 | 0 | 2 |
 | BZ-07 | 0 | 0 | 636 |
-| BZ-08 | 0 | 0 | 8 |
-| BZ-09 | 2 | 0 | 42 |
+| BZ-08 | 1 | 0 | 8 |
+| BZ-09 | 3 | 0 | 42 |
 | BZ-10 | 2 | 0 | 27 |
-| BZ-12 | 2 | 0 | 104 |
-| BZ-13 | 2 | 2 | 1 |
-| BZ-14 | 1 | 0 | 30 |
+| BZ-12 | 3 | 0 | 104 |
+| BZ-13 | 3 | 3 | 1 |
+| BZ-14 | 2 | 0 | 30 |
 
-Both rows where the culprit is a merge commit, BZ-01 and BZ-07, are misses in both arms.
+BZ-01 and BZ-07, the two rows whose culprit is a merge commit, are misses in both arms.
 
 ## Models
 

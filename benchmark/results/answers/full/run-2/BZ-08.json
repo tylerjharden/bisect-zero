@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "attempts": 1,
+  "latency_s": 294.9,
+  "usage": {
+    "prompt_tokens": 2613603,
+    "completion_tokens": 24200,
+    "total_tokens": 2637803,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 24030
+    }
+  },
+  "model_reported": "subq-savant-latest",
+  "est_input_tokens": 2660932,
+  "raw_text": "{\"ranked_shas\": [\"60293416db69782fd048a7820667afa4ae7c423b\", \"148a19138c197233cbd3a2cb1f543d468479f1bc\", \"be15556dbaebc4ab45d3f5f5d34874279831103c\", \"e909867721a000beaec6340d17ecc39eac6fad4e\", \"9f34d2ac8743718bfad9fea23079192eac964e1b\"], \"citations\": [{\"quote\": \"remove more compat code\", \"declared_source\": \"60293416db69782fd048a7820667afa4ae7c423b\"}]}",
+  "reasoning_chars": 117182,
+  "raw_ranked": [
+    "60293416db69782fd048a7820667afa4ae7c423b",
+    "148a19138c197233cbd3a2cb1f543d468479f1bc",
+    "be15556dbaebc4ab45d3f5f5d34874279831103c",
+    "e909867721a000beaec6340d17ecc39eac6fad4e",
+    "9f34d2ac8743718bfad9fea23079192eac964e1b"
+  ],
+  "ranked_shas": [
+    "60293416db69782fd048a7820667afa4ae7c423b",
+    "148a19138c197233cbd3a2cb1f543d468479f1bc",
+    "be15556dbaebc4ab45d3f5f5d34874279831103c",
+    "e909867721a000beaec6340d17ecc39eac6fad4e",
+    "9f34d2ac8743718bfad9fea23079192eac964e1b"
+  ],
+  "normalisation": [],
+  "empty": false,
+  "top1": true,
+  "top3": true,
+  "mrr": 1.0,
+  "quote_court": {
+    "citation_count": 1,
+    "declared_source_hits": 1,
+    "any_source_hits": 1,
+    "null_count": 0,
+    "declared_source_rate": 1.0,
+    "any_source_rate": 1.0,
+    "null_rate": 0.0
+  },
+  "errors_before": [],
+  "finished_at": "2026-12-14T02:14:10+00:00"
+}

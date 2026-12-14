@@ -38,7 +38,7 @@ from bisect_zero.rag_baseline import (
     rank_prepared,
 )
 from bisect_zero.scorer import Prediction, aggregate_trials, mcnemar_exact
-from bisect_zero.subq import MODEL, SubQClient, SubQError
+from bisect_zero.subq import MODEL, RateLimitError, SubQClient, SubQError
 from bisect_zero.windows import Window, load_window, window_chunks
 
 TOKEN_MARGIN = 1.08  # Savant counted about 1.06x cl100k on these windows; keep headroom for the ledger
@@ -90,13 +90,20 @@ def make_opener(sink: dict[str, Any]):
     return opener
 
 
-def load_ledger():
+def load_ledger(exclusive: bool = False):
+    """Return a reserve(tokens, log) context. With exclusive=True a call starts only when nothing else is in flight."""
     try:
-        from savant_ledger import reserve  # type: ignore[import-not-found]
-
-        return reserve
+        import savant_ledger  # type: ignore[import-not-found]
     except ImportError:
         return lambda tokens, log=None: contextlib.nullcontext()
+    if not exclusive:
+        return savant_ledger.reserve
+
+    def reserve(tokens, log=None):
+        savant_ledger.LIMIT = min(int(os.environ.get("SAVANT_LEDGER_LIMIT", "4600000")), tokens)
+        return savant_ledger.reserve(tokens, log=log)
+
+    return reserve
 
 
 class Run:
@@ -209,7 +216,7 @@ class Run:
         api_key = os.environ.get("SUBQ_API_KEY", "")
         if not api_key:
             raise SubQError("SUBQ_API_KEY is not set")
-        reserve = load_ledger()
+        reserve = load_ledger(self.args.exclusive)
         lock = open(self.out / ".fullctx.lock", "w")
         errors: list[str] = list((done or {}).get("errors", []))
         for attempt in range(len(errors), 3):
@@ -270,6 +277,12 @@ class Run:
                 raise
             except Busy:
                 return False
+            except RateLimitError:
+                errors.append("RateLimitError: HTTP 429")
+                self.state["calls"][key] = {"ok": False, "errors": errors}
+                self.save()
+                self.log(f"HALT HTTP 429 on {key}; no retry on 429")
+                raise SystemExit(4)
             except Exception as exc:  # noqa: BLE001 - every failure kind is recorded
                 kind = type(exc).__name__ + ":" + str(exc)[:120]
                 self.log(f"FAIL {key} attempt={attempt + 1} {kind}")
@@ -449,6 +462,7 @@ def main() -> int:
     parser.add_argument("--cutoff", default=DEFAULT_CUTOFF)
     parser.add_argument("--only", action="append", default=[])
     parser.add_argument("--live", action="store_true", help="make Savant calls; without it nothing is sent")
+    parser.add_argument("--exclusive", action="store_true", help="start a call only when the shared ledger shows nothing else in flight")
     parser.add_argument("--score-runs", type=int, default=RUNS, help="score only runs below this index (balanced partial runs)")
     args = parser.parse_args()
     run = Run(args)
