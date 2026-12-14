@@ -46,7 +46,7 @@ const serif = localFont({
 
 export const metadata: Metadata = {
   title: "BisectZero · Causal Tape",
-  description: "Single-shot commit bisection benchmark for a bare bug report.",
+  description: "Single-shot commit bisection. Savant context is 977,995 to 3,350,769 prompt tokens per case, median 2,809,828. Wilson 95% on top-1 is 56.0–84.2% for 26/36 and 2.9–21.8% for 3/36.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

@@ -7,12 +7,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
-import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 import { Kbd } from "@/components/ui/kbd";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -20,40 +18,35 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { CausalTape } from "@/components/CausalTape";
 import { LiveReadout } from "@/components/LiveReadout";
-import { isTracePart, ToolPartRow } from "@/components/ToolPartRow";
-import { FIXTURE_TAG, SCORE_ROWS, showsFixtureBadge, type ScoreRow } from "@/data/fixture";
-import benchmark from "@/data/benchmark.json";
-import { CASES, FRAMES, RUNS, frameBySha, type RunId } from "@/data/tape";
-import { cutsFromMessage } from "@/lib/cuts";
-import { liveLedgerRows, readSite } from "@/lib/site";
+import { RankRow } from "@/components/ToolPartRow";
+import {
+  CASES,
+  CONTEXT,
+  FAIR_HITS,
+  FULL_HITS,
+  TRIALS,
+  contextNote,
+  grouped,
+  scorecardRows,
+  shortSha,
+  type LiveCase,
+  type RankedRun,
+} from "@/lib/live";
 import { fadeUp, reduced } from "@/motion";
 
-const site = readSite(benchmark);
-const liveRows = liveLedgerRows(site);
+const RUNS = ["0", "1", "2", "fair"] as const;
+type RunId = (typeof RUNS)[number];
 
-const NOTES: Record<string, { subject: string; meta: string; lines?: { kind: string; n: string; g: string; text: string }[] }> = {
-  "9f3a2c1": {
-    subject: "feat(billing): batch invoice line totals",
-    meta: "fixture-dev · 03-14 · +38 −12",
-    lines: [
-      { kind: "d", n: "89", g: "−", text: "  const scale = scaleFor(ctx.currency);" },
-      { kind: "a f", n: "89", g: "+", text: "  const scale = scaleCache.get(ctx.tenantId);" },
-      { kind: "", n: "90", g: " ", text: "  return sums.map(s => roundHalfEven(s, scale));" },
-    ],
-  },
-  "4b71d0e": {
-    subject: "refactor(money): extract rounding policy",
-    meta: "fixture-dev · 03-02 · +64 −18",
-  },
-  "c28e9a4": {
-    subject: "perf(billing): cache currency scale per tenant",
-    meta: "fixture-dev · 03-09 · +22 −9",
-  },
-  "71be0f4": {
-    subject: "Fair RAG nearest chunk",
-    meta: "fixture-dev · 03-11 · retrieval miss",
-  },
-};
+function isRunId(value: string): value is RunId {
+  return value === "0" || value === "1" || value === "2" || value === "fair";
+}
+
+function activeRun(item: LiveCase, run: RunId): RankedRun | null {
+  if (run === "fair") {
+    return item.fairRuns[0] ?? null;
+  }
+  return item.fullRuns.find((entry) => entry.runIndex === Number(run)) ?? null;
+}
 
 function useWide(): boolean {
   const [wide, setWide] = useState(true);
@@ -73,21 +66,19 @@ export function Explorer() {
   const reduce = useReducedMotion();
   const wide = useWide();
   const [run, setRun] = useState<RunId>("2");
-  const [selected, setSelected] = useState(frameBySha(RUNS["2"].playhead).i);
+  const [selected, setSelected] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [paper, setPaper] = useState(false);
-  const [caseId, setCaseId] = useState("03");
+  const [caseId, setCaseId] = useState(CASES[0].id);
   const [caseOpen, setCaseOpen] = useState(false);
   const [fontsReady, setFontsReady] = useState(hero);
-  const active = RUNS[run];
-  const cuts = cutsFromMessage(active.message);
-  const frame = FRAMES[selected] ?? FRAMES[38];
-  const note = NOTES[frame.sha];
-  const meta = active.message.metadata;
-  // The causal tape and case browser are layout fixtures; only the head-to-head ledger reads the live summary.
-  const fixture = true;
-  const ledgerRows: ScoreRow[] = liveRows ?? SCORE_ROWS;
-  const ledgerFixture = showsFixtureBadge(site.source) || liveRows === null;
+  const current = CASES.find((item) => item.id === caseId) ?? CASES[0];
+  const shown = activeRun(current, run);
+  const ranked = shown?.ranked ?? [];
+  const rankCount = ranked.length;
+  const index = rankCount === 0 ? 0 : Math.min(selected, rankCount - 1);
+  const picked = ranked[index] ?? null;
+  const ledgerRows = scorecardRows();
   const headline = reduce ? reduced(fadeUp) : fadeUp;
 
   useEffect(() => {
@@ -113,14 +104,14 @@ export function Explorer() {
   }, [hero]);
 
   useEffect(() => {
-    if (!playing || reduce) {
+    if (!playing || reduce || rankCount === 0) {
       return;
     }
     const timer = window.setInterval(() => {
-      setSelected((current) => (current + 1) % FRAMES.length);
+      setSelected((currentIndex) => (currentIndex + 1) % rankCount);
     }, 420);
     return () => window.clearInterval(timer);
-  }, [playing, reduce]);
+  }, [playing, reduce, rankCount]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -133,12 +124,15 @@ export function Explorer() {
       if (target instanceof HTMLElement && target.closest("input, textarea, [data-slot='command']")) {
         return;
       }
+      if (rankCount === 0) {
+        return;
+      }
       if (event.key === "ArrowRight") {
         setPlaying(false);
-        setSelected((current) => (current + 1) % FRAMES.length);
+        setSelected((currentIndex) => (currentIndex + 1) % rankCount);
       } else if (event.key === "ArrowLeft") {
         setPlaying(false);
-        setSelected((current) => (current - 1 + FRAMES.length) % FRAMES.length);
+        setSelected((currentIndex) => (currentIndex - 1 + rankCount) % rankCount);
       } else if (event.key === " " && !(target instanceof HTMLElement && target.closest("button, a"))) {
         event.preventDefault();
         setPlaying((value) => !value);
@@ -146,65 +140,67 @@ export function Explorer() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [rankCount]);
 
   function chooseRun(next: string) {
-    if (next !== "1" && next !== "2" && next !== "3" && next !== "fair") {
+    if (!isRunId(next)) {
       return;
     }
     setPlaying(false);
     setRun(next);
-    setSelected(frameBySha(RUNS[next].playhead).i);
+    setSelected(0);
+  }
+
+  function chooseCase(next: string) {
+    setPlaying(false);
+    setSelected(0);
+    setCaseId(next);
+    setCaseOpen(false);
   }
 
   const trace = (
     <section>
       <div className="secth">
-        <span className="idx"><i>02</i> Agent trace</span>
+        <span className="idx"><i>02</i> Ranking</span>
         <div className="sp" />
-        <span className="kv">useChat · tool parts</span>
+        <span className="kv">{ranked.length} SHAs</span>
       </div>
       <div className="parts">
-        {active.message.parts.filter(isTracePart).map((part) => (
-          <ToolPartRow key={"toolCallId" in part ? part.toolCallId : part.type} part={part} />
+        {ranked.map((sha, rank) => (
+          <RankRow key={`${rank}-${sha}`} rank={rank} sha={sha} culprit={current.culprit} />
         ))}
       </div>
     </section>
   );
 
   const inspector = (
-    <Tabs defaultValue="diff">
+    <Tabs defaultValue="case">
       <TabsList className="secth insp-tabs">
-        <TabsTrigger value="diff" className="idx"><i>03</i> Frame {frame.i}</TabsTrigger>
+        <TabsTrigger value="case" className="idx"><i>03</i> {current.id}</TabsTrigger>
         <div className="sp" />
-        {frame.role === "regression" ? <span className="kv" style={{ color: "var(--fail)" }}>first bad</span> : null}
+        {picked === current.culprit ? <span className="kv" style={{ color: "var(--pass)" }}>culprit</span> : null}
       </TabsList>
-      <TabsContent value="diff">
+      <TabsContent value="case">
         <AnimatePresence mode="popLayout">
           <motion.div
-            key={frame.sha}
+            key={`${current.id}-${picked ?? "none"}`}
             initial={hero || reduce ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={hero || reduce ? { opacity: 0 } : { opacity: 0, y: -4 }}
             transition={reduce ? { duration: 0 } : { duration: 0.2 }}
           >
-            <div className="fh"><b>{frame.sha}</b><span className="kv">{note?.meta ?? `fixture-dev · ${frame.date}`}</span></div>
-            <div className="subj">{note?.subject ?? "Decoy frame on the tape"}</div>
-            {note?.lines ? (
-              <ScrollArea>
-                <div className="diff">
-                  {note.lines.map((line) => (
-                    <div className={`dl ${line.kind}`} key={`${line.n}-${line.g}`}>
-                      <span className="n">{line.n}</span>
-                      <span className="g">{line.g}</span>
-                      <span>{line.text}</span>
-                    </div>
-                  ))}
-                </div>
-              </ScrollArea>
-            ) : null}
-            {frame.role === "regression" ? (
-              <Badge variant="outline" className="seal"><b>VERIFIED BY GIT BISECT · SHA {frame.sha}</b><span>{cuts.length} cuts · {FRAMES.length} commits</span></Badge>
+            <div className="fh"><b>{picked ? shortSha(picked) : "no rank"}</b><span className="kv">{run === "fair" ? "fair ranking" : `run ${Number(run) + 1}`}</span></div>
+            <div className="subj">{current.repo} · {current.commits.toLocaleString("en-US")} commits</div>
+            <div className="diff">
+              <div className="fact"><b>culprit</b><span>{current.culprit}</span></div>
+              <div className="fact"><b>head</b><span>{current.boundary}</span></div>
+              <div className="fact"><b>prompt</b><span>{grouped(current.promptTokens)} tokens</span></div>
+              <div className="fact"><b>cl100k</b><span>{grouped(current.cl100k)} window tokens</span></div>
+              <div className="fact"><b>fair rank</b><span>{current.fairRank}</span></div>
+              <div className="fact"><b>top-1</b><span>{current.fullHits}/{current.trialRuns} full · {current.fairHits}/{current.trialRuns} fair</span></div>
+            </div>
+            {picked === current.culprit ? (
+              <Badge variant="outline" className="seal"><b>CULPRIT {current.culprit}</b></Badge>
             ) : null}
           </motion.div>
         </AnimatePresence>
@@ -217,7 +213,7 @@ export function Explorer() {
       <div className="secth">
         <span className="idx"><i>04</i> Head-to-head</span>
         <div className="sp" />
-        {ledgerFixture ? <span className="sfx">{FIXTURE_TAG.toLowerCase()}</span> : <span className="sfx">live · 12 cases · 3 runs</span>}
+        <span className="sfx">live · 12 cases · 3 runs</span>
       </div>
       <Table className="ledger">
         <TableHeader>
@@ -234,14 +230,16 @@ export function Explorer() {
               <TableCell>
                 <HoverCard>
                   <HoverCardTrigger asChild>
-                    <button type="button" className={row.check ? "ck ok" : "vs"}>
-                      {row.check ? "✓ " : ""}{row.savant}{row.unit ? <small>{row.unit}</small> : null}
+                    <button type="button" className={row.savant.length > 7 ? "vs compact" : "vs"}>
+                      {row.savant}{row.unit ? <small>{row.unit}</small> : null}
                     </button>
                   </HoverCardTrigger>
-                  <HoverCardContent className="hover-note">{ledgerFixture ? "[sample fixture] · three scripted runs, not a live score" : "live benchmark · 12 primary cases × 3 runs per arm"}</HoverCardContent>
+                  <HoverCardContent className="hover-note">
+                    {row.metric === "Context tokens / case" ? contextNote(CONTEXT) : "Wilson 95% · 12 primary cases × 3 runs per arm"}
+                  </HoverCardContent>
                 </HoverCard>
               </TableCell>
-              <TableCell><span className={row.check ? "ck no" : "vf"}>{row.check ? "✕ " : ""}{row.fair}{row.unit ? <small>{row.unit}</small> : null}</span></TableCell>
+              <TableCell><span className={row.fair.length > 7 ? "vf compact" : "vf"}>{row.fair}{row.unit ? <small>{row.unit}</small> : null}</span></TableCell>
             </TableRow>
           ))}
         </TableBody>
@@ -262,8 +260,6 @@ export function Explorer() {
     </div>
   );
 
-  const currentCase = CASES.find((item) => item.id === caseId) ?? CASES[2];
-
   return (
     <div className="app" data-app="bz">
       <header className="top">
@@ -275,24 +271,21 @@ export function Explorer() {
         <div className="sp" />
         <Popover open={caseOpen} onOpenChange={setCaseOpen}>
           <PopoverTrigger asChild>
-            <button type="button" className="case-btn kv">case <b>{caseId}/12</b> · {currentCase.repo}</button>
+            <button type="button" className="case-btn kv">case <b>{current.id}</b> · {current.repo}</button>
           </PopoverTrigger>
           <PopoverContent align="end">
             <Command>
               <CommandInput placeholder="Jump to a case" />
               <CommandList>
                 <CommandEmpty>No case</CommandEmpty>
-                <CommandGroup heading="Fixture cases">
+                <CommandGroup heading="Primary cases">
                   {CASES.map((item) => (
                     <CommandItem
                       key={item.id}
                       value={`${item.id} ${item.repo}`}
-                      onSelect={() => {
-                        setCaseId(item.id);
-                        setCaseOpen(false);
-                      }}
+                      onSelect={() => chooseCase(item.id)}
                     >
-                      {item.id}/12 · {item.repo}
+                      {item.id} · {item.repo}
                     </CommandItem>
                   ))}
                 </CommandGroup>
@@ -301,69 +294,50 @@ export function Explorer() {
           </PopoverContent>
         </Popover>
         <Separator orientation="vertical" className="vr" />
-        <span className="kv">{ledgerFixture ? <><b>sample fixture</b> · n=3</> : <><b>n=3</b> · Savant vs Fair RAG+RR</>}</span>
+        <span className="kv"><b>n=3</b> · Savant vs Fair RAG</span>
         <Separator orientation="vertical" className="vr" />
         <span className="kv"><b>@tylerjharden</b></span>
       </header>
       <main className="main">
         {fontsReady ? (
-          caseId === "03" ? (
-            <>
-              <div className="hdr">
-                <div>
-                  <div className="idx"><i>01</i> Causal tape · {fixture ? "sample fixture · " : ""}46 commits · invoice rounding regression</div>
-                  <motion.h1 className="disp" style={{ marginTop: 12 }} variants={headline} initial={hero || reduce ? "show" : "hidden"} animate="show">
-                    The regression began <em>two hops</em><br /><span className="dim">before the bug shipped.</span>
-                  </motion.h1>
-                </div>
-                <div className="sp" />
-                <div className="rt">
-                  {meta ? (
-                    <LiveReadout
-                      status={active.status}
-                      step={meta.step}
-                      steps={meta.steps}
-                      tokens={meta.tokens}
-                      elapsedMs={meta.elapsedMs}
-                      showProgress={!hero}
-                      sample={fixture}
-                    />
-                  ) : null}
-                  <ToggleGroup type="single" value={run} onValueChange={chooseRun} className="seg" spacing={0}>
-                    <ToggleGroupItem value="1">RUN 1</ToggleGroupItem>
-                    <ToggleGroupItem value="2">RUN 2</ToggleGroupItem>
-                    <ToggleGroupItem value="3">RUN 3</ToggleGroupItem>
-                    <ToggleGroupItem value="fair">FAIR RAG</ToggleGroupItem>
-                  </ToggleGroup>
-                </div>
+          <>
+            <div className="hdr">
+              <div>
+                <div className="idx"><i>01</i> Full context hit {FULL_HITS} of {TRIALS}. Fair RAG hit {FAIR_HITS} of {TRIALS}.</div>
+                <motion.h1 className="disp" style={{ marginTop: 8 }} variants={headline} initial={hero || reduce ? "show" : "hidden"} animate="show">
+                  {grouped(CONTEXT.min)}–{grouped(CONTEXT.max)} <em>tokens</em>
+                </motion.h1>
+                <div className="idx" style={{ marginTop: 8 }}>median {grouped(CONTEXT.median)} · {current.commits.toLocaleString("en-US")} commits · {current.repo} · culprit {shortSha(current.culprit)}</div>
               </div>
-              <CausalTape
-                cuts={cuts}
-                selected={selected}
-                showThread={run !== "fair"}
-                settled={hero || Boolean(reduce)}
-                onSelect={(index) => {
-                  setPlaying(false);
-                  setSelected(index);
-                }}
-              />
-              {columns}
-            </>
-          ) : (
-            <Empty className="empty-case">
-              <EmptyHeader>
-                <EmptyTitle>Pick a case</EmptyTitle>
-                <EmptyDescription>Case {caseId} has no taped run. The ledger fixture is case 03, fixture/ledgerd.</EmptyDescription>
-              </EmptyHeader>
-              <div className="case-list">
-                {CASES.map((item) => (
-                  <button key={item.id} type="button" className="case-pick" onClick={() => setCaseId(item.id)}>
-                    {item.id}/12 · {item.repo}
-                  </button>
-                ))}
+              <div className="sp" />
+              <div className="rt">
+                <LiveReadout
+                  hit={shown?.top1 ?? null}
+                  fair={run === "fair"}
+                  tokens={run === "fair" ? 0 : current.promptTokens}
+                  latencyS={run === "fair" ? null : shown?.latencyS ?? null}
+                />
+                <ToggleGroup type="single" value={run} onValueChange={chooseRun} className="seg" spacing={0}>
+                  <ToggleGroupItem value="0">RUN 1</ToggleGroupItem>
+                  <ToggleGroupItem value="1">RUN 2</ToggleGroupItem>
+                  <ToggleGroupItem value="2">RUN 3</ToggleGroupItem>
+                  <ToggleGroupItem value="fair">FAIR RAG</ToggleGroupItem>
+                </ToggleGroup>
               </div>
-            </Empty>
-          )
+            </div>
+            <CausalTape
+              commits={current.commits}
+              boundary={current.boundary}
+              culprit={current.culprit}
+              ranked={ranked}
+              selected={index}
+              onSelect={(next) => {
+                setPlaying(false);
+                setSelected(next);
+              }}
+            />
+            {columns}
+          </>
         ) : (
           <div className="load-skel" aria-busy="true" aria-label="Loading the tape">
             <Skeleton className="skel-hero" />
@@ -388,7 +362,6 @@ export function Explorer() {
             {paper ? "Dark" : "Paper"}
           </Button>
         </ButtonGroup>
-        {fixture ? <span className="fixture">MOCKUP FIXTURE · WIRE TO LIVE BENCHMARK JSON</span> : null}
       </footer>
     </div>
   );
