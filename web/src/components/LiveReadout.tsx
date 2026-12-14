@@ -1,41 +1,28 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
-import { Spinner } from "@/components/ui/spinner";
-import { formatElapsed, formatTokens } from "@/data/tape";
-
-type Status = "streaming" | "ready" | "error";
+import { millions } from "@/lib/live";
 
 export function LiveReadout({
-  status,
-  step,
-  steps,
+  hit,
+  fair,
   tokens,
-  elapsedMs,
-  showProgress,
-  sample,
+  latencyS,
 }: {
-  status: Status;
-  step: number;
-  steps: number;
+  hit: boolean | null;
+  fair: boolean;
   tokens: number;
-  elapsedMs: number;
-  showProgress: boolean;
-  sample?: boolean;
+  latencyS: number | null;
 }) {
-  const label = status === "ready" ? "COMPLETE" : status === "error" ? "ERROR" : "STREAMING";
+  const label = fair ? "LOCAL" : hit ? "HIT" : "MISS";
   return (
     <div className="readout">
-      <div className="live" data-status={status}>
-        {status === "error" ? <Spinner className="size-3.5" /> : <span className="pulse" aria-hidden="true" />}
-        {sample ? <span className="sfx">sample fixture</span> : null}
+      <div className="live" data-status={hit ? "ready" : "error"}>
+        <span className="pulse" aria-hidden="true" />
         <Badge variant="outline" className="st">{label}</Badge>
-        <span className="kv">step <b>{step}/{steps}</b></span>
-        <span className="kv"><b>{formatTokens(tokens)}</b> tok</span>
-        <span className="kv"><b>{formatElapsed(elapsedMs)}</b></span>
+        <span className="kv"><b>{fair ? "0" : millions(tokens)}M</b> tok</span>
+        <span className="kv"><b>{latencyS === null ? "local" : `${latencyS.toFixed(1)}s`}</b></span>
       </div>
-      {showProgress ? <Progress value={(step / steps) * 100} className="live-progress" aria-label="Trace progress" /> : null}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-.hdr { display: flex; align-items: flex-end; gap: 24px; margin-bottom: 22px; }
+.hdr { display: flex; align-items: flex-end; gap: 24px; margin-bottom: 12px; }
 .hdr .sp { flex: 1; }
 .hdr .rt { display: grid; gap: 10px; justify-items: end; }
 .seg {
@@ -26,10 +26,10 @@
   color: var(--text-1);
   box-shadow: inset 0 0 0 1px var(--line-2);
 }
-.tapebox { position: relative; margin: 0 0 30px; }
+.tapebox { position: relative; margin: 0 0 12px; }
 .tape-scroll { width: 100%; max-width: 100%; min-width: 0; }
 .tape-sheet { position: relative; }
-.tape { width: 100%; height: auto; aspect-ratio: 1384 / 300; display: block; }
+.tape { width: 100%; height: auto; aspect-ratio: 1384 / 240; display: block; }
 .tape-slider {
   position: absolute;
   left: 0;
@@ -66,6 +66,17 @@
   color: var(--text-2);
   white-space: pre;
 }
+.fact {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  min-height: 20px;
+  align-items: center;
+  gap: 8px;
+  font: 400 11.5px/16px var(--font-mono);
+  color: var(--text-2);
+}
+.fact b { font: 600 10px/1 var(--font-mono); color: var(--text-3); }
+.fact span { min-width: 0; overflow-wrap: anywhere; }
 .dl .n { color: var(--text-3); text-align: right; padding-right: 6px; font-size: 10px; min-width: 0; }
 .dl span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .dl.a { background: rgba(79, 209, 139, 0.08); color: #CFF3DD; }

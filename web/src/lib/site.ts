@@ -25,6 +25,13 @@ export type SiteDocument = {
   paired: unknown;
 };
 
+export function liveArms(site: SiteDocument): { full: ArmSummary; fair: ArmSummary } | null {
+  if (!isArm(site.arms.full) || !isArm(site.arms.fair_rag)) {
+    return null;
+  }
+  return { full: site.arms.full, fair: site.arms.fair_rag };
+}
+
 export function readSite(payload: unknown): SiteDocument {
   if (payload === null || typeof payload !== "object") {
     throw new Error("site document must be an object");
@@ -59,7 +66,14 @@ function isArm(value: unknown): value is ArmSummary {
   return value !== null && typeof value === "object" && "aggregate" in value && "metrics" in value;
 }
 
-const pct = (value: number) => (value * 100).toFixed(0);
+const pct = (value: number) => (value * 100).toFixed(1);
+
+function formatP(value: number): string {
+  if (value !== 0 && Math.abs(value) < 0.001) {
+    return value.toExponential(1);
+  }
+  return value.toFixed(3);
+}
 
 export type LedgerRow = { metric: string; savant: string; fair: string; unit?: string };
 
@@ -83,13 +97,10 @@ export function liveLedgerRows(site: SiteDocument): LedgerRow[] | null {
     { metric: "Cases hit (of 12)", savant: String(full.aggregate.cases_with_any_hit), fair: String(fair.aggregate.cases_with_any_hit) },
   ];
   if (paired) {
-    rows.push({ metric: "McNemar exact p", savant: paired.mcnemar_p.toFixed(3), fair: `${paired.discordant_full_only}|${paired.discordant_fair_rag_only}` });
+    rows.push({ metric: "McNemar exact p", savant: formatP(paired.mcnemar_p), fair: `${paired.discordant_full_only}|${paired.discordant_fair_rag_only}` });
   }
   if (full.metrics.latency_s) {
     rows.push({ metric: "Median latency", savant: full.metrics.latency_s.median.toFixed(1), fair: fair.metrics.latency_s ? fair.metrics.latency_s.median.toFixed(1) : "—", unit: "s" });
-  }
-  if (full.metrics.prompt_tokens) {
-    rows.push({ metric: "Input tokens / call", savant: (full.metrics.prompt_tokens.mean / 1_000_000).toFixed(2), fair: "0", unit: "M" });
   }
   return rows;
 }

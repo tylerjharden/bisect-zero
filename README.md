@@ -14,7 +14,7 @@ Personal project by Tyler Harden. Public open source only. [tylerjharden.dev](ht
 
 `benchmark/results/` holds the live n=3 run: summaries, answers, per-call metrics, the paired test and the window manifest.
 
-`web/` is the causal tape explorer. The head-to-head ledger reads `web/src/data/benchmark.json`, which is the live summary. The causal tape and the case browser are still layout fixtures and are labeled as fixtures.
+`web/` is the causal tape explorer. The tape, the case browser, and the head-to-head ledger read the live n=3 summary in `web/src/data/benchmark.json`. Per-call prompt tokens and latencies are in `web/src/data/calls.json`.
 
 `deploy/worker.mjs` serves the static export and accepts `POST /api/analyze`. It does not call a model.
 
@@ -59,7 +59,7 @@ Top-1, Top-3, and mean reciprocal rank require the full 40-character culprit SHA
 
 The quote court counts a citation when the quote is an exact substring of a named legal source, and separately when it is a substring of any legal source. Empty quotes count as null.
 
-The 95% interval on the Top-1 rate is the central Clopper-Pearson interval. Paired arms use an exact two-sided McNemar test on discordant Top-1 outcomes.
+The 95% interval on the Top-1 rate is the Wilson score interval. Paired arms use an exact two-sided McNemar test on discordant Top-1 outcomes.
 
 ## Results
 
@@ -67,10 +67,10 @@ The run was live on 2026-12-13 ET. It covers the twelve primary rows; BZ-06 is h
 
 The run took two sessions. The first stopped after runs 0 and 1 plus BZ-09 run 2, because the account's concurrent-input cap is shared with other jobs and BZ-04 run 2 got HTTP 429 twice in a row. The remaining 11 run-2 calls were sent later the same evening. Each started only when no other call was in flight, and none was retried. Run-2 BZ-04 is that second-session call; its two earlier 429 attempts never produced an answer. Two run-1 calls succeeded on retry after a single 429: BZ-02 and BZ-12. No call returned an empty or unparseable answer.
 
-| Arm | Culprit top-1 | Rate | Wilson 95% | Clopper-Pearson 95% | Top-3 | MRR | Rows hit in any run |
-|---|---|---|---|---|---|---|---|
-| Full context (Savant) | 26/36 | 72.2% | 56.0–84.2% | 54.8–85.8% | 72.2% | 0.722 | 10/12 |
-| Fair RAG (BM25 + rerank) | 3/36 | 8.3% | 2.9–21.8% | 1.8–22.5% | 25.0% | 0.197 | 1/12 |
+| Arm | Culprit top-1 | Rate | Wilson 95% | Top-3 | MRR | Rows hit in any run |
+|---|---|---|---|---|---|---|
+| Full context (Savant) | 26/36 | 72.2% | 56.0–84.2% | 72.2% | 0.722 | 10/12 |
+| Fair RAG (BM25 + rerank) | 3/36 | 8.3% | 2.9–21.8% | 25.0% | 0.197 | 1/12 |
 
 Exact McNemar on the 36 paired top-1 outcomes gives p = 2.4e-7: the full arm alone hit 23 times and the fair arm alone hit 0 times. The three runs of a row are correlated (the fair arm's three runs are identical), so this p-value is optimistic. At row level, the full arm hits 10 of 12 rows and the fair arm hits 1 of 12.
 
@@ -78,10 +78,10 @@ The first two runs alone give 17/24 for the full arm (70.8%, Wilson 50.8–85.1%
 
 | Arm | Calls | Input tokens per call | Total input tokens | Output tokens per call | Latency median / mean / p90 / max |
 |---|---|---|---|---|---|
-| Full context | 36 | 2.50M mean, 3.35M max | 90.2M | 10,099 | 100.9 / 152.6 / 294.9 / 879.6 s |
+| Full context | 36 | 977,995 min, 2,809,828 median, 3,350,769 max | 90,156,252 | 10,099 | 100.9 / 152.6 / 294.9 / 879.6 s |
 | Fair RAG | 36 local, no model call | 0 | 0 | 0 | 5.3 / 5.5 / 7.0 / 12.6 s |
 
-Savant counted about 1.06 times as many tokens as cl100k. Many calls report cached prompt tokens because identical prompts had already been sent the same day; one earlier attempt was lost when its box was replaced. Caching does not change the input or the answer, but it does make latencies less comparable from call to call.
+Savant counted 1.069 times as many tokens as cl100k on the same windows. Per case the charged prompt is 977,995 to 3,350,769 tokens, median 2,809,828. The mean of the 36 calls is 90,156,252 / 36. Many calls report cached prompt tokens because identical prompts had already been sent the same day; one earlier attempt was lost when its box was replaced. Caching does not change the input or the answer, but it does make latencies less comparable from call to call.
 
 Per row, the table counts full-arm hits and fair-arm hits out of 3. "Fair rank" is the culprit's position in the fair ranking.
 

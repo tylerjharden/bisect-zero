@@ -3,7 +3,6 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import benchmark from "../data/benchmark.json";
-import { FIXTURE_TAG, SCORE_ROWS, showsFixtureBadge } from "../data/fixture";
 import { liveLedgerRows, readSite } from "./site";
 import { handleRequest } from "../../../deploy/worker.mjs";
 
@@ -16,13 +15,11 @@ describe("site document", () => {
     expect(site.source).toBe("live");
     expect(site.arms.full).not.toBeNull();
     expect(site.arms.fair_rag).not.toBeNull();
-    expect(showsFixtureBadge(site.source)).toBe(false);
     const rows = liveLedgerRows(site);
-    expect(rows?.[0].metric).toBe("Culprit top-1");
-    expect(rows?.[0].savant).toMatch(/^\d+\/\d+$/);
+    expect(rows?.[0]).toEqual({ metric: "Culprit top-1", savant: "26/36", fair: "3/36" });
+    expect(rows?.[1]).toMatchObject({ metric: "Wilson 95% CI", savant: "56.0–84.2", fair: "2.9–21.8", unit: "%" });
+    expect(rows?.find((row) => row.metric === "McNemar exact p")?.savant).toBe("2.4e-7");
     expect(liveLedgerRows({ ...site, source: "fixture" })).toBeNull();
-    expect(FIXTURE_TAG).toBe("[SAMPLE FIXTURE]");
-    expect(SCORE_ROWS).toHaveLength(5);
   });
 
   it("rejects a document without the two arms", () => {
